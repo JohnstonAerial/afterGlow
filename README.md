@@ -24,6 +24,9 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.5.18**
+- **Text size reads Normal / Large.** The Settings row that was "Larger text: Off / On" now says **Text size: Normal / Large**, matching the Drone Preflight Checklist. It works exactly as before.
+
 **2.5.17**
 - **Tap a time to see what it means.** In the Today list, golden hour, blue hour, last light, nautical and astronomical dusk (or dawn), Best light and "Scored for the glow" each have a small ⓘ. Tap any of them for a short sheet explaining all of them in the order the sky goes dark, with today's time for your place and the one you tapped marked. Best light and "Scored for the glow" are AfterGlow's own rules of thumb, and the sheet says so.
 
