@@ -24,6 +24,10 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.5.19**
+- **A permanent What's new link.** Settings now has **What's new**, between Help & how it works and Buy me a coffee, and it opens this list.
+- **A one-time "New" bar after an update.** When a release adds something you might not find on your own, a thin bar appears once under the place picker, with a link here. Tap **×** to dismiss it. It shows once per release on each device, and never to someone using AfterGlow for the first time.
+
 **2.5.18**
 - **Text size reads Normal / Large.** The Settings row that was "Larger text: Off / On" now says **Text size: Normal / Large**, matching the Drone Preflight Checklist. It works exactly as before.
 
