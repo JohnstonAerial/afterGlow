@@ -1,4 +1,4 @@
-<!-- Afterglow v2.5.19 -->
+<!-- Afterglow v2.5.20 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +7,9 @@
 <title>Afterglow — Sky Forecast</title>
 <link rel="canonical" href="https://afterglow.johnstonaerial.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Afterglow", "url": "https://afterglow.johnstonaerial.com/", "description": "Afterglow is a free sunrise and sunset forecast and planning app for photographers and drone pilots. It scores the sky for each day, shows where the Sun and Moon will be, and prints a one-page shoot card for a location. No account, and it is open source.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Johnston Aerial"}}</script>
-<meta name="description" content="Know the sky. Plan the light: sunrise and sunset forecasts, plus sun and moon planning, for photographers and pilots.">
+<meta name="description" content="Know the sky. Plan the light: sunrise and sunset forecasts, sun and moon planning, and a printable one-page shoot card, for photographers and drone pilots.">
 <meta property="og:title" content="Afterglow — Sky Forecast">
-<meta property="og:description" content="Know the sky. Plan the light: sunrise and sunset forecasts, plus sun and moon planning, for photographers and pilots.">
+<meta property="og:description" content="Know the sky. Plan the light: sunrise and sunset forecasts, sun and moon planning, and a printable one-page shoot card, for photographers and drone pilots.">
 <meta property="og:image" content="https://afterglow.johnstonaerial.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://afterglow.johnstonaerial.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Afterglow — Sky Forecast">
-<meta name="twitter:description" content="Know the sky. Plan the light: sunrise and sunset forecasts, plus sun and moon planning, for photographers and pilots.">
+<meta name="twitter:description" content="Know the sky. Plan the light: sunrise and sunset forecasts, sun and moon planning, and a printable one-page shoot card, for photographers and drone pilots.">
 <meta name="twitter:image" content="https://afterglow.johnstonaerial.com/og-image.png?v=2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%231B1F3B%22/><defs><clipPath id=%22c%22><rect x=%220%22 y=%220%22 width=%22100%22 height=%2268%22/></clipPath></defs><circle cx=%2250%22 cy=%2280%22 r=%2228%22 fill=%22%23F2B84B%22 clip-path=%22url(%23c)%22/><circle cx=%2230%22 cy=%2230%22 r=%2213%22 fill=%22%23F5E6D3%22/><circle cx=%2236%22 cy=%2226%22 r=%2213%22 fill=%22%231B1F3B%22/><circle cx=%2218%22 cy=%2218%22 r=%2213%22 fill=%22%23FF6B35%22/><text x=%2218%22 y=%2223%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%231B1F3B%22 font-family=%22Arial%22 font-weight=%22bold%22>!</text></svg>">
 <link rel="manifest" href="manifest.json">
@@ -270,6 +270,8 @@
   .tl-row .k{ font-size:14px; color: rgba(245,230,211,0.78); line-height:1.25; }
   .tl-row .k small{ display:block; font-size:11.5px; color: rgba(245,230,211,0.55); margin-top:1px; }
   .tl-row .v{ font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; color: var(--sand); white-space:nowrap; margin-left:auto; }
+  .tl-row.now .k, .tl-row.now .v{ font-weight:700; color: var(--sand); }
+  .tl-row.now .k::after{ content:"NOW"; display:inline-block; margin-left:8px; padding:1px 6px; border-radius:999px; border:1px solid var(--gold); color: var(--gold); font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:0.08em; font-weight:700; vertical-align:2px; }
   .tl-row.glow .k, .tl-row.glow .v, .tl-row.glow .k small{ color: var(--gold); }
   .hero-facts{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px; margin-top:14px; }
   .hero-facts .hf:last-child:nth-child(odd){ grid-column: 1 / -1; }   /* 2.5.14c: two by two; if one tile is missing the last one spans the row */
@@ -725,7 +727,7 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.5.19</span>
+    <span class="version">v2.5.20</span>
   </footer>
 </div>
 
@@ -2862,7 +2864,7 @@ function satHtml(sat, fcHigh, dirTxt){
   if(!sat) return "";
   const word = sat.high < 10 ? "little or none" : sat.high < 30 ? "a little" : sat.high < 60 ? "some" : sat.high < 85 ? "a lot" : "a thick layer";
   const cells = sat.pts.map(p => `<span><small>${agUnits() === "km" ? p.km + " km" : Math.round(p.km / 1.609344 / 5) * 5 + " mi"}</small><b>${p.high}%</b><small>L/M ${p.lowmid}</small></span>`).join("");
-  const fcTxt = fcHigh != null ? ` Forecast high cloud: ${fcHigh}%.` : "";
+  const fcTxt = fcHigh != null ? ` Forecast high cloud: ${Math.round(fcHigh)}%.` : "";
   return `<div class="rc-sat"><div class="rc-sat-head"><span>Satellite · ${fmt(frameN(sat.scan))}</span></div>`
     + `<div class="rc-text">High cloud ${dirTxt}, as of this scan: ${word} (${sat.maxHigh > sat.high ? `${sat.high}% average, up to ${sat.maxHigh}%` : `${sat.high}%`}). Low and mid cloud: ${sat.lowmid}%.${fcTxt}</div>`
     + `<div class="rc-sat-key">High cloud by distance toward the sun (large). L/M is low and mid cloud there (small).</div>`
@@ -2965,19 +2967,26 @@ function rcSkelHtml(mode, minsLeft, where){
 }
 // The forecast gives sunrise/sunset as a local time at the PLACE (no offset). Turn that into a real moment using the place's timezone,
 // so the minutes-left count is right when you look at a place in a different time zone than your own.
+// 2.5.20c: building an Intl.DateTimeFormat is slow (about a millisecond each) and this ran several times for every redraw, so a day change or the Sunrise/Sunset switch took a visible beat on a phone. The formatter is now built once per time zone and each answer is remembered.
+const _plFmt = {}, _plMemo = new Map();
 function placeLocalToMs(iso, tz){
   const naive = new Date(iso).getTime(); // read as the browser's own time zone
   if(!tz || isNaN(naive)) return naive;
+  const memoKey = tz + "|" + iso;
+  if(_plMemo.has(memoKey)) return _plMemo.get(memoKey);
   try{
     const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso);
     if(!m) return naive;
     const asUtc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+    const fmtr = _plFmt[tz] || (_plFmt[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
     const off = ms => {
-      const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)).reduce((o, x) => (o[x.type] = x.value, o), {});
+      const p = fmtr.formatToParts(new Date(ms)).reduce((o, x) => (o[x.type] = x.value, o), {});
       return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - ms;
     };
     let t = asUtc - off(asUtc);
     t = asUtc - off(t);
+    if(_plMemo.size > 500) _plMemo.clear();
+    _plMemo.set(memoKey, t);
     return t;
   }catch(e){ return naive; }
 }
@@ -3029,6 +3038,13 @@ function moonTick(){
     if(e) e.textContent = m.emoji; if(ph) ph.textContent = m.phaseName; if(pc) pc.textContent = m.illumPct + "% lit";
   }catch(err){}
 }
+// Mark the Today-list rows whose window is open right now (2.5.20b): bold with a NOW tag; checked every 30 s and after each render.
+function markNowRows(){
+  const t = Date.now();
+  document.querySelectorAll('.tl-row[data-ws]').forEach(r => r.classList.toggle("now", t >= +r.dataset.ws && t <= +r.dataset.we));
+}
+setInterval(markNowRows, 30000);
+new MutationObserver(markNowRows).observe(document.getElementById("app"), { childList: true, subtree: true });
 setInterval(rcTick, 60000);
 setInterval(moonTick, 60000);
 // 2.5.7c: reopening the app after more than 15 minutes does what the Refresh button does (forecast, score, text, Moon card, "Updated" time).
@@ -3140,13 +3156,13 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
       ${(() => {
         const ms = v => new Date(v).getTime(), min = 60000, ev = ms(eventIso), evening = mode === "evening";
         const rows = [];
-        const add = (t, k, v, cls, sub, help) => { if(t != null && v) rows.push({ t: ms(t), k, v, cls: cls || "", sub: sub || "", help: help || "" }); };
+        const add = (t, k, v, cls, sub, help, win) => { if(t != null && v) rows.push({ t: ms(t), k, v, cls: cls || "", sub: sub || "", help: help || "", win: win || null }); };
         if(evening){
-          add(goldenStart, "Golden hour", `${fmt(goldenStart)}–${fmt(goldenEnd)}`, "tap", "", "golden");
-          add(eventIso, "Sunset", fmtTime(eventIso));
-          if(s.score >= 26) add(ev + 15*min, "Best light", `${fmt(new Date(ev + 15*min))}–${fmt(new Date(ev + 20*min))}`, "tap", "", "best");
+          add(goldenStart, "Golden hour", `${fmt(goldenStart)}–${fmt(goldenEnd)}`, "tap", "", "golden", [ms(goldenStart), ms(goldenEnd)]);
+          add(eventIso, "Sunset", fmtTime(eventIso), "", "", "", [ev - 3*min, ev + 3*min]);
+          if(s.score >= 26) add(ev + 15*min, "Best light", `${fmt(new Date(ev + 15*min))}–${fmt(new Date(ev + 20*min))}`, "tap", "", "best", [ev + 15*min, ev + 20*min]);
           add(ev + PEAK_OFFSET_MIN*min, "Scored for the glow", fmt(new Date(ev + PEAK_OFFSET_MIN*min)), "glow tap", `${PEAK_OFFSET_MIN} min after sunset`, "glow");
-          add(blueStart, "Blue hour", `${fmt(blueStart)}–${fmt(blueEnd)}`, "tap", "", "blue");
+          add(blueStart, "Blue hour", `${fmt(blueStart)}–${fmt(blueEnd)}`, "tap", "", "blue", [ms(blueStart), ms(blueEnd)]);
           if(twilight) add(twilight, twilightLabel, fmt(twilight), "tap", "", "civil");
           if(nauticalTwilight) add(nauticalTwilight, nauticalLabel, fmt(nauticalTwilight), "tap", "", "nautical");
           if(astroTwilight) add(astroTwilight, astroLabel, fmt(astroTwilight), "tap", "", "astro");
@@ -3154,15 +3170,15 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
           if(astroTwilight) add(astroTwilight, astroLabel, fmt(astroTwilight), "tap", "", "astro");
           if(nauticalTwilight) add(nauticalTwilight, nauticalLabel, fmt(nauticalTwilight), "tap", "", "nautical");
           if(twilight) add(twilight, twilightLabel, fmt(twilight), "tap", "", "civil");
-          add(blueStart, "Blue hour", `${fmt(blueStart)}–${fmt(blueEnd)}`, "tap", "", "blue");
-          if(s.score >= 26) add(ev - 20*min, "Best light", `${fmt(new Date(ev - 20*min))}–${fmt(new Date(ev - 15*min))}`, "tap", "", "best");
+          add(blueStart, "Blue hour", `${fmt(blueStart)}–${fmt(blueEnd)}`, "tap", "", "blue", [ms(blueStart), ms(blueEnd)]);
+          if(s.score >= 26) add(ev - 20*min, "Best light", `${fmt(new Date(ev - 20*min))}–${fmt(new Date(ev - 15*min))}`, "tap", "", "best", [ev - 20*min, ev - 15*min]);
           add(ev - PEAK_OFFSET_MIN*min, "Scored for the glow", fmt(new Date(ev - PEAK_OFFSET_MIN*min)), "glow tap", `${PEAK_OFFSET_MIN} min before sunrise`, "glow");
-          add(goldenStart, "Golden hour", `${fmt(goldenStart)}–${fmt(goldenEnd)}`, "tap", "", "golden");
-          add(eventIso, "Sunrise", fmtTime(eventIso));
+          add(goldenStart, "Golden hour", `${fmt(goldenStart)}–${fmt(goldenEnd)}`, "tap", "", "golden", [ms(goldenStart), ms(goldenEnd)]);
+          add(eventIso, "Sunrise", fmtTime(eventIso), "", "", "", [ev - 3*min, ev + 3*min]);
         }
         rows.forEach((r, n) => r.n = n);
         rows.sort((a, b) => a.t - b.t || a.n - b.n);
-        const list = `<div class="time-list" data-anchor="times">${rows.map(r => `<div class="tl-row${r.cls ? " " + r.cls : ""}"${r.help ? ` data-help="${r.help}" role="button" tabindex="0" aria-label="What ${r.k.toLowerCase()} means"` : ""}><div class="k">${r.k}${r.help ? '<i class="score-info" aria-hidden="true">i</i>' : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div><div class="v">${r.v}</div></div>`).join("")}</div>`;
+        const list = `<div class="time-list" data-anchor="times">${rows.map(r => `<div class="tl-row${r.cls ? " " + r.cls : ""}"${r.win ? ` data-ws="${r.win[0]}" data-we="${r.win[1]}"` : ""}${r.help ? ` data-help="${r.help}" role="button" tabindex="0" aria-label="What ${r.k.toLowerCase()} means"` : ""}><div class="k">${r.k}${r.help ? '<i class="score-info" aria-hidden="true">i</i>' : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div><div class="v">${r.v}</div></div>`).join("")}</div>`;
         const w = windAtEvent(hourly, eventIso);
         // Daylight: today's sunrise to sunset, and how it changed from yesterday (the same solver for both days, so the difference is not thrown off by two sources).
         let dayTile = "";

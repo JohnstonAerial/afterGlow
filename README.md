@@ -24,6 +24,12 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.5.20**
+- **Faster day changes and Sunrise/Sunset switching.** Tapping the day arrows or the Sunrise/Sunset switch took about a third of a second of computing on a mid-range phone (it built a new time-zone formatter many times per redraw). It now builds it once and remembers the answers, so the same tap takes about a seventh of that.
+- **A NOW tag on the Today list.** The row for any window you are in right now (Golden hour, Blue hour, Best light, or a few minutes either side of Sunrise or Sunset) turns bold with a small NOW tag, and updates by itself every half minute.
+- **Rounder satellite text.** The Reality check's "Forecast high cloud" figure is now a whole number (it showed 88.56666666666666% before).
+- **A fuller link preview.** The text shown when you share the AfterGlow link now mentions the printable one-page shoot card as well as sunrise and sunset forecasts and sun and moon planning.
+
 **2.5.19**
 - **A permanent What's new link.** Settings now has **What's new**, between Help & how it works and Buy me a coffee, and it opens this list.
 - **A one-time "New" bar after an update.** When a release adds something you might not find on your own, a thin bar appears once under the place picker, with a link here. Tap **×** to dismiss it. It shows once per release on each device, and never to someone using AfterGlow for the first time.
