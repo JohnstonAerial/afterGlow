@@ -1,4 +1,4 @@
-<!-- Afterglow v2.5.21 -->
+<!-- Afterglow v2.5.22 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -525,6 +525,11 @@
   .ob-types{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
   .ob-type{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border:1px solid var(--line); border-radius:12px; background:transparent; color:var(--slate); font:inherit; font-size:12.5px; cursor:pointer; }
   .ob-type.on{ border-color:var(--gold); color:var(--cream, inherit); font-weight:700; background:var(--panel2, rgba(240,178,75,.1)); }
+  .plan-saved{ display:flex; gap:8px; align-items:stretch; margin-bottom:8px; }   /* 2.5.22a: My plans rows */
+  .plan-saved-go{ flex:1 1 auto; min-width:0; text-align:left; background:var(--card); border:1px solid var(--line); color:var(--sand); border-radius:12px; padding:9px 12px; font-family:inherit; cursor:pointer; }
+  .plan-saved-go b{ display:block; font-size:15px; font-weight:600; overflow-wrap:anywhere; }
+  .plan-saved-go span{ display:block; font-size:12.5px; color:var(--slate); margin-top:2px; overflow-wrap:anywhere; }
+  .plan-saved-x{ flex:0 0 auto; background:transparent; border:1px solid var(--line); color:var(--slate); border-radius:12px; padding:0 12px; font-family:inherit; font-size:13px; cursor:pointer; }
   .plan-name-lbl{ display:block; font-size:12.5px; color: var(--slate); margin: 6px 0 4px; }
   .plan-tap-row{ margin: 0 0 8px; }
   .hdr-top{ flex-wrap: wrap; row-gap: 8px; }
@@ -598,6 +603,18 @@
   .set-link{ display:flex; justify-content:space-between; align-items:center; padding: 12px 0; border-bottom:1px solid var(--line); color: var(--sand); text-decoration:none; font-size:15px; }
   .set-link:last-child{ border-bottom:0; }
   .set-link span{ color: var(--slate); }
+  button.set-link{ width:100%; background:none; border:0; border-bottom:1px solid var(--line); font-family:inherit; cursor:pointer; text-align:left; }   /* 2.5.22b */
+  .bk-ta{ width:100%; min-height:84px; background:var(--card); border:1px solid var(--line); color:var(--sand); border-radius:12px; padding:9px 12px; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0 8px; resize:vertical; }
+  .bk-row{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .bk-row button, .bk-file{ background:var(--card); border:1px solid var(--line); color:var(--sand); border-radius:12px; padding:9px 12px; font-size:14px; font-family:inherit; cursor:pointer; }
+  .bk-msg{ font-size:13.5px; color:var(--gold); margin:6px 0; overflow-wrap:anywhere; }
+  .bk-banner{ display:none; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; padding:10px 12px; border:1px solid var(--gold); border-radius:12px; background:rgba(201,162,74,.10); font-size:14px; line-height:1.4; }   /* 2.5.22d: back-up reminder, like the checklist's */
+  body.bk-dirty .bk-banner{ display:flex; }
+  .bk-banner span{ flex:1 1 220px; min-width:0; }
+  .bk-banner button{ font:inherit; font-size:13.5px; border-radius:10px; cursor:pointer; padding:7px 12px; }
+  .bk-banner .bk-go{ background:var(--gold); border:1px solid var(--gold); color:#1b1b1f; font-weight:600; }
+  .bk-banner .bk-x{ background:transparent; border:1px solid var(--line); color:var(--slate); padding:7px 10px; }
+  .bk-h{ font-size:12.5px; color:var(--slate); margin:12px 0 2px; text-transform:uppercase; letter-spacing:.08em; font-family:'IBM Plex Mono', monospace; }
   html[data-theme="light"] .set-panel{ box-shadow: 0 12px 30px rgba(30,35,70,0.22); }
   .theme-panel{ position:absolute; right:0; top: calc(100% + 8px); z-index: 6000; width: 230px; padding: 10px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
   .theme-panel[hidden]{ display:none; }
@@ -709,6 +726,7 @@
         <div class="set-row"><span class="set-k">Units</span><div class="set-seg" role="group" aria-label="Units"><button type="button" data-unit="mi">mi</button><button type="button" data-unit="km">km</button></div></div>
         <div class="set-row"><span class="set-k">Text size</span><div class="set-seg" role="group" aria-label="Text size"><button type="button" data-bigtext="0">Normal</button><button type="button" data-bigtext="1">Large</button></div></div>
         <div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
+        <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
         <a class="set-link" href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener" aria-label="Help and how it works (opens the README in a new tab)">Help &amp; how it works <span aria-hidden="true">›</span></a>
         <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
         <a class="set-link" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)">☕ Buy me a coffee <span aria-hidden="true">›</span></a>
@@ -730,6 +748,8 @@
     <button id="locBtn" aria-label="Change location"><span aria-hidden="true">📍</span><span class="loc-name" id="locName">Choose location</span><span class="loc-change">Change ▾</span></button>
   </header>
 
+  <div class="bk-banner" id="bkBanner" role="status"><span>⚠ <b>Your saved plans and things in the way are on this device only.</b> Back them up so you do not lose them.</span><button type="button" class="bk-go" id="bkBannerGo">Back up now</button><button type="button" class="bk-x" id="bkBannerX" aria-label="Dismiss">✕</button></div>
+
   <div id="app"><div class="loading">Reading the sky…</div></div>
 
   <footer>
@@ -737,7 +757,7 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.5.21</span>
+    <span class="version">v2.5.22</span>
   </footer>
 </div>
 
@@ -750,6 +770,21 @@
     <div class="modal-actions">
       <button id="closeModal">Cancel</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="backupBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <h3 id="backupTitle">Back up &amp; restore</h3>
+    <div class="tier-note" id="bkSummary" style="margin-top:0"></div>
+    <div class="bk-row"><button type="button" id="bkCopy">Copy code</button><button type="button" id="bkSave">Save file</button><button type="button" id="bkShare" hidden>Share…</button></div>
+    <div class="tier-note" id="bkHint" style="margin-top:2px"></div>
+    <div class="bk-h">Restore</div>
+    <div class="tier-note" style="margin-top:2px">Paste a backup code, or restore from a backup file. Restoring adds your saved plans and things in the way to what is already here, and brings back your home place, units, text size and theme.</div>
+    <textarea class="bk-ta" id="bkText" placeholder="Paste backup code here" aria-label="Backup code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    <div class="bk-row"><button type="button" id="bkRestore">Restore from code</button><label class="bk-file">Restore from file…<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
+    <div class="bk-msg" id="bkMsg" role="status"></div>
+    <div class="modal-actions"><button id="closeBackupModal">Close</button></div>
   </div>
 </div>
 
@@ -3504,9 +3539,13 @@ function planLink(p){
   if(ob) q.set("ob", ob);
   return location.origin + location.pathname + "?" + q.toString();
 }
-function planFromLink(){
+// 2.5.22a: saved plans. Each is the same link Share copies (place, date, time, Subject, height, things in the way), kept on this device under a name.
+const PLANS_KEY = "afterglow_plans";
+function loadPlans(){ try{ const a = JSON.parse(localStorage.getItem(PLANS_KEY)); return Array.isArray(a) ? a.filter(x => x && x.id && x.name && x.link) : []; }catch(e){ return []; } }
+function savePlans(a){ try{ localStorage.setItem(PLANS_KEY, JSON.stringify(a.slice(0, 40))); return true; }catch(e){ return false; } }
+function planFromLink(search){
   try{
-    const q = new URLSearchParams(location.search);
+    const q = new URLSearchParams(search != null ? search : location.search);
     if(q.get("view") !== "plan") return null;
     const lat = parseFloat(q.get("lat")), lon = parseFloat(q.get("lon"));
     if(!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
@@ -4410,6 +4449,16 @@ function renderPlan(app, tabsHtml){
   html += foldBody("view", vTitle, parts.view || "", false, "two");
   html += (parts.subj || "") + (parts.find || "");
   html += foldBody("dial", "Sky view<span class=\"sub\">top-down, north up</span>", parts.dial || "", false, "two");
+  const myPlans = loadPlans();
+  const plansInner = `<div class="note" style="margin-bottom:6px;">Keep this plan (place, date, time, Subject, height and things in the way) on this device, so you can open it again later.</div>
+    <input class="plan-name" id="planSaveName" maxlength="50" placeholder="Name this plan (optional)" aria-label="Name this plan" value="">
+    <div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="planSaveBtn">💾 Save this plan</button></div>
+    ${p.plansMsg ? `<div class="note" style="margin-bottom:8px;color:var(--gold)">${esc(p.plansMsg)}</div>` : ""}
+    ${myPlans.length ? myPlans.map(x => `<div class="plan-saved"><button class="plan-saved-go" data-plan-load="${esc(x.id)}"><b>${esc(x.name)}</b><span>${esc(x.place || "")}${x.date ? " · " + esc(x.date >= planToday(null) ? planDayLabel(x.date) : planDayLabel(x.date) + " (passed, opens on today)") : ""}</span></button><button class="plan-saved-x" data-plan-del="${esc(x.id)}">${p.plansDel === x.id ? "Tap again" : "Delete"}</button></div>`).join("") : '<div class="note" style="margin-bottom:8px;">No saved plans yet.</div>'}
+    <div class="plan-name-lbl">Load a plan from a link</div>
+    <input class="plan-name" id="planLoadLink" placeholder="Paste a plan link here" aria-label="Paste a plan link" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="plan-seg"><button class="plan-seg-b" id="planLoadBtn">Open this link</button></div>`;
+  html += foldBody("plans", "My plans<span class=\"sub\">" + (myPlans.length ? myPlans.length + " saved" : "save, load, paste a link") + "</span>", plansInner, !!p.plansMsg);
   html += foldBody("tools", "Share, calendar &amp; print", (parts.share || "") + (parts.cal || ""), !!p.shareMsg);
   html += `<div class="map-note" style="margin-top:4px;">Times and directions are calculated for a flat horizon, so hills and buildings change what you see. No sky forecast past about ten days. Forecasts shift, so check again closer to the day.${esc(tzNote)}</div>` + (parts.chk || "");
   app.innerHTML = html;
@@ -4558,6 +4607,34 @@ function renderPlan(app, tabsHtml){
   document.querySelectorAll(".plan-seg-b[data-tap]").forEach(b => b.addEventListener("click", () => { p.tap = b.dataset.tap; render(); }));
   document.querySelectorAll(".plan-seg-b[data-finder]").forEach(b => b.addEventListener("click", () => { p.finder = b.dataset.finder; render(); }));
   const stSel = $("planSubjType"); if(stSel) stSel.addEventListener("change", () => { if(p.subject){ p.subject.type = stSel.value; saveUi(); render(); } });
+  const openPlanLink = (link, label) => {
+    let q = ""; try{ q = new URL(link, location.href).search; }catch(e){}
+    const np = q ? planFromLink(q) : null;
+    if(!np){ p.plansMsg = "That doesn't look like an AfterGlow plan link."; render(); return; }
+    let note = "";
+    try{ const n = importObst(np.loc, np.obIn); if(n) note = " Added " + n + (n === 1 ? " thing" : " things") + " in the way."; }catch(e){}
+    if(np.date && np.date < planToday(np.loc.tz)){ np.date = null; np.linkMin = null; note += " That date has passed, so it opened on today."; }
+    np.fold = p.fold; np.plansMsg = "Opened " + (label || np.loc.name) + "." + note;
+    state.plan = np; saveUi(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const psv = $("planSaveBtn");
+  if(psv) psv.addEventListener("click", () => {
+    const nameIn = $("planSaveName"), typed = nameIn ? nameIn.value.trim().slice(0, 50) : "";
+    const sub = p.subject && p.subject.name && p.subject.name !== "Subject" ? p.subject.name : "";
+    const name = typed || ((sub || p.loc.name) + " · " + planDayLabel(p.date));
+    const list = loadPlans(), same = list.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+    const entry = { id: same >= 0 ? list[same].id : "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, link: planLink(p), place: p.loc.name, date: p.date, ts: Date.now() };
+    if(same >= 0) list.splice(same, 1);
+    list.unshift(entry);
+    p.plansMsg = savePlans(list) ? (same >= 0 ? "Updated “" + name + "”." : "Saved “" + name + "”.") : "Couldn't save on this device (storage is full or blocked).";
+    render();
+  });
+  document.querySelectorAll("[data-plan-load]").forEach(b => b.addEventListener("click", () => { const x = loadPlans().find(y => y.id === b.dataset.planLoad); if(x) openPlanLink(x.link, x.name); }));
+  document.querySelectorAll("[data-plan-del]").forEach(b => b.addEventListener("click", () => {
+    if(p.plansDel !== b.dataset.planDel){ p.plansDel = b.dataset.planDel; render(); return; }
+    const list = loadPlans().filter(y => y.id !== b.dataset.planDel); savePlans(list); p.plansDel = null; p.plansMsg = "Deleted."; render();
+  }));
+  const plb = $("planLoadBtn"); if(plb) plb.addEventListener("click", () => { const v = ($("planLoadLink").value || "").trim(); if(!v){ p.plansMsg = "Paste a plan link first."; render(); return; } openPlanLink(v, ""); });
   const sn = $("planSubjName");
   if(sn) sn.addEventListener("change", () => { p.subject.name = sn.value.trim().slice(0, 40) || "Subject"; render(); });
   const doShare = async (mode) => {
@@ -5521,6 +5598,141 @@ function applyBigText(on){
   bar.querySelector(".nb-x").addEventListener("click", () => { bar.remove(); try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   bar.querySelector("a").addEventListener("click", () => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   app.parentNode.insertBefore(bar, app);
+})();
+// ---------- Back up & restore (2.5.22b): saved plans, things in the way, home place and settings, as a code or a file ----------
+(function(){
+  const bd = document.getElementById("backupBackdrop"), link = document.getElementById("backupLink");
+  if(!bd || !link) return;
+  const g = id => document.getElementById(id), PFX = "AFTERGLOW-BACKUP-1:";
+  const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const jget = (k, d) => { try{ const v = JSON.parse(lsGet(k)); return v == null ? d : v; }catch(e){ return d; } };
+  const obstCount = o => Object.keys(o || {}).reduce((n, k) => n + (Array.isArray(o[k]) ? o[k].length : 0), 0);
+  const build = () => {
+    const loc = jget("afterglow_loc", null);
+    return { app: "afterglow", v: 1, saved: new Date().toISOString(), plans: loadPlans(), obst: jget(OBST_KEY, {}), loc: (loc && loc.name && loc.name !== MYLOC && loc.name !== "Current location") ? loc : null, recent: loadRecents(), units: lsGet(UNITS_KEY), theme: lsGet("ag_theme"), bigtext: lsGet(BIGTEXT_KEY) };
+  };
+  const toCode = o => PFX + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  const fromText = t => {
+    t = String(t || "").trim();
+    if(t.length > 3000000) throw new Error("too big");
+    const raw = t.startsWith(PFX) ? decodeURIComponent(escape(atob(t.slice(PFX.length).replace(/\s+/g, "")))) : t;
+    const o = JSON.parse(raw);
+    if(!o || o.app !== "afterglow" || typeof o !== "object") throw new Error("not a backup");
+    return o;
+  };
+  const say = (t, bad) => { const m = g("bkMsg"); m.textContent = t; m.style.color = bad ? "#e0775f" : ""; };
+  const fresh = () => {
+    const b = build(), np = b.plans.length, no = obstCount(b.obst);
+    g("bkSummary").textContent = "This device has " + np + " saved plan" + (np === 1 ? "" : "s") + ", " + no + " thing" + (no === 1 ? "" : "s") + " in the way" + (b.loc ? ", and your home place " + b.loc.name : "") + ". A backup holds all of that plus units, text size and theme. It stays on your device unless you copy or save it.";
+    g("bkText").value = ""; say("");
+  };
+  // Back-up reminder, like the checklist's: shown after a plan or a thing in the way is saved, changed or removed; cleared by a finished backup or the X.
+  const BK_WATCH = [PLANS_KEY, OBST_KEY];
+  let bkReady = false; setTimeout(() => { bkReady = true; }, 2000);
+  try{
+    const q = location.search || "";
+    if(/[?&]notrack(=|&|$)/.test(q)) localStorage.setItem("agNoTrack", "1"); else if(/[?&]track(=|&|$)/.test(q)) localStorage.removeItem("agNoTrack");
+  }catch(e){}
+  const bkOff = () => { try{ return localStorage.getItem("agNoTrack") === "1"; }catch(e){ return false; } };
+  const bkMark = () => { if(bkReady && !bkOff()) document.body.classList.add("bk-dirty"); };
+  const bkClear = () => document.body.classList.remove("bk-dirty");
+  try{
+    const si = Storage.prototype.setItem, ri = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function(k, v){ if(this === window.localStorage && BK_WATCH.indexOf(k) > -1 && this.getItem(k) !== String(v)) bkMark(); return si.apply(this, arguments); };
+    Storage.prototype.removeItem = function(k){ if(this === window.localStorage && BK_WATCH.indexOf(k) > -1 && this.getItem(k) !== null) bkMark(); return ri.apply(this, arguments); };
+  }catch(e){}
+  const open = on => { bd.classList.toggle("open", on); if(on) fresh(); };
+  g("bkBannerGo").addEventListener("click", () => { open(true); });
+  g("bkBannerX").addEventListener("click", bkClear);
+  link.addEventListener("click", e => { e.stopPropagation(); const p = document.getElementById("setPanel"); if(p) p.hidden = true; open(true); });
+  g("closeBackupModal").addEventListener("click", () => open(false));
+  bd.addEventListener("click", e => { if(e.target === bd) open(false); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") bd.classList.remove("open"); });
+  g("bkCopy").addEventListener("click", async () => {
+    const code = toCode(build());
+    try{ await navigator.clipboard.writeText(code); bkClear(); say("Code copied. Paste it somewhere safe, like Notes or an email to yourself."); }
+    catch(e){ g("bkText").value = code; g("bkText").select(); say("Couldn't copy by itself. The code is in the box below: select it and copy."); }
+  });
+  // Same ways of saving as the checklist's backup: a Save dialog on desktop Chrome and Edge, the share sheet on phones and tablets (choose Save to Files, AirDrop, email...), and a plain download as the fallback. Share... sends the code as text where it makes sense.
+  const HAS_SHARE = (() => { try{
+    if(typeof navigator.share !== "function") return false;
+    const f = new File(["{}"], "x.json", { type: "application/json" });
+    const fileShare = !!(navigator.canShare && navigator.canShare({ files: [f] })), touch = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+    return !!window.showSaveFilePicker || !fileShare || !touch;
+  }catch(e){ return false; } })();
+  const sheet = (() => { try{ return typeof navigator.share === "function" && !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); }catch(e){ return false; } })();
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || "");
+  g("bkHint").innerHTML = (HAS_SHARE ? "<b>Save file</b> keeps a .json file on this device. <b>Share…</b> sends the code to yourself or someone else, for example by " + (apple ? "AirDrop, Messages or email. " : "email or a messaging app. ")
+    : sheet ? (apple ? "<b>Save file</b> opens your share sheet: choose <b>Save to Files</b>, or send the backup to yourself by AirDrop, Messages or email. " : "<b>Save file</b> opens your share sheet: choose where to save the backup, or send it to yourself by email or a messaging app. ")
+    : "<b>Save file</b> keeps a .json file on this device. ") + "<b>Copy code</b> puts the code on your clipboard.";
+  if(HAS_SHARE) g("bkShare").hidden = false;
+  g("bkShare").addEventListener("click", async () => {
+    const code = toCode(build());
+    try{ await navigator.share({ text: code }); bkClear(); say("Shared. To restore it, paste the code here and tap Restore from code."); }
+    catch(e){ if(e && e.name === "AbortError") return; say("Sharing isn't available here. Use Copy code or Save file.", true); }
+  });
+  g("bkSave").addEventListener("click", async () => {
+    const nd = new Date(), p2 = n => String(n).padStart(2, "0");
+    const name = "afterglow-backup-" + nd.getFullYear() + "-" + p2(nd.getMonth() + 1) + "-" + p2(nd.getDate()) + ".json";
+    const file = new File([JSON.stringify(build(), null, 1)], name, { type: "application/json" });
+    const done = "Backup complete. Restore it any time with Restore from file…"; 
+    if(window.showSaveFilePicker){
+      try{
+        const h = await window.showSaveFilePicker({ id: "afterglow-backup", startIn: "documents", suggestedName: name, types: [{ description: "AfterGlow backup", accept: { "application/json": [".json"] } }] });
+        const w = await h.createWritable(); await w.write(file); await w.close(); bkClear(); say(done); return;
+      }catch(e){ if(e && e.name === "AbortError") return; }
+    }
+    let shareErr = null;
+    try{
+      if(!HAS_SHARE && navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file] }); bkClear(); say(done); return; }
+    }catch(e){ if(e && e.name === "AbortError") return; shareErr = e; }
+    try{
+      const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      bkClear(); say(shareErr ? "The share sheet didn't open (" + (shareErr.name || "error") + "), so the file was downloaded instead. Tap Save file again to choose where to save it." : "Backup started. If your browser asks, choose where to save it. Restore it any time with Restore from file…");
+    }catch(e){ say("Couldn't save a file here. Use Copy code instead.", true); }
+  });
+  const okLoc = x => x && typeof x.name === "string" && isFinite(x.lat) && isFinite(x.lon) && Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180;
+  const restore = o => {
+    let np = 0, no = 0;
+    const plans = loadPlans(), have = new Set(plans.map(x => x.link));
+    (Array.isArray(o.plans) ? o.plans : []).slice(0, 60).forEach(x => {
+      if(!x || typeof x.link !== "string" || typeof x.name !== "string" || !/[?&]view=plan(&|$)/.test(x.link) || x.link.length > 6000 || have.has(x.link)) return;
+      const clean = t => String(t || "").replace(/[<>]/g, "").slice(0, 80);
+      plans.push({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: clean(x.name) || "Plan", link: x.link, place: clean(x.place), date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") ? x.date : null, ts: +x.ts || Date.now() });
+      have.add(x.link); np++;
+    });
+    savePlans(plans);
+    const all = jget(OBST_KEY, {}), inO = (o.obst && typeof o.obst === "object") ? o.obst : {};
+    Object.keys(inO).slice(0, 200).forEach(k => {
+      if(!/^-?\d{1,2}\.\d{3},-?\d{1,3}\.\d{3}$/.test(k) || !Array.isArray(inO[k])) return;
+      const cur = Array.isArray(all[k]) ? all[k] : [], sig = z => [z.type, Math.round(z.a1), Math.round(z.a2), Math.round(z.d), Math.round(z.h)].join(",");
+      const seen = new Set(cur.map(sig));
+      inO[k].slice(0, 40).forEach(z => {
+        if(!z || !OB_TYPES.some(q => q[0] === z.type) || ![z.a1, z.a2, z.h, z.d].every(isFinite) || z.a1 < 0 || z.a1 > 360 || z.a2 < 0 || z.a2 > 360 || z.h <= 0 || z.h > 30000 || z.d <= 0 || z.d > 500000 || seen.has(sig(z))) return;
+        cur.push({ name: String(z.name || "").replace(/[<>&"'`]/g, "").slice(0, 30) || "Obstacle", type: z.type, a1: z.a1, a2: z.a2, h: z.h, d: z.d }); seen.add(sig(z)); no++;
+      });
+      if(cur.length) all[k] = cur;
+    });
+    try{ localStorage.setItem(OBST_KEY, JSON.stringify(all)); }catch(e){}
+    try{
+      if(okLoc(o.loc) && o.loc.name !== MYLOC) localStorage.setItem("afterglow_loc", JSON.stringify({ name: o.loc.name.slice(0, 80), lat: o.loc.lat, lon: o.loc.lon, tz: o.loc.tz || null }));
+      const rec = loadRecents(); (Array.isArray(o.recent) ? o.recent : []).slice(0, 6).reverse().forEach(x => { if(okLoc(x) && !rec.some(r => Math.abs(r.lat - x.lat) < 0.002 && Math.abs(r.lon - x.lon) < 0.002)) rec.push({ name: x.name.slice(0, 80), lat: x.lat, lon: x.lon, tz: x.tz || null }); });
+      localStorage.setItem(RECENT_KEY, JSON.stringify(rec.slice(0, RECENT_MAX)));
+      if(o.units === "mi" || o.units === "km") localStorage.setItem(UNITS_KEY, o.units);
+      if(["auto", "light", "dark"].includes(o.theme)) localStorage.setItem("ag_theme", o.theme);
+      if(o.bigtext === "0" || o.bigtext === "1") localStorage.setItem(BIGTEXT_KEY, o.bigtext);
+    }catch(e){}
+    return { np, no };
+  };
+  const run = text => {
+    let o; try{ o = fromText(text); }catch(e){ say("That doesn't look like an AfterGlow backup.", true); return; }
+    const r = restore(o);
+    say("Restored: " + r.np + " new plan" + (r.np === 1 ? "" : "s") + " and " + r.no + " new thing" + (r.no === 1 ? "" : "s") + " in the way, plus your place and settings. Reloading…");
+    setTimeout(() => location.reload(), 1300);
+  };
+  g("bkRestore").addEventListener("click", () => { const t = g("bkText").value.trim(); if(!t){ say("Paste a backup code first, or choose a backup file.", true); return; } run(t); });
+  g("bkFile").addEventListener("change", () => { const f = g("bkFile").files && g("bkFile").files[0]; if(!f) return; if(f.size > 3000000){ say("That file is too big to be an AfterGlow backup.", true); return; } const r = new FileReader(); r.onload = () => run(String(r.result || "")); r.onerror = () => say("Couldn't read that file.", true); r.readAsText(f); });
 })();
 // ---------- Settings panel (2.5.14d): units, larger text and theme, using the same code as the old header buttons ----------
 (function(){
