@@ -1,4 +1,4 @@
-<!-- Afterglow v2.5.24 -->
+<!-- Afterglow v2.5.25 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,6 +240,10 @@
   .rc-note{ margin-top:8px; font-size:12px; line-height:1.4; color: var(--slate); }
   /* 2.5.24: "How was the sky?" rating card, after the glow time */
   .rate-card{ border:1px solid var(--line); border-left:4px solid var(--gold); background: var(--card); border-radius:14px; padding:14px 16px 14px; margin:14px 0 12px; }
+  .rate-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .rate-hide{ background:transparent; border:0; color: var(--slate); font:600 12px system-ui,sans-serif; padding:6px 4px 6px 10px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+  .rate-slim{ display:flex; width:100%; box-sizing:border-box; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 12px; padding:11px 14px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:14px; background: var(--card); color: var(--sand); font:600 14px system-ui,sans-serif; text-align:left; cursor:pointer; }
+  .rate-slim span{ color: var(--slate); font-weight:500; font-size:13px; }
   .rate-head{ font:600 11px/1.2 ui-monospace,Menlo,monospace; letter-spacing:.14em; text-transform:uppercase; color: var(--slate); }
   .rate-q{ margin-top:10px; font:600 18px/1.25 Georgia,serif; color: var(--sand); }
   .rate-text{ margin:6px 0 10px; font-size:14px; line-height:1.45; color: var(--sand); }
@@ -738,6 +742,7 @@
         <div class="set-row"><span class="set-k">Units</span><div class="set-seg" role="group" aria-label="Units"><button type="button" data-unit="mi">mi</button><button type="button" data-unit="km">km</button></div></div>
         <div class="set-row"><span class="set-k">Text size</span><div class="set-seg" role="group" aria-label="Text size"><button type="button" data-bigtext="0">Normal</button><button type="button" data-bigtext="1">Large</button></div></div>
         <div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
+        <div class="set-row"><span class="set-k">Sky rating card</span><div class="set-seg" role="group" aria-label="Sky rating card"><button type="button" data-rate="show">Show</button><button type="button" data-rate="hide">Hide</button></div></div>
         <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
         <a class="set-link" href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener" aria-label="Help and how it works (opens the README in a new tab)">Help &amp; how it works <span aria-hidden="true">›</span></a>
         <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
@@ -769,7 +774,7 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.5.24</span>
+    <span class="version">v2.5.25</span>
   </footer>
 </div>
 
@@ -792,7 +797,7 @@
     <div class="bk-row"><button type="button" id="bkCopy">Copy code</button><button type="button" id="bkSave">Save file</button><button type="button" id="bkShare" hidden>Share…</button></div>
     <div class="tier-note" id="bkHint" style="margin-top:2px"></div>
     <div class="bk-h">Restore</div>
-    <div class="tier-note" style="margin-top:2px">Paste a backup code, or restore from a backup file. Restoring adds your saved plans and things in the way to what is already here, and brings back your home place, units, text size and theme.</div>
+    <div class="tier-note" style="margin-top:2px">Paste a backup code, or restore from a backup file. Restoring adds your saved plans and things in the way to what is already here, and brings back your home place, units, text size, theme and sky rating card setting.</div>
     <textarea class="bk-ta" id="bkText" placeholder="Paste backup code here" aria-label="Backup code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
     <div class="bk-row"><button type="button" id="bkRestore">Restore from code</button><label class="bk-file">Restore from file…<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
     <div class="bk-msg" id="bkMsg" role="status"></div>
@@ -3058,8 +3063,12 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.5.24";
+const RATE_VER = "2.5.25";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
+// 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
+const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
+function rateOff(){ try{ return localStorage.getItem(RATE_OFF_KEY) === "1"; }catch(e){ return false; } }
+function rateHead(t){ return `<div class="rate-top"><div class="rate-head">${t}</div><button type="button" class="rate-hide" id="rateHide" aria-label="Fold this card to one line">Hide</button></div>`; }
 function rateLsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function rateLsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function rateKey(eventIso){ const l = state.loc; return [l.lat.toFixed(2), l.lon.toFixed(2), eventIso].join("|"); }
@@ -3083,6 +3092,7 @@ function rateSnapSave(s, sF, eventIso, mode){
 function rateSlot(){
   const el = $("rateSlot"); if(!el) return;
   el.innerHTML = "";
+  if(rateOff()) return;
   try{
     // 2.5.24: ask about the most recent of today's two events (glow passed 5 minutes to 12 hours ago), whichever day or mode is on screen.
     // After sunset the app opens on tomorrow's sunrise, so tying the card to the viewed day would hide it exactly when people want it.
@@ -3100,17 +3110,26 @@ function rateSlot(){
     if(!s) return;
     const sF = s.fc ? Object.assign({}, s, s.fc) : s;
     const key = rateKey(eventIso), what = mode === "evening" ? "sunset" : "sunrise", lbl = mode === "evening" ? "tonight\u2019s sunset" : "this morning\u2019s sunrise";
-    const done = rateLsGet("ag-rated");
-    if(done && done.key === key){
-      el.innerHTML = `<div class="rate-card"><div class="rate-head">Thanks</div><div class="rate-text">You rated ${lbl} <b>${done.band}</b>. It helps me check the score against real skies.</div></div>`;
+    const done = rateLsGet("ag-rated"), isDone = !!(done && done.key === key);
+    let folded = null; try{ folded = localStorage.getItem(RATE_MIN_KEY); }catch(e){}
+    if(folded === key){
+      el.innerHTML = `<button type="button" class="rate-slim" id="rateOpen">How was the sky? <span>${isDone ? "You rated it " + done.band : "Tap to rate"}</span></button>`;
+      $("rateOpen").addEventListener("click", () => { try{ localStorage.removeItem(RATE_MIN_KEY); }catch(e){} rateSlot(); });
       return;
     }
-    el.innerHTML = `<div class="rate-card"><div class="rate-head">How was the sky?</div>
+    const fold = () => { const h = $("rateHide"); if(h) h.addEventListener("click", () => { try{ localStorage.setItem(RATE_MIN_KEY, key); }catch(e){} rateSlot(); }); };
+    if(isDone){
+      el.innerHTML = `<div class="rate-card">${rateHead("Thanks")}<div class="rate-text">You rated ${lbl} <b>${done.band}</b>. It helps me check the score against real skies.</div></div>`;
+      fold();
+      return;
+    }
+    el.innerHTML = `<div class="rate-card">${rateHead("How was the sky?")}
       <div class="rate-q">How did ${lbl} look to you?</div>
       <div class="rate-bands" role="group" aria-label="Your rating">${RATE_BANDS.map(b => `<button type="button" data-band="${b}" aria-pressed="false">${b}</button>`).join("")}</div>
       <input class="rate-note" id="rateNote" type="text" maxlength="160" placeholder="Optional: what did the sky do?" autocomplete="off">
       <button type="button" class="rate-send" id="rateSend" disabled>Send my rating</button>
       <div class="rate-fine" id="rateFine">Sends your rating, your note, and what the app showed for ${lbl}: the scores, cloud numbers and airport and satellite readings. Your place is rounded to about 1 km. No name, no account.</div></div>`;
+    fold();
     let band = null;
     el.querySelectorAll(".rate-bands button").forEach(b => b.addEventListener("click", () => {
       band = b.dataset.band;
@@ -4754,7 +4773,8 @@ function renderPlan(app, tabsHtml){
   const lenChg = () => { const h = Math.max(0, Math.min(12, parseInt($("calLenH").value) || 0)), m = Math.max(0, Math.min(59, parseInt($("calLenM").value) || 0)); calSet({ lenKind: "fixed", lenMin: Math.max(15, h * 60 + m) }); };
   ["calLenH", "calLenM"].forEach(id => { const e = $(id); if(e) e.addEventListener("change", lenChg); });
   document.querySelectorAll("[data-vm]").forEach(b => b.addEventListener("click", () => { p.vmode = b.dataset.vm; if(p.alt == null) p.alt = 400; saveUi(); render(); }));
-  document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { setUnits(b.dataset.unit === "m" ? "km" : "mi"); saveUi(); render(); }));
+  // 2.5.25: only the Plan tab's own Use meters / Use feet button (data-unit m or ft). Before, this also grabbed the Settings mi / km buttons, so tapping km in Settings was switched straight back to miles once the Plan tab had been drawn.
+  document.querySelectorAll('[data-unit="m"],[data-unit="ft"]').forEach(b => b.addEventListener("click", () => { setUnits(b.dataset.unit === "m" ? "km" : "mi"); saveUi(); render(); }));
   document.querySelectorAll("[data-altq]").forEach(b => b.addEventListener("click", () => { p.alt = +b.dataset.altq; saveUi(); render(); }));
   const altIn = $("planAlt");
   if(altIn) altIn.addEventListener("change", () => { const v = parseFloat(altIn.value); if(isFinite(v) && v >= 0) p.alt = lenIn(v, planUnit()); saveUi(); render(); });
@@ -5708,21 +5728,32 @@ function applyBigText(on){
   const obstCount = o => Object.keys(o || {}).reduce((n, k) => n + (Array.isArray(o[k]) ? o[k].length : 0), 0);
   const build = () => {
     const loc = jget("afterglow_loc", null);
-    return { app: "afterglow", v: 1, saved: new Date().toISOString(), plans: loadPlans(), obst: jget(OBST_KEY, {}), loc: (loc && loc.name && loc.name !== MYLOC && loc.name !== "Current location") ? loc : null, recent: loadRecents(), units: lsGet(UNITS_KEY), theme: lsGet("ag_theme"), bigtext: lsGet(BIGTEXT_KEY) };
+    return { app: "afterglow", v: 1, saved: new Date().toISOString(), plans: loadPlans(), obst: jget(OBST_KEY, {}), loc: (loc && loc.name && loc.name !== MYLOC && loc.name !== "Current location") ? loc : null, recent: loadRecents(), units: lsGet(UNITS_KEY), theme: lsGet("ag_theme"), bigtext: lsGet(BIGTEXT_KEY), ratehide: lsGet(RATE_OFF_KEY) === "1" ? "1" : "0" };
   };
   const toCode = o => PFX + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const fromText = t => {
     t = String(t || "").trim();
     if(t.length > 3000000) throw new Error("too big");
-    const raw = t.startsWith(PFX) ? decodeURIComponent(escape(atob(t.slice(PFX.length).replace(/\s+/g, "")))) : t;
-    const o = JSON.parse(raw);
+    // 2.5.25: find the code anywhere in what was pasted, in any capitals (an iPhone text field can turn AFTERGLOW into afterglow), ignoring quote marks, spaces, line breaks and words around it.
+    const m = /afterglow-backup-1:\s*([A-Za-z0-9+\/=\s]+)/i.exec(t);
+    let raw = t;
+    if(m){
+      // Words after the code look like more code, so drop trailing pieces until what is left reads as a backup.
+      const parts = m[1].trim().split(/\s+/); raw = null;
+      for(let n = parts.length; n > 0 && raw == null; n--){
+        let b = parts.slice(0, n).join(""); const pad = b.indexOf("="); if(pad >= 0) b = b.slice(0, pad) + b.slice(pad).match(/^=*/)[0];
+        try{ const r = decodeURIComponent(escape(atob(b))); JSON.parse(r); raw = r; }catch(e){}
+      }
+      if(raw == null){ const er = new Error("cut"); er.agMsg = "Found the start of a backup code, but the rest looks cut short or changed. Copy the whole code again and paste it here."; throw er; }
+    }
+    let o; try{ o = JSON.parse(raw); }catch(e){ const er = new Error("bad"); er.agMsg = m ? "Found the start of a backup code, but the rest looks cut short or changed. Copy the whole code again and paste it here." : "That doesn't look like an AfterGlow backup. A code starts with AFTERGLOW-BACKUP-1:"; throw er; }
     if(!o || o.app !== "afterglow" || typeof o !== "object") throw new Error("not a backup");
     return o;
   };
   const say = (t, bad) => { const m = g("bkMsg"); m.textContent = t; m.style.color = bad ? "#e0775f" : ""; };
   const fresh = () => {
     const b = build(), np = b.plans.length, no = obstCount(b.obst);
-    g("bkSummary").textContent = "This device has " + np + " saved plan" + (np === 1 ? "" : "s") + ", " + no + " thing" + (no === 1 ? "" : "s") + " in the way" + (b.loc ? ", and your home place " + b.loc.name : "") + ". A backup holds all of that plus units, text size and theme. It stays on your device unless you copy or save it.";
+    g("bkSummary").textContent = "This device has " + np + " saved plan" + (np === 1 ? "" : "s") + ", " + no + " thing" + (no === 1 ? "" : "s") + " in the way" + (b.loc ? ", and your home place " + b.loc.name : "") + ". A backup holds all of that plus units, text size, theme and the sky rating card setting. It stays on your device unless you copy or save it.";
     g("bkText").value = ""; say("");
   };
   // Back-up reminder, like the checklist's: shown after a plan or a thing in the way is saved, changed or removed; cleared by a finished backup or the X.
@@ -5821,17 +5852,36 @@ function applyBigText(on){
       if(o.units === "mi" || o.units === "km") localStorage.setItem(UNITS_KEY, o.units);
       if(["auto", "light", "dark"].includes(o.theme)) localStorage.setItem("ag_theme", o.theme);
       if(o.bigtext === "0" || o.bigtext === "1") localStorage.setItem(BIGTEXT_KEY, o.bigtext);
+      if(o.ratehide === "1") localStorage.setItem(RATE_OFF_KEY, "1"); else if(o.ratehide === "0") localStorage.removeItem(RATE_OFF_KEY);   // 2.5.25: the Sky rating card switch; a backup from before this has no such field and leaves it alone
     }catch(e){}
     return { np, no };
   };
   const run = text => {
-    let o; try{ o = fromText(text); }catch(e){ say("That doesn't look like an AfterGlow backup.", true); return; }
+    let o; try{ o = fromText(text); }catch(e){ say(e && e.agMsg ? e.agMsg : "That doesn't look like an AfterGlow backup.", true); return; }
     const r = restore(o);
-    say("Restored: " + r.np + " new plan" + (r.np === 1 ? "" : "s") + " and " + r.no + " new thing" + (r.no === 1 ? "" : "s") + " in the way, plus your place and settings. Reloading…");
-    setTimeout(() => location.reload(), 1300);
+    const done = "Restored: " + r.np + " new plan" + (r.np === 1 ? "" : "s") + " and " + r.no + " new thing" + (r.no === 1 ? "" : "s") + " in the way, plus your place and settings.";
+    say(done + " Reloading…");
+    // 2.5.25: the page reloads to apply the restore and lands on Today, which used to wipe the message in about a second. Keep it and show it again after the reload.
+    try{ sessionStorage.setItem("ag_restored_msg", done); }catch(e){}
+    setTimeout(() => location.reload(), 900);
   };
   g("bkRestore").addEventListener("click", () => { const t = g("bkText").value.trim(); if(!t){ say("Paste a backup code first, or choose a backup file.", true); return; } run(t); });
   g("bkFile").addEventListener("change", () => { const f = g("bkFile").files && g("bkFile").files[0]; if(!f) return; if(f.size > 3000000){ say("That file is too big to be an AfterGlow backup.", true); return; } const r = new FileReader(); r.onload = () => run(String(r.result || "")); r.onerror = () => say("Couldn't read that file.", true); r.readAsText(f); });
+})();
+// ---------- 2.5.25: show the "Restored" message again after the reload that applies a restore; it stays until tapped OK (or 30 s) ----------
+(function(){
+  let msg = null; try{ msg = sessionStorage.getItem("ag_restored_msg"); sessionStorage.removeItem("ag_restored_msg"); }catch(e){}
+  if(!msg) return;
+  const show = () => {
+    const d = document.createElement("div"); d.setAttribute("role", "status");
+    d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;width:min(88%,360px);padding:14px 16px;border-radius:12px;background:#1b1b1f;color:#f3efe6;border:1px solid #c9a24a;font:15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)";
+    const m = document.createElement("div"); m.textContent = msg; m.style.marginBottom = "10px";
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "OK";
+    b.style.cssText = "font:inherit;padding:8px 22px;border-radius:8px;border:1px solid #c9a24a;background:#c9a24a;color:#1b1b1f;cursor:pointer";
+    b.onclick = () => d.remove(); d.appendChild(m); d.appendChild(b); document.body.appendChild(d);
+    setTimeout(() => { if(d.parentNode) d.remove(); }, 30000);
+  };
+  if(document.body) show(); else document.addEventListener("DOMContentLoaded", show);
 })();
 // ---------- Settings panel (2.5.14d): units, larger text and theme, using the same code as the old header buttons ----------
 (function(){
@@ -5842,6 +5892,7 @@ function applyBigText(on){
     panel.querySelectorAll("[data-unit]").forEach(b => { const on = b.dataset.unit === u; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     const big = document.getElementById("textBtn").getAttribute("aria-pressed") === "true";
     panel.querySelectorAll("[data-bigtext]").forEach(b => { const on = (b.dataset.bigtext === "1") === big; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    panel.querySelectorAll("[data-rate]").forEach(b => { const on = (b.dataset.rate === "hide") === rateOff(); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     const th = document.documentElement.getAttribute("data-theme-pref") || "auto";
     panel.querySelectorAll("[data-th]").forEach(b => { const on = b.dataset.th === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
   };
@@ -5852,6 +5903,7 @@ function applyBigText(on){
   panel.addEventListener("click", e => e.stopPropagation());
   panel.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { if(agUnits() !== b.dataset.unit) press(document.getElementById("unitBtn")); sync(); }));
   panel.querySelectorAll("[data-bigtext]").forEach(b => b.addEventListener("click", () => { const big = document.getElementById("textBtn").getAttribute("aria-pressed") === "true"; if(big !== (b.dataset.bigtext === "1")) press(document.getElementById("textBtn")); sync(); }));
+  panel.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { try{ if(b.dataset.rate === "hide") localStorage.setItem(RATE_OFF_KEY, "1"); else localStorage.removeItem(RATE_OFF_KEY); }catch(e){} try{ rateSlot(); }catch(e){} sync(); }));
   panel.querySelectorAll("[data-th]").forEach(b => b.addEventListener("click", () => { const o = document.querySelector('.theme-opt[data-theme-pref="' + b.dataset.th + '"]'); if(o) press(o); sync(); }));
   document.addEventListener("click", () => { if(!busy && !panel.hidden) open(false); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden){ open(false); btn.focus(); } });
