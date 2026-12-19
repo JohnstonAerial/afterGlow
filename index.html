@@ -1,4 +1,4 @@
-<!-- Afterglow v2.5.26 -->
+<!-- Afterglow v2.5.27 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -779,7 +779,7 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.5.26</span>
+    <span class="version">v2.5.27</span>
   </footer>
 </div>
 
@@ -1548,11 +1548,13 @@ function looksLikeCoords(q){ return /^[\s\d.,;()\[\]°'"′″\-NSEWnsew]+$/.tes
 //  - abbreviations: "Mt Pleasant" / "Mount Pleasant", "St Paul" / "Saint Paul", "N Charleston", "Mc Kinney", "O Fallon"
 // The place database only matches place names, so the state, province or country part is
 // peeled off the end, the town is searched, and results from that region are listed first.
-// A plain town name behaves as before. Returns up to 6 Open-Meteo results; throws on a network failure.
+// A plain town name behaves as before. Returns up to 6 Open-Meteo results (a US ZIP the place database lacks is looked up on zippopotam.us); throws on a network failure.
 const STATES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
 const STATE_ABBR = Object.fromEntries(Object.entries(STATES).map(([a, n]) => [n, a]));
+// ZIP+4 ("27592-9259", what iPhone AutoFill fills in) is searched as the 5-digit ZIP; the place database only knows the 5 digits
+function stripZip4(q){ return String(q).trim().replace(/^(\d{5})(?:[\s\-\u2010-\u2015]?)\d{4}$/, '$1'); }
 async function geocode(query){
-  const q = String(query).trim();
+  const q = stripZip4(query);
   const ALIAS = { wien:'Vienna', roma:'Rome', firenze:'Florence', venezia:'Venice', napoli:'Naples', milano:'Milan', torino:'Turin', genova:'Genoa', praha:'Prague', warszawa:'Warsaw', krakow:'Krakow', gdansk:'Gdansk', wroclaw:'Wroclaw', goteborg:'Gothenburg', kobenhavn:'Copenhagen', koeln:'Cologne', koln:'Cologne', munchen:'Munich', muenchen:'Munich', nurnberg:'Nuremberg', nuernberg:'Nuremberg', 'ciudad de mexico':'Mexico City', lisboa:'Lisbon', bruxelles:'Brussels', brussel:'Brussels', geneve:'Geneva', zuerich:'Zurich', 'den haag':'The Hague', antwerpen:'Antwerp', sevilla:'Seville', moskva:'Moscow', athina:'Athens', bucuresti:'Bucharest', beograd:'Belgrade', helsingfors:'Helsinki', 'sankt petersburg':'Saint Petersburg', 'sao paulo':'Sao Paulo', 'rio de janeiro':'Rio de Janeiro', 'nueva york':'New York', londres:'London', parigi:'Paris', napels:'Naples' };
   const aNorm = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[.']/g, '').trim();
   // "Angier NC" / "Angier, NC" -> search the town, then prefer that state
@@ -1634,6 +1636,18 @@ async function geocode(query){
       }
     } else list = await geo(name);
     if (state) { const f = list.filter(r => r.admin1 === state); if (f.length) list = f; }
+  // The place database knows some ZIP codes but not all (27592 Willow Spring and 27526 Fuquay-Varina are missing), so a plain 5-digit US ZIP that finds nothing
+  // is looked up on zippopotam.us (free, no key). Only the 5 digits are sent. A failure there just means no matches, as before.
+  if (!list.length && /^\d{5}$/.test(q)) {
+    try {
+      const zr = await fetchWithTimeout('https://api.zippopotam.us/us/' + q, 6000);
+      if (zr.ok) {
+        const z = await zr.json();
+        list = (z.places || []).slice(0, 3).map((pl, i) => ({ id: 'zip' + q + '-' + i, name: pl['place name'], admin1: pl.state, country: 'United States', latitude: parseFloat(pl.latitude), longitude: parseFloat(pl.longitude), timezone: null }))
+          .filter(r => isFinite(r.latitude) && isFinite(r.longitude));
+      }
+    } catch (e) { /* no matches */ }
+  }
   return list.slice(0, 6);
 }
 
@@ -3133,7 +3147,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.5.26";
+const RATE_VER = "2.5.27";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -4941,7 +4955,7 @@ function renderPlan(app, tabsHtml){
     if(!q) return;
     const ll = parseLatLon(q);
     if(!ll && isMapLink(q)){ p.msg = MAP_LINK_MSG; render(); return; }
-    if(!ll && looksLikeCoords(q)){ p.msg = "That doesn't look like coordinates. Latitude is -90 to 90 and longitude is -180 to 180, for example 35.7672, -78.6631."; render(); return; }
+    if(!ll && looksLikeCoords(q) && stripZip4(q) === q){ p.msg = "That doesn't look like coordinates. Latitude is -90 to 90 and longitude is -180 to 180, for example 35.7672, -78.6631."; render(); return; }
     if(ll){
       const la = ll.lat, lo = ll.lon;
       p.msg = "Looking up the time zone…"; render();
