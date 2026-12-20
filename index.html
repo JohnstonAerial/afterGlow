@@ -1,4 +1,4 @@
-<!-- Afterglow v2.5.29 -->
+<!-- Afterglow v2.5.30 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -198,6 +198,38 @@
   .map-center-btn:active{ opacity: 0.7; }
   /* v2.0.4a: Plan map full screen */
   .map-full-btn{ top: 58px; font-size: 18px; }
+  .map-north-btn{ top: 104px; } .map-sunrise-btn{ top: 150px; } .map-sunset-btn{ top: 196px; }
+  .map-wrap.full .map-center-btn.map-north-btn{ top: calc(104px + env(safe-area-inset-top, 0px)); }
+  .map-wrap.full .map-center-btn.map-sunrise-btn{ top: calc(150px + env(safe-area-inset-top, 0px)); }
+  .map-wrap.full .map-center-btn.map-sunset-btn{ top: calc(196px + env(safe-area-inset-top, 0px)); }
+  .map-info-btn{ right: auto; left: 12px; top: 104px; font: italic 700 19px Georgia, "Times New Roman", serif; }
+  .map-wrap.full .map-center-btn.map-info-btn{ right: auto; left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(104px + env(safe-area-inset-top, 0px)); }
+  .map-info-card{ position:fixed; z-index:5001; left:16px; right:16px; margin:0 auto; max-width:380px; top:calc(52px + env(safe-area-inset-top, 0px)); max-height:calc(100vh - 160px); overflow:auto; background: var(--ink-2); color: var(--sand); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:14.5px; line-height:1.35; box-shadow:0 6px 24px rgba(0,0,0,0.35); }
+  .map-info-card[hidden]{ display:none; }
+  .map-info-back{ position:fixed; inset:0; z-index:5000; background:rgba(8,10,24,0.45); touch-action:none; }
+    .map-info-card .mi-t{ font-weight:700; font-size:16px; margin:0 28px 10px 0; }
+  .map-info-card .mi-r{ display:flex; gap:8px; align-items:flex-start; margin:0 0 10px; }
+  .map-info-card .mi-ic{ flex:0 0 24px; width:24px; display:flex; justify-content:center; padding-top:1px; font-size:18px; }
+  .map-info-card .mi-n{ opacity:0.8; font-size:12.5px; margin:2px 0 8px; }
+  .map-info-card .mi-l{ color: var(--gold, #F2B84B); font-weight:600; text-decoration:underline; }
+  .map-info-x{ position:absolute; top:6px; right:6px; width:30px; height:30px; border:0; background:none; color:inherit; font-size:16px; cursor:pointer; }
+  /* 2.5.30: the small (not full screen) map is short, so its five buttons are a little smaller and closer to all fit */
+  .map-wrap:not(.full) .map-center-btn{ width:34px; height:34px; right:10px; top:8px; font-size:15px; }
+  .map-wrap:not(.full) .map-center-btn.map-full-btn{ top:46px; }
+  .map-wrap:not(.full) .map-center-btn.map-north-btn{ top:84px; }
+  .map-wrap:not(.full) .map-center-btn.map-sunrise-btn{ top:122px; }
+  .map-wrap:not(.full) .map-center-btn.map-sunset-btn{ top:160px; }
+  .map-wrap:not(.full) .map-center-btn.map-info-btn{ right:auto; left:10px; top:100px; }
+  .map-wrap:not(.full) .map-center-btn svg{ width:20px; height:20px; }
+  .map-layers-btn{ right:auto; left:12px; top:150px; }
+  .map-wrap.full .map-center-btn.map-layers-btn{ right:auto; left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(150px + env(safe-area-inset-top, 0px)); }
+  .map-wrap:not(.full) .map-center-btn.map-layers-btn{ right:auto; left:10px; top:138px; }
+  .map-style-menu{ position:absolute; z-index:1003; left:54px; top:56px; display:flex; flex-direction:column; gap:2px; padding:4px; background: var(--ink-2); border:1px solid var(--line); border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.3); }
+  .map-style-menu[hidden]{ display:none; }
+  .map-wrap.full .map-style-menu{ left: calc(58px + env(safe-area-inset-left, 0px)); top: calc(150px + env(safe-area-inset-top, 0px)); }
+  .map-style-menu button{ border:0; background:none; color: var(--sand); font-size:14px; padding:8px 14px; border-radius:8px; text-align:left; cursor:pointer; white-space:nowrap; }
+  .map-style-menu button.on{ background: rgba(242,184,75,0.25); font-weight:700; }
+  .map-sat .plan-ring svg{ filter: drop-shadow(0 0 1.5px rgba(255,255,255,0.95)) drop-shadow(0 0 1px rgba(255,255,255,0.9)); }
   .map-fs-panel{ display:none; }
   html.map-full, html.map-full body{ overflow:hidden; }
   .map-wrap.full{ position:fixed; inset:0; z-index:3000; height:auto; margin:0; border-radius:0; border:0; }
@@ -366,6 +398,7 @@
   .plan-res{ display:block; width:100%; text-align:left; margin-bottom:6px; }
   .plan-msg{ font-size:13px; color: var(--slate); margin: 0 0 10px; line-height:1.5; }
   .plan-lbl{ background:none; border:none; }
+  .plan-ring{ background:none; border:none; pointer-events:none; }
   .plan-lbl span{ position:absolute; transform: translate(-50%,-50%); white-space:nowrap; font-size:11px; font-weight:600; padding:2px 7px; border-radius:999px; background: rgba(20,23,44,0.88); border:1px solid currentColor; }
   .plan-legend{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color: var(--slate); margin: 0 0 14px; }
   .plan-legend i{ display:inline-block; width:18px; height:0; border-top:3px solid; vertical-align:middle; margin-right:5px; }
@@ -538,10 +571,10 @@
   .chk-btn svg{ width:30px; height:30px; flex:none; }
   .loc-ico{ width:18px; height:18px; flex:none; }
   #planGps, .modal-gps{ display:flex; align-items:center; gap:10px; }
-  .modal-gps{ width:100%; text-align:left; margin:8px 0 4px; background: var(--card); border:1px solid var(--line); color: var(--sand); border-radius: 12px; padding: 9px 12px; font-size: 14px; cursor:pointer; font-family: inherit; }
+  .modal-gps{ width:100%; text-align:left; margin:0 0 10px; background: var(--card); border:1px solid var(--line); color: var(--sand); border-radius: 12px; padding: 9px 12px; font-size: 14px; cursor:pointer; font-family: inherit; }
 
   /* v1.5.0i: Plan time dock, pin hint on the map, Today/Outlook touches, Larger text */
-  .map-wrap{ height: clamp(190px, 28vh, 235px); }
+  .map-wrap{ height: clamp(200px, 28vh, 235px); }
   .map-pinhint{ position:absolute; left:52px; right:58px; top:10px; z-index:1001; padding:5px 10px; border-radius:12px; background:rgba(10,11,22,0.82); border:1px solid var(--line); color: var(--sand); font-size:12.5px; line-height:1.3; text-align:center; pointer-events:none; }
   .plan-dock{ position: sticky; top: 0; z-index: 1100; margin: 0 -20px 10px; padding: calc(8px + env(safe-area-inset-top, 0px)) 20px 8px; background: rgb(20,23,44); border-top: 1px solid var(--line); box-shadow: 0 0 16px rgba(0,0,0,0.4); }
   .dock-top{ display:flex; align-items:center; gap:10px; }
@@ -788,15 +821,14 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.5.29</span>
+    <span class="version">v2.5.30</span>
   </footer>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
-    <h3>Change location</h3>
-    <div class="loc-row"><input type="text" id="locInput" placeholder="Town, ZIP, or place" autocomplete="off" enterkeyhint="go"><button type="button" class="plan-btn loc-go" id="locGo">Search</button></div>
+  <div class="modal" role="dialog" aria-label="Change location">
     <button type="button" class="modal-gps" id="useGps"><svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>My location</span></button>
+    <div class="loc-row"><input type="text" id="locInput" placeholder="Town, ZIP, or place" autocomplete="off" enterkeyhint="go"><button type="button" class="plan-btn loc-go" id="locGo">Search</button></div>
     <div class="modal-results" id="locResults"></div>
     <div class="modal-actions">
       <button id="closeModal">Cancel</button>
@@ -2957,7 +2989,7 @@ function render(){
   // The Leaflet instance is tied to a DOM node that app.innerHTML is about to
   // replace or discard, so tear it down whenever we're not rendering the Plan
   // tab — otherwise Leaflet keeps handles to elements that no longer exist.
-  if(state.view !== "plan") destroySunMap();
+  if(state.view !== "plan"){ destroySunMap(); planInfoCleanup(); if(state.plan) state.plan.bearing = 0; }
   if(state.view === "outlook"){
     renderOutlook(app, tabsHtml);
   } else if(state.view === "plan"){
@@ -3207,7 +3239,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.5.29";
+const RATE_VER = "2.5.30";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -3692,13 +3724,16 @@ function touchMapMode(map, el){
 
 // 2.4.9m: Leaflet loads on demand (and a few seconds after the first screen, so the Plan tab is usually ready). Resolves once both files are in.
 let leafletPromise = null;
+let lfReady = false;
 function loadLeaflet(){
-  if(typeof L !== "undefined") return Promise.resolve();
+  if(lfReady) return Promise.resolve();
   if(leafletPromise) return leafletPromise;
   const base = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
   const css = new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "leaflet.min.css"; l.onload = () => res(); l.onerror = () => rej(new Error("leaflet css")); document.head.appendChild(l); });
   const js = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = base + "leaflet.min.js"; sc.onload = () => res(); sc.onerror = () => rej(new Error("leaflet js")); document.head.appendChild(sc); });
-  leafletPromise = Promise.all([css, js]).then(() => {}, (e) => { leafletPromise = null; throw e; });
+  // 2.5.30: the twist-to-turn plugin (MIT) is our own file, loaded after Leaflet; if it can't load the map still works, it just doesn't turn
+  const rot = js.then(() => new Promise((res) => { const sc = document.createElement("script"); sc.src = "leaflet-rotate.js"; sc.onload = () => res(); sc.onerror = () => res(); document.head.appendChild(sc); }));
+  leafletPromise = Promise.all([css, rot]).then(() => { lfReady = true; }, (e) => { leafletPromise = null; throw e; });
   return leafletPromise;
 }
 
@@ -4562,6 +4597,29 @@ function planFitMap(map, lat, lon, p, animate){
     else map.setView([lat, lon], map.getZoom(), { animate: !!animate });
   }catch(e){}
 }
+// 2.5.30: the little "i" card on the Plan map: what the map gestures and buttons do
+function planInfoCleanup(){ document.querySelectorAll("body > #planInfoCard, body > .map-info-back").forEach(n => n.remove()); }
+function planInfoCard(){
+  let touchy = false; try{ touchy = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); }catch(e){}
+  const trackpad = !touchy && typeof window.GestureEvent !== "undefined";
+  const ic = (svg) => `<span class="mi-ic">${svg}</span>`;
+  const twist = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.3-5.2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18.5 3v4.6h-4.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const needle = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L15 12 L11 10.5 L7 12 Z" fill="#e8553a"/><path d="M11 20 L15 12 L11 10.5 L7 12 Z" fill="currentColor" opacity="0.55"/></svg>';
+  const sunI = (col, arrow) => `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="${arrow}" stroke="${col}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="${col}"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const rise = sunI("#F2B84B", "M12 9 L12 3 M9.6 5.4 L12 3 L14.4 5.4"), set = sunI("#FF6B35", "M12 3 L12 9 M9.6 6.6 L12 9 L14.4 6.6");
+  return `<div class="map-info-card" id="planInfoCard" role="dialog" aria-label="How the map works" hidden><button type="button" class="map-info-x" id="planInfoX" aria-label="Close">✕</button><div class="mi-t">Using the map</div>`
+    + (trackpad
+      ? `<div class="mi-r">${ic(twist)}<span><b>Move</b> the map by clicking and dragging. <b>Twist</b> two fingers on the trackpad to turn it, or use the buttons. <b>Pinch</b> to zoom. A two-finger swipe up or down scrolls the page on the small map and zooms the map in full screen.</span></div>`
+      : touchy
+      ? `<div class="mi-r">${ic(twist)}<span><b>Twist</b> two fingers to turn the map. <b>Pinch</b> to zoom.</span></div>`
+      : `<div class="mi-r">${ic(twist)}<span><b>Move</b> the map by clicking and dragging. <b>Turn</b> it with the buttons on the right (a twist only works on touch screens and in Safari). <b>Zoom</b> with + and −, or pinch, or scroll in full screen (hold Ctrl or ⌘ and scroll on the small map).</span></div>`)
+    + `<div class="mi-r">${ic(needle)}<span><b>North up</b>: north at the top.</span></div>`
+    + `<div class="mi-r">${ic(rise)}<span><b>Sunrise up</b>: sunrise direction at the top.</span></div>`
+    + `<div class="mi-r">${ic(set)}<span><b>Sunset up</b>: sunset direction at the top.</span></div>`
+    + `<div class="mi-r">${ic('<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 8.5 L12 14 L2 8.5 Z" fill="currentColor" opacity="0.85"/><path d="M2 12.5 L12 18 L22 12.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>')}<span><b>Layers</b>: Street, Satellite (US) or Topo.</span></div>`
+    + `<div class="mi-r"><span class="mi-ic">⌖</span><span><b>Center</b>: your spot and pin in view.</span></div>`
+    + `<a class="mi-l" href="https://github.com/JohnstonAerial/afterglow-test/blob/main/HOW-TO.md" target="_blank" rel="noopener">Full How-To</a></div>`;
+}
 function renderPlan(app, tabsHtml){
   if(!state.plan){
     state.plan = { loc: { name: state.loc.name, lat: state.loc.lat, lon: state.loc.lon, tz: state.tz || null }, date: null, searching: false, results: [], msg: "" };
@@ -4604,7 +4662,7 @@ function renderPlan(app, tabsHtml){
   if(p.msg) html += `<div class="plan-msg">${esc(p.msg)}</div>`;
   html += `<div class="plan-seg plan-tap-row" role="group" aria-label="What a map tap places"><span class="plan-seg-l">Tap the map to place:</span><button class="plan-seg-b ${p.tap === "subject" ? "on" : ""}" data-tap="subject">Subject</button><button class="plan-seg-b ${p.tap === "you" ? "on" : ""}" data-tap="you">Your spot</button></div>`;
   if(p.subject){ const nv = (p.subject.name && p.subject.name !== "Subject") ? p.subject.name : ""; html += `<input class="plan-name plan-subjname" id="planSubjName" value="${esc(nv)}" maxlength="40" placeholder="Name this spot (optional), e.g. Water tower" aria-label="Name this spot (optional)">`; html += `<div class="plan-row plan-subjname"><span style="font-size:13px;flex:0 0 auto;">Looks like</span><select class="plan-name" id="planSubjType" aria-label="What the subject looks like in the picture" style="margin:0;">${SUBJ_TYPES.map(q => `<option value="${q[0]}"${(p.subject.type || "marker") === q[0] ? " selected" : ""}>${q[1]}</option>`).join("")}</select></div>`; }
-  html += `<div class="map-wrap${p.full ? " full" : ""}"><div id="sunMap"></div><button type="button" class="map-center-btn" id="planCenter" title="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}" aria-label="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}">⌖</button><button type="button" class="map-center-btn map-full-btn" id="planFull" title="${p.full ? 'Close full screen' : 'Full screen map'}" aria-label="${p.full ? 'Close full screen map' : 'Open full screen map'}">${p.full ? '✕' : '⤢'}</button><!--FSPANEL-->${p.subject ? "" : '<div class="map-pinhint">Tap to drop a pin on what you want to shoot</div>'}</div>`;
+  html += `<div class="map-wrap${p.full ? " full" : ""}"><div id="sunMap"></div><button type="button" class="map-center-btn" id="planCenter" title="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}" aria-label="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}">⌖</button><button type="button" class="map-center-btn map-full-btn" id="planFull" title="${p.full ? 'Close full screen' : 'Full screen map'}" aria-label="${p.full ? 'Close full screen map' : 'Open full screen map'}">${p.full ? '✕' : '⤢'}</button><button type="button" class="map-center-btn map-north-btn" id="planNorth" title="North up" aria-label="North up"><svg id="planNorthSvg" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L15 12 L11 10.5 L7 12 Z" fill="#e8553a"/><path d="M11 20 L15 12 L11 10.5 L7 12 Z" fill="currentColor" opacity="0.55"/></svg></button><button type="button" class="map-center-btn map-sunrise-btn" id="planSunriseUp" title="Sunrise up" aria-label="Sunrise up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9 L12 3 M9.6 5.4 L12 3 L14.4 5.4" stroke="#F2B84B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="#F2B84B"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="map-center-btn map-sunset-btn" id="planSunsetUp" title="Sunset up" aria-label="Sunset up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L12 9 M9.6 6.6 L12 9 L14.4 6.6" stroke="#FF6B35" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="#FF6B35"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="map-center-btn map-info-btn" id="planInfo" title="How the map works" aria-label="How the map works" aria-expanded="false">i</button>${planInfoCard()}<button type="button" class="map-center-btn map-layers-btn" id="planLayers" title="Map style" aria-label="Map style" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 8.5 L12 14 L2 8.5 Z" fill="currentColor" opacity="0.85"/><path d="M2 12.5 L12 18 L22 12.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M2 16.5 L12 22 L22 16.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" opacity="0.6"/></svg></button><div class="map-style-menu" id="planStyleMenu" hidden role="group" aria-label="Map style"><button type="button" data-st="street">Street</button><button type="button" data-st="sat">Satellite</button><button type="button" data-st="topo">Topo</button></div><!--FSPANEL-->${p.subject ? "" : '<div class="map-pinhint">Tap to drop a pin on what you want to shoot</div>'}</div>`;
 
   const dayMin = Math.max(60, Math.round((pl.t1 - pl.t0) / 60000));
   const plKey = p.loc.lat.toFixed(3) + "," + p.loc.lon.toFixed(3);
@@ -4732,10 +4790,41 @@ function renderPlan(app, tabsHtml){
   const mapEl = $("sunMap");
   document.documentElement.classList.toggle("map-full", !!p.full);
   const { lat, lon } = p.loc;
+  let mapLayout = null; const liveAz = { sun: null, moon: null }, liveTxt = { sun: "", moon: "" };
   function buildSunMap(){
     try{
-      sunMapInstance = L.map(mapEl, { attributionControl: true }).setView(p.view ? [p.view.lat, p.view.lng] : [lat, lon], p.view ? p.view.z : 13);
+      sunMapInstance = L.map(mapEl, { attributionControl: true, rotate: true, touchRotate: true, dragRotate: false, shiftKeyRotate: false, rotateControl: false, bearing: p.bearing || 0 }).setView(p.view ? [p.view.lat, p.view.lng] : [lat, lon], p.view ? p.view.z : 13);
       touchMapMode(sunMapInstance, mapEl);
+      if(sunMapInstance.touchGestures){ sunMapInstance.touchGestures._SCALE_THRESHOLD = 0.002; }
+      // 2.5.30: Safari on a Mac passes a trackpad twist and pinch to the page as 'gesture' events; use them to turn and zoom the map (other computer browsers don't send these)
+      try{
+        const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        const m0 = sunMapInstance;
+        if(!coarse && typeof window.GestureEvent !== "undefined" && m0.setBearing){
+          let b0 = 0, z0 = 0, turned = false;
+          mapEl.addEventListener("gesturestart", (e) => { e.preventDefault(); b0 = m0.getBearing(); z0 = m0.getZoom(); turned = false; }, { passive: false });
+          mapEl.addEventListener("gesturechange", (e) => {
+            e.preventDefault();
+            if(!turned && Math.abs(e.rotation) < 6) return;   // ignore a tiny twist so a pinch does not turn the map
+            turned = true;
+            m0.setBearing((((b0 + e.rotation) % 360) + 360) % 360);
+          }, { passive: false });
+          mapEl.addEventListener("gestureend", (e) => {
+            e.preventDefault();
+            const dz = Math.log2(e.scale || 1);
+            if(Math.abs(dz) >= 0.4) m0.setZoom(Math.max(m0.getMinZoom(), Math.min(m0.getMaxZoom(), Math.round(z0 + dz))));
+          }, { passive: false });
+        }
+      }catch(e){}
+      // 2.5.30: once per device, on touch screens, tell people the map can be turned
+      try{
+        const touchy = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        if(touchy && sunMapInstance.setBearing && !localStorage.getItem("ag_maprot_hint") && mapEl.parentElement){
+          localStorage.setItem("ag_maprot_hint", "1");
+          const hh = document.createElement("div"); hh.className = "map-hint show"; hh.textContent = "Twist two fingers to turn the map · tap i for help";
+          mapEl.parentElement.appendChild(hh); setTimeout(() => { hh.classList.remove("show"); setTimeout(() => hh.remove(), 400); }, 5000);
+        }
+      }catch(e){}
       // Remember the view (including the automatic fit) so a redraw keeps the map where it was
       sunMapInstance.on("moveend", () => { const c = sunMapInstance.getCenter(); p.view = { lat: c.lat, lng: c.lng, z: sunMapInstance.getZoom() }; });
       // Coming back from full screen: re-fit so your spot and your subject are both in view
@@ -4748,8 +4837,26 @@ function renderPlan(app, tabsHtml){
         else p.subject = { name: (p.subject && p.subject.name) || "Subject", type: p.subject && p.subject.type, lat: ev.latlng.lat, lon: ev.latlng.lng };
         render();
       });
-      const tl = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(sunMapInstance);
-      { let shown = false; tl.on("tileerror", () => { if(shown || !mapEl.parentElement) return; shown = true; const h = document.createElement("div"); h.className = "map-hint show"; h.textContent = "The map needs a connection to show new areas"; mapEl.parentElement.appendChild(h); setTimeout(() => h.remove(), 6000); }); }
+      // 2.5.30: map styles: Street (OpenStreetMap), Satellite (USGS National Map imagery, US coverage) and Topo (OpenTopoMap). The choice is remembered on this device.
+      const MAP_STYLES = {
+        street: { name: "Street", url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", o: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }, err: "The map needs a connection to show new areas" },
+        sat: { name: "Satellite", url: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}", o: { maxZoom: 19, maxNativeZoom: 16, attribution: 'Imagery: <a href="https://www.usgs.gov/core-science-systems/national-geospatial-program/national-map">USGS National Map</a>' }, err: "Satellite images cover the United States only. Switch to Street here" },
+        topo: { name: "Topo", url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", o: { maxZoom: 19, maxNativeZoom: 17, attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }, err: "The map needs a connection to show new areas" }
+      };
+      let styleKey = "street"; try{ const sv = localStorage.getItem("afterglow_mapstyle"); if(sv && MAP_STYLES[sv]) styleKey = sv; }catch(e){}
+      let tl = null;
+      const setStyle = (key) => {
+        if(!MAP_STYLES[key]) key = "street";
+        styleKey = key; try{ localStorage.setItem("afterglow_mapstyle", key); }catch(e){}
+        if(tl) sunMapInstance.removeLayer(tl);
+        const st = MAP_STYLES[key];
+        tl = L.tileLayer(st.url, st.o).addTo(sunMapInstance); tl.bringToBack();
+        mapEl.classList.toggle("map-sat", key === "sat");
+        let shown = false; tl.on("tileerror", () => { if(shown || !mapEl.parentElement) return; shown = true; const h = document.createElement("div"); h.className = "map-hint show"; h.textContent = st.err; mapEl.parentElement.appendChild(h); setTimeout(() => h.remove(), 6000); });
+        document.querySelectorAll("#planStyleMenu button").forEach(b => b.classList.toggle("on", b.dataset.st === key));
+      };
+      setStyle(styleKey);
+      window.__agSetMapStyle = setStyle;
       L.circleMarker([lat, lon], { radius: 6, color: "#F2B84B", weight: 2, fillColor: "#F2B84B", fillOpacity: 1 }).addTo(sunMapInstance);
       if(p.subject){
         const bd = bearingDist(lat, lon, p.subject.lat, p.subject.lon), sj = [p.subject.lat, p.subject.lon];
@@ -4760,23 +4867,131 @@ function renderPlan(app, tabsHtml){
         const mid = [(lat + sj[0]) / 2, (lon + sj[1]) / 2];
         L.marker(mid, { icon: L.divIcon({ className: "plan-lbl", iconSize: [0, 0], html: `<span style="color:#ff8a70">${(p.subject.name || "Subject").replace(/[<>&]/g, "")} · ${Math.round(bd.brg)}° · ${fmtDist(bd.km).split(" · ")[0]}</span>` }), interactive: false }).addTo(sunMapInstance);
       }
-      const KM = 1.5;
-      const line = (az, color, text, dashed) => {
-        if(az == null) return;
-        const e = projectPoint(lat, lon, az, KM);
-        L.polyline([[lat, lon], [e.lat, e.lon]], { interactive: false, color: color, weight: 4, opacity: 0.95, dashArray: dashed ? "2 8" : null, lineCap: "round" }).addTo(sunMapInstance);
-        L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "plan-lbl", iconSize: [0, 0], html: `<span style="color:${color}">${text}</span>` }), interactive: false }).addTo(sunMapInstance);
+      // 2.5.30: the direction lines run to the edge of the map and are redrawn when it moves or zooms; each label sits where its line leaves the map (so they spread out instead of piling up beside your spot); a compass ring with letters and tick marks surrounds your spot
+      const map = sunMapInstance;
+      const geo = (az) => {
+        const o = map.latLngToContainerPoint([lat, lon]);
+        const q = projectPoint(lat, lon, az, 2);
+        const v = map.latLngToContainerPoint([q.lat, q.lon]).subtract(o);
+        const n = Math.hypot(v.x, v.y) || 1;
+        return { o, d: L.point(v.x / n, v.y / n) };
       };
-      line(sun.riseAz, "#F2B84B", `Sunrise ${Math.round(sun.riseAz)}°`, false);
-      line(sun.setAz, "#FF6B35", `Sunset ${Math.round(sun.setAz)}°`, false);
-      line(moon.moonriseAz, "#9db4e8", `Moonrise ${moon.moonriseAz == null ? "" : Math.round(moon.moonriseAz) + "°"}`, true);
+      const ll = (pt) => map.containerPointToLatLng(pt);
+      const statics = [];
+      const addStatic = (az, color, text, dashed) => {
+        if(az == null) return;
+        const ln = L.polyline([[lat, lon], [lat, lon]], { interactive: false, color: color, weight: 4, opacity: 0.95, dashArray: dashed ? "2 8" : null, lineCap: "round" }).addTo(map);
+        const mk = L.marker([lat, lon], { icon: L.divIcon({ className: "plan-lbl", iconSize: [0, 0], html: `<span style="color:${color}">${text}</span>` }), interactive: false, keyboard: false }).addTo(map);
+        statics.push({ az, ln, mk, w: text.length * 6.4 + 18 });
+      };
+      addStatic(sun.riseAz, "#F2B84B", `Sunrise ${Math.round(sun.riseAz)}°`, false);
+      addStatic(sun.setAz, "#FF6B35", `Sunset ${Math.round(sun.setAz)}°`, false);
+      addStatic(moon.moonriseAz, "#9db4e8", `Moonrise ${moon.moonriseAz == null ? "" : Math.round(moon.moonriseAz) + "°"}`, true);
       p.live = {};
       [["sun", "#FF6B35", "#F2B84B"], ["moon", "#6f8fd8", "#dfe8ff"]].forEach(([k, lc, fc]) => {
-        const ln = L.polyline([[lat, lon], [lat, lon]], { interactive: false, color: lc, weight: 4, opacity: 0, lineCap: "round" }).addTo(sunMapInstance);
-        const mk = L.circleMarker([lat, lon], { radius: 11, color: "#fff", weight: 2, fillColor: fc, fillOpacity: 0, opacity: 0, interactive: false }).addTo(sunMapInstance);
-        p.live[k] = { ln, mk };
+        const ln = L.polyline([[lat, lon], [lat, lon]], { interactive: false, color: lc, weight: 4, opacity: 0, lineCap: "round" }).addTo(map);
+        const mk = L.circleMarker([lat, lon], { radius: 11, color: "#fff", weight: 2, fillColor: fc, fillOpacity: 0, opacity: 0, interactive: false }).addTo(map);
+        const lm = L.marker([lat, lon], { icon: L.divIcon({ className: "plan-lbl", iconSize: [0, 0], html: `<span style="color:${k === "sun" ? "#FF6B35" : "#9db4e8"}"></span>` }), interactive: false, keyboard: false, opacity: 0 }).addTo(map);
+        p.live[k] = { ln, mk, lm, lastTxt: "" };
       });
-      line(moon.moonsetAz, "#9db4e8", `Moonset ${moon.moonsetAz == null ? "" : Math.round(moon.moonsetAz) + "°"}`, true);
+      addStatic(moon.moonsetAz, "#9db4e8", `Moonset ${moon.moonsetAz == null ? "" : Math.round(moon.moonsetAz) + "°"}`, true);
+      let ringMk = null, ringR = 0;
+      const ringSvg = (R) => {
+        const S2 = 2 * R + 44, c = S2 / 2;
+        const pt = (deg, r) => { const a = deg * Math.PI / 180; return [(c + r * Math.sin(a)).toFixed(1), (c - r * Math.cos(a)).toFixed(1)]; };
+        let g = `<circle cx="${c}" cy="${c}" r="${R}" fill="rgba(20,23,44,0.06)" stroke="rgba(20,23,44,0.6)" stroke-width="2"/>`;
+        for(let d = 0; d < 360; d += 15){
+          const big = d % 45 === 0, p1 = pt(d, R), p2 = pt(d, R - (big ? 9 : 5));
+          g += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="rgba(20,23,44,0.75)" stroke-width="${big ? 2 : 1.2}"/>`;
+        }
+        ["N", "NE", "E", "SE", "S", "SW", "W", "NW"].forEach((t, i) => {
+          const q = pt(i * 45, R + 15);
+          g += `<text x="${q[0]}" y="${q[1]}" text-anchor="middle" dominant-baseline="central" font-size="${i % 2 ? 11 : 13}" font-weight="700" fill="${i === 0 ? "#c0361b" : "#14172c"}" stroke="#fff" stroke-width="3" paint-order="stroke" style="font-family:system-ui,sans-serif">${t}</text>`;
+        });
+        return `<svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}" aria-hidden="true">${g}</svg>`;
+      };
+      const layout = () => {
+        const sz = map.getSize(), W = sz.x, H = sz.y, mx = 46, my = 16, fsp = map.getContainer().parentNode.querySelector(".map-fs-panel"), myb = fsp && fsp.offsetHeight ? fsp.offsetHeight + 42 : 30;   // in full screen the time panel and map credit cover the bottom of the map: keep labels above them
+        const R = Math.max(38, Math.min(120, Math.round(Math.min(W, H) * 0.3)));
+        if(R !== ringR){
+          ringR = R;
+          const S2 = 2 * R + 44;
+          const icon = L.divIcon({ className: "plan-ring", iconSize: [S2, S2], iconAnchor: [S2 / 2, S2 / 2], html: ringSvg(R) });
+          if(ringMk) ringMk.setIcon(icon); else ringMk = L.marker([lat, lon], { icon, interactive: false, keyboard: false, zIndexOffset: -1000 }).addTo(map);
+        }
+        const BIG = 3 * Math.max(W, H) + 400, put = [];
+        // the compass ring is a normal (upright) marker, so turn it by hand: its N tick must point where true north is on screen
+        { const n = geo(0).d, rot = Math.atan2(n.x, -n.y) * 180 / Math.PI, sv = ringMk && ringMk.getElement() && ringMk.getElement().querySelector("svg"); if(sv){ sv.style.transform = "rotate(" + rot.toFixed(1) + "deg)"; sv.querySelectorAll("text").forEach(tx => tx.setAttribute("transform", "rotate(" + (-rot).toFixed(1) + " " + tx.getAttribute("x") + " " + tx.getAttribute("y") + ")")); } const ns = document.getElementById("planNorthSvg"); if(ns) ns.style.transform = "rotate(" + rot.toFixed(1) + "deg)"; }
+        statics.forEach(st => {
+          const g = geo(st.az);
+          st.ln.setLatLngs([[lat, lon], ll(g.o.add(g.d.multiplyBy(BIG)))]);
+          const tx = g.d.x > 0 ? (W - mx - g.o.x) / g.d.x : g.d.x < 0 ? (mx - g.o.x) / g.d.x : Infinity;
+          const ty = g.d.y > 0 ? (H - myb - g.o.y) / g.d.y : g.d.y < 0 ? (my - g.o.y) / g.d.y : Infinity;
+          const t = Math.min(tx, ty);
+          if(!p.full || !isFinite(t) || t < R + 26){ st.mk.setOpacity(0); st.pt = null; return; }   // small map: only the subject label; the rest show in full screen
+          st.mk.setOpacity(1);
+          st.pt = g.o.add(g.d.multiplyBy(t)); st.az2 = st.az; st.side = tx <= ty; put.push(st);
+        });
+        // the live Sun and Moon (time slider) get a bubble too: direction and height, where their line leaves the map
+        ["sun", "moon"].forEach(k => {
+          const lv = p.live && p.live[k]; if(!lv || !lv.lm) return;
+          const az = liveAz[k], txt = liveTxt[k];
+          if(az == null || !txt){ lv.lm.setOpacity(0); return; }
+          if(lv.lastTxt !== txt){ lv.lastTxt = txt; const sp = lv.lm.getElement() && lv.lm.getElement().querySelector("span"); if(sp) sp.textContent = txt; }
+          const g = geo(az);
+          const tx = g.d.x > 0 ? (W - mx - g.o.x) / g.d.x : g.d.x < 0 ? (mx - g.o.x) / g.d.x : Infinity;
+          const ty = g.d.y > 0 ? (H - myb - g.o.y) / g.d.y : g.d.y < 0 ? (my - g.o.y) / g.d.y : Infinity;
+          const t = Math.min(tx, ty);
+          if(!p.full || !isFinite(t) || t < R + 26){ lv.lm.setOpacity(0); return; }
+          lv.lm.setOpacity(1);
+          put.push({ mk: lv.lm, pt: g.o.add(g.d.multiplyBy(t)), w: txt.length * 6.4 + 18, side: tx <= ty });
+        });
+        // keep labels clear of the map's own buttons (zoom, i and layers top left; locate, expand, turn buttons right): slide them sideways, then spread overlapping labels apart (up and down along a side edge, left and right along the top or bottom), then check the buttons again
+        put.forEach(st => { const sp = st.mk.getElement() && st.mk.getElement().querySelector("span"); if(sp && sp.offsetWidth) st.w = sp.offsetWidth + 6; });   // real label width, so a long label is never cut at the map edge
+        const hx = st => st.w / 2 + 3, clampX = st => { st.pt.x = Math.min(W - hx(st), Math.max(hx(st), st.pt.x)); };
+        put.forEach(clampX);
+        const avoid = [[0, 0, 62, 190], [W - 66, 0, W, 242]];
+        const clearButtons = () => put.forEach(st => {
+          avoid.forEach(r => {
+            const hw = st.w / 2;
+            if(!(st.pt.x + hw > r[0] && st.pt.x - hw < r[2] && st.pt.y + 11 > r[1] && st.pt.y - 11 < r[3])) return;
+            st.pt.x = r[0] === 0 ? r[2] + hw + 4 : r[0] - hw - 4;
+            clampX(st);
+          });
+        });
+        clearButtons();
+        for(let pass = 0; pass < 3; pass++){
+          for(let i = 0; i < put.length; i++) for(let j = 0; j < i; j++){
+            const a1 = put[i], b1 = put[j];
+            if(Math.abs(a1.pt.x - b1.pt.x) < (a1.w + b1.w) / 2 + 2 && Math.abs(a1.pt.y - b1.pt.y) < 22){
+              if(a1.side){ const dy = a1.pt.y >= b1.pt.y ? 24 : -24; let ny = a1.pt.y + dy; if(ny > H - myb || ny < my) ny = a1.pt.y - dy; a1.pt.y = Math.min(H - myb, Math.max(my, ny)); }   // no room that way: go the other way
+              else { const dx = (a1.w + b1.w) / 2 + 4, sg = a1.pt.x >= b1.pt.x ? 1 : -1; let nx = a1.pt.x + sg * dx; if(nx > W - hx(a1) || nx < hx(a1)) nx = a1.pt.x - sg * dx; a1.pt.x = nx; clampX(a1); }
+            }
+          }
+        }
+        clearButtons();
+        put.forEach(st => st.mk.setLatLng(ll(st.pt)));
+        // the live Sun and Moon (time slider) lines run to the edge too, and their dot rides on the ring
+        ["sun", "moon"].forEach(k => {
+          const lv = p.live && p.live[k], az = liveAz[k];
+          if(!lv || az == null) return;
+          const g = geo(az);
+          lv.ln.setLatLngs([[lat, lon], ll(g.o.add(g.d.multiplyBy(BIG)))]);
+          lv.mk.setLatLng(ll(g.o.add(g.d.multiplyBy(R))));
+        });
+      };
+      mapLayout = layout;
+      map.on("move zoom resize rotate", layout);
+      if(map.setBearing){
+        // after the map has been turned, a pin dragged straight away jumped (the drag handler keeps old numbers), so re-arm the draggable pin once the turning settles
+        let rt = null;
+        map.on("rotate", () => {
+          p.bearing = map.getBearing ? map.getBearing() : 0;
+          clearTimeout(rt);
+          rt = setTimeout(() => { try{ map.eachLayer(l => { if(l.dragging && l.dragging.enabled && l.dragging.enabled()){ l.dragging.disable(); l.dragging.enable(); } }); }catch(e){} }, 200);
+        });
+      }
+      layout();
     }catch(e){
       console.error("Plan map failed to initialize:", e);
       sunMapInstance = null;
@@ -4784,7 +4999,7 @@ function renderPlan(app, tabsHtml){
     }
   }
   if(mapEl){
-    if(typeof L !== "undefined") buildSunMap();
+    if(lfReady) buildSunMap();
     else{
       mapEl.innerHTML = '<div class="loading" style="padding-top:40%;">Loading map…</div>';
       loadLeaflet().then(() => {
@@ -4826,10 +5041,12 @@ function renderPlan(app, tabsHtml){
     if(p.live){
       [["sun", S, "#FF6B35"], ["moon", M, "#9db4e8"]].forEach(([k, h]) => {
         const L1 = p.live[k]; if(!L1) return;
-        const vis = h.alt >= 0, e = projectPoint(la, lo, h.az, 1.2);
-        L1.ln.setLatLngs([[la, lo], [e.lat, e.lon]]); L1.mk.setLatLng([e.lat, e.lon]);
+        const vis = h.alt >= 0;
+        liveAz[k] = vis ? h.az : null;
+        liveTxt[k] = vis ? `${k === "sun" ? "Sun" : "Moon"} ${Math.round(h.az)}° · ${Math.round(h.alt)}° up` : "";
         L1.ln.setStyle({ opacity: vis ? 0.95 : 0 }); L1.mk.setStyle({ opacity: vis ? 1 : 0, fillOpacity: vis ? 1 : 0 });
       });
+      if(mapLayout) mapLayout();
     }
     const dial = (id, h) => {
       const c = $(id); if(!c) return;
@@ -4858,6 +5075,48 @@ function renderPlan(app, tabsHtml){
   const fullBtn = $("planFull");
   if(fullBtn) fullBtn.addEventListener("click", () => { p.full = !p.full; p.fit = !p.full; render(); if(!p.full) { const w = document.querySelector(".map-wrap"); if(w) w.scrollIntoView({ block: "center" }); } });
   if(!window.__agMapEsc){ window.__agMapEsc = true; document.addEventListener("keydown", e => { if(e.key === "Escape" && state.view === "plan" && state.plan && state.plan.full){ state.plan.full = false; state.plan.fit = true; render(); } }); }
+  { // 2.5.30: turn the map: two fingers twist it; these two buttons set it straight
+    const nb = $("planNorth"), sb = $("planSunsetUp"), rb = $("planSunriseUp");
+    const canTurn = () => sunMapInstance && typeof sunMapInstance.setBearing === "function";
+    if(nb && !canTurn() && typeof L !== "undefined" && !(L.Map.prototype && L.Map.prototype.setBearing)){ nb.style.display = "none"; if(sb) sb.style.display = "none"; if(rb) rb.style.display = "none"; }
+    if(nb) nb.addEventListener("click", () => { if(canTurn()){ sunMapInstance.setBearing(0); p.bearing = 0; } });
+    if(rb) rb.addEventListener("click", () => {
+      if(!canTurn()) return;
+      const az = (typeof sun !== "undefined" && sun) ? sun.riseAz : null;
+      if(az == null) return;
+      const b = ((-az % 360) + 360) % 360; sunMapInstance.setBearing(b); p.bearing = b;
+    });
+    if(sb) sb.addEventListener("click", () => {
+      if(!canTurn()) return;
+      const az = (typeof sun !== "undefined" && sun) ? sun.setAz : null;
+      if(az == null) return;
+      const b = ((-az % 360) + 360) % 360; sunMapInstance.setBearing(b); p.bearing = b;
+    });
+  }
+  { // the "i" card opens on top of everything (the page's sticky time bar used to cover it), with a dim backdrop; tap the backdrop, the ✕, or Escape to close
+    planInfoCleanup();
+    const ib = $("planInfo"), card = $("planInfoCard"), ix = $("planInfoX");
+    const setInfo = (on) => {
+      if(!card) return;
+      document.querySelectorAll("body > .map-info-back").forEach(b => b.remove());
+      card.hidden = !on; if(ib) ib.setAttribute("aria-expanded", on ? "true" : "false");
+      if(on){
+        document.body.appendChild(card);
+        const bk = document.createElement("div"); bk.className = "map-info-back"; bk.addEventListener("click", () => setInfo(false)); document.body.insertBefore(bk, card);
+      }
+    };
+    if(ib) ib.addEventListener("click", (e) => { e.stopPropagation(); setInfo(card.hidden); });
+    if(ix) ix.addEventListener("click", (e) => { e.stopPropagation(); setInfo(false); });
+    if(!window.__agInfoEsc){ window.__agInfoEsc = true; document.addEventListener("keydown", e => { if(e.key === "Escape"){ const c = document.querySelector("body > #planInfoCard"); if(c && !c.hidden){ c.hidden = true; document.querySelectorAll("body > .map-info-back").forEach(b => b.remove()); } } }); }
+  }
+  { const lb = $("planLayers"), menu = $("planStyleMenu");
+    if(lb && menu){
+      const close = () => { menu.hidden = true; lb.setAttribute("aria-expanded", "false"); };
+      lb.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; lb.setAttribute("aria-expanded", menu.hidden ? "false" : "true"); });
+      menu.querySelectorAll("button").forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); if(window.__agSetMapStyle && sunMapInstance) window.__agSetMapStyle(b.dataset.st); close(); }));
+      if(sunMapInstance) sunMapInstance.on("click movestart", close);
+    }
+  }
   const center = $("planCenter");
   if(center) center.addEventListener("click", () => {
     // On a dropped pin, the crosshair takes you back to your saved place (subject pin stays); otherwise it just centers
@@ -5933,7 +6192,7 @@ function applyBigText(on){
 // ---------- One-time "New" bar after an update (2.5.19) ----------
 // Shown once per NEW_ID on each device, never to a first-time visitor (nobody with no saved place). Change NEW_ID only for a release with something people would not find on their own.
 (function(){
-  const NEW_ID = "2.5.26", NEW_KEY = "ag_newseen";
+  const NEW_ID = "2.5.30", NEW_KEY = "ag_newseen";
   const help = document.querySelector('#setPanel a.set-link[href*="github.com"]');
   const base = help ? (help.getAttribute("href") || "").replace(/#.*$/, "") : "";
   const wl = document.getElementById("whatsNewLink"); if(wl && base) wl.href = base + "#whats-new";
@@ -5947,7 +6206,7 @@ function applyBigText(on){
   }
   const app = document.getElementById("app"); if(!app || !app.parentNode || !base) return;
   const bar = document.createElement("div"); bar.className = "newbar"; bar.setAttribute("role", "status");
-  bar.innerHTML = '<span><b>New:</b> save up to five places in Change location and compare them on Today. After sunrise or sunset, Today also asks how the sky looked. <a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new</a></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
+  bar.innerHTML = '<span><b>New:</b> the Plan map now turns, lines up sunrise or sunset at the top, and has Satellite and Topo views. Also new: save up to five places and compare them on Today, and rate how the sky looked. <a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new</a></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
   bar.querySelector(".nb-x").addEventListener("click", () => { bar.remove(); try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   bar.querySelector("a").addEventListener("click", () => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   app.parentNode.insertBefore(bar, app);
