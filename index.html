@@ -1,4 +1,4 @@
-<!-- Afterglow v2.5.30 -->
+<!-- Afterglow v2.5.31 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -285,6 +285,9 @@
   .rate-note{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:transparent; color: var(--sand); font:14px system-ui,sans-serif; }
   .rate-send{ margin-top:10px; width:100%; padding:11px 0; border-radius:999px; border:1px solid var(--gold); background:transparent; color: var(--gold); font:600 14px system-ui,sans-serif; cursor:pointer; }
   .rate-send:disabled{ opacity:.4; cursor:default; }
+  .rate-setlink{ background:none; border:0; padding:0; font:inherit; color: inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+  .set-done{ display:block; width:100%; margin-top:12px; padding:12px 0; border-radius:12px; border:1px solid var(--gold); background:transparent; color: var(--gold); font:600 15px system-ui,sans-serif; cursor:pointer; }
+  .set-cap{ font-size:12px; line-height:1.4; color: var(--slate); padding: 0 0 10px; }
   .rate-fine{ margin-top:8px; font-size:12px; line-height:1.4; color: var(--slate); }
   details.rc-card > summary{ list-style:none; cursor:pointer; position:relative; padding-right:26px; }
   details.rc-card > summary::-webkit-details-marker{ display:none; }
@@ -790,10 +793,12 @@
         <div class="set-row"><span class="set-k">Text size</span><div class="set-seg" role="group" aria-label="Text size"><button type="button" data-bigtext="0">Normal</button><button type="button" data-bigtext="1">Large</button></div></div>
         <div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
         <div class="set-row"><span class="set-k">Sky rating card</span><div class="set-seg" role="group" aria-label="Sky rating card"><button type="button" data-rate="show">Show</button><button type="button" data-rate="hide">Hide</button></div></div>
+        <div class="set-cap">Show or hide the How was the sky? card on Today, for every sunrise and sunset.</div>
         <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
         <a class="set-link" href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener" aria-label="Help and how it works (opens the README in a new tab)">Help &amp; how it works <span aria-hidden="true">›</span></a>
         <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
         <a class="set-link" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)">☕ Buy me a coffee <span aria-hidden="true">›</span></a>
+        <button type="button" class="set-done" id="setDone">Done</button>
       </div>
       <div class="hdr-legacy" hidden>
         <button id="unitBtn" title="Units" aria-label="Units">mi</button>
@@ -821,7 +826,7 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.5.30</span>
+    <span class="version">v2.5.31</span>
   </footer>
 </div>
 
@@ -3239,20 +3244,22 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.5.30";
+const RATE_VER = "2.5.31";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
 function rateOff(){ try{ return localStorage.getItem(RATE_OFF_KEY) === "1"; }catch(e){ return false; } }
-function rateHead(t){ return `<div class="rate-top"><div class="rate-head">${t}</div><button type="button" class="rate-hide" id="rateHide" aria-label="Fold this card to one line">Hide</button></div>`; }
+const RATE_SET = `<div class="rate-fine">Don\u2019t want this card? Turn it off in <button type="button" class="rate-setlink" id="rateSet">Settings</button>.</div>`;   // 2.5.31: says where the off switch is (Collapse only folds it for this sunrise or sunset)
+function rateHead(t){ return `<div class="rate-top"><div class="rate-head">${t}</div><button type="button" class="rate-hide" id="rateHide" aria-label="Collapse this card to one line">Collapse</button></div>`; }
 function rateLsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function rateLsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function rateKey(eventIso){ const l = state.loc; return [l.lat.toFixed(2), l.lon.toFixed(2), eventIso].join("|"); }
+const RATE_SNAP_HOURS = 12;   // 2.5.31: was 3. The snapshot is kept on this device only, one per sunrise or sunset (the latest four), and only leaves it if you tap Send my rating.
 function rateSnapSave(s, sF, eventIso, mode){
   try{
     if(state.activeDay !== 0 || !state.loc || !s) return;
     const mins = (placeLocalToMs(eventIso, state.tz) - Date.now()) / 60000;
-    if(!(mins > -PEAK_OFFSET_MIN && mins <= 180)) return;
+    if(!(mins > -PEAK_OFFSET_MIN && mins <= RATE_SNAP_HOURS * 60)) return;
     const n = x => (x == null || !isFinite(x)) ? null : Math.round(x);
     const o = s.live || null, f = s.fc || null, r = state.rc && state.rc.key === rateKey(eventIso) ? state.rc : null;
     const snap = { at: Date.now(), score: s.score, fcScore: f ? f.score : s.score, liveOn: !!f,
@@ -3262,7 +3269,8 @@ function rateSnapSave(s, sF, eventIso, mode){
     if(o) snap.obs = { satHigh: n(o.high), satLm: n(o.lm), satBlm: n(o.blm), aptNear: n(o.apt), aptFar: n(o.aptB), weight: Math.round(o.w * 100) / 100, minsToEvent: n(o.mins) };
     if(r && r.sat && Array.isArray(r.sat.pts)) snap.satPts = r.sat.pts.map(p => [n(p.km), n(p.high), n(p.lowmid)]);
     if(r && Array.isArray(r.list)) snap.apts = r.list.slice(0, 8).map(k => [k.id, n(k.km), k.sky ? k.sky.code : null, k.sky ? k.sky.base : null]);
-    rateLsSet("ag-snap", { key: rateKey(eventIso), snap });
+    const sk = rateKey(eventIso); let list = rateLsGet("ag-snaps"); if(!Array.isArray(list)) list = [];
+    list = list.filter(x => x && x.key !== sk); list.push({ key: sk, snap }); rateLsSet("ag-snaps", list.slice(-4));
   }catch(e){}
 }
 function rateSlot(){
@@ -3293,9 +3301,9 @@ function rateSlot(){
       $("rateOpen").addEventListener("click", () => { try{ localStorage.removeItem(RATE_MIN_KEY); }catch(e){} rateSlot(); });
       return;
     }
-    const fold = () => { const h = $("rateHide"); if(h) h.addEventListener("click", () => { try{ localStorage.setItem(RATE_MIN_KEY, key); }catch(e){} rateSlot(); }); };
+    const fold = () => { const h = $("rateHide"); if(h) h.addEventListener("click", () => { try{ localStorage.setItem(RATE_MIN_KEY, key); }catch(e){} rateSlot(); }); const sl = $("rateSet"); if(sl) sl.addEventListener("click", e => { e.stopPropagation(); window.scrollTo(0, 0); const b = document.getElementById("setBtn"); if(b) b.click(); }); };
     if(isDone){
-      el.innerHTML = `<div class="rate-card">${rateHead("Thanks")}<div class="rate-text">You rated ${lbl} <b>${done.band}</b>. It helps me check the score against real skies.</div></div>`;
+      el.innerHTML = `<div class="rate-card">${rateHead("Thanks")}<div class="rate-text">You rated ${lbl} <b>${done.band}</b>. It helps me check the score against real skies.</div>${RATE_SET}</div>`;
       fold();
       return;
     }
@@ -3304,7 +3312,7 @@ function rateSlot(){
       <div class="rate-bands" role="group" aria-label="Your rating">${RATE_BANDS.map(b => `<button type="button" data-band="${b}" aria-pressed="false">${b}</button>`).join("")}</div>
       <input class="rate-note" id="rateNote" type="text" maxlength="160" placeholder="Optional: what did the sky do?" autocomplete="off">
       <button type="button" class="rate-send" id="rateSend" disabled>Send my rating</button>
-      <div class="rate-fine" id="rateFine">Sends your rating, your note, and what the app showed for ${lbl}: the scores, cloud numbers and airport and satellite readings. Your place is rounded to about 1 km. No name, no account.</div></div>`;
+      <div class="rate-fine" id="rateFine">Sends your rating, your note, and what the app showed for ${lbl}: the scores, cloud numbers and airport and satellite readings. Your place is rounded to about 1 km. No name, no account.</div>${RATE_SET}</div>`;
     fold();
     let band = null;
     el.querySelectorAll(".rate-bands button").forEach(b => b.addEventListener("click", () => {
@@ -3316,7 +3324,7 @@ function rateSlot(){
       if(!band) return;
       const btn = $("rateSend"), fine = $("rateFine"); btn.disabled = true; btn.textContent = "Sending…";
       try{
-        const saved = rateLsGet("ag-snap");
+        const list = rateLsGet("ag-snaps"), saved = (Array.isArray(list) && list.find(x => x && x.key === key)) || rateLsGet("ag-snap");
         const snap = saved && saved.key === key ? saved.snap : null;
         const late = { score: s.score, fcScore: s.fc ? s.fc.score : s.score, high: Math.round(sF.high), mid: Math.round(sF.mid), low: Math.round(sF.low), note: "no snapshot from before the glow; these are the numbers shown when rated" };
         const body = { v: RATE_VER, mode, eventIso, date: eventIso.slice(0, 10), lat: +state.loc.lat.toFixed(2), lon: +state.loc.lon.toFixed(2), tz: state.tz || null,
@@ -4724,7 +4732,7 @@ function renderPlan(app, tabsHtml){
   html += checklistBtnHtml(p.loc, "planChk");
   cap("chk", i0);
   i0 = html.length;
-  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Share this plan</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="planCopy">🔗 Copy link</button>${navigator.share ? '<button class="plan-seg-b" id="planShare">Share…</button>' : ""}</div>${p.shareMsg ? `<div class="note" style="margin-bottom:6px;color:var(--gold)">${esc(p.shareMsg)}</div>` : ""}<div class="note">Reopens this place${p.subject ? ', the subject pin' : ''} and date in AfterGlow on any phone. Nothing is stored on a server.</div></div>`;
+  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Share this plan</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="planCopy">🔗 Copy link</button>${navigator.share ? '<button class="plan-seg-b" id="planShare">Share…</button>' : ""}<button class="plan-seg-b" id="planPrint">🖨 Shoot card</button></div>${p.shareMsg ? `<div class="note" style="margin-bottom:6px;color:var(--gold)">${esc(p.shareMsg)}</div>` : ""}<div class="note">The link reopens this place${p.subject ? ', the subject pin' : ''} and date in AfterGlow on any phone. Nothing is stored on a server.</div><div class="note" style="margin-top:6px">The <b>shoot card</b> is one page to print or save as a PDF: compass, light times, subject, drone height, what's in the way and a code that reopens this plan.</div></div>`;
   cap("share", i0);
   i0 = html.length;
   if(!p.calMode) p.calMode = "evening";
@@ -4741,8 +4749,7 @@ function renderPlan(app, tabsHtml){
   html += `<div class="card" style="margin-bottom:12px;"><div class="label">Add to calendar</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b ${p.calMode === "evening" ? "on" : ""}" data-cal="evening">Sunset shoot</button><button class="plan-seg-b ${p.calMode === "morning" ? "on" : ""}" data-cal="morning">Sunrise shoot</button><button class="plan-seg-b ${p.calMode === "custom" ? "on" : ""}" data-cal="custom">Custom</button></div><input class="plan-name" id="planCalTitle" value="${esc(p.calTitle || "")}" maxlength="80" placeholder="${esc(planEventTitle({ loc: p.loc, subject: p.subject }))}" aria-label="Event title">${customUi}<textarea class="plan-name" id="planCalNotes" rows="3" maxlength="600" placeholder="Your notes (optional): gear, who is coming, a reminder" aria-label="Your notes" style="resize:vertical;">${esc(p.calNotes || "")}</textarea>${cw && !cw.bad ? `<div class="note" style="margin-bottom:8px">${planDayLabel(p.date)}, ${fmtZ(cw.start, tz)} to ${fmtZ(cw.end, tz)}: ${calWords}</div><div class="plan-seg" style="margin:0;"><button class="plan-seg-b" id="planIcs">📅 Add to calendar</button><button class="plan-seg-b" id="planGcal">Google Calendar</button></div>` : cw && cw.bad ? `<div class="note">That ends before it starts. Try a longer length or an earlier start.</div>` : `<div class="note">${p.calMode === "custom" ? "That light event doesn't happen on this date here (the Moon doesn't always rise or set each day), so there's no window to add." : "The Sun doesn't " + (p.calMode === "morning" ? "rise" : "set") + " on this date here, so there's no window to add."}</div>`}</div>`;
   cap("cal", i0);
   i0 = html.length;
-  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Print a shoot card</div><div class="note" style="margin-bottom:8px">One page: compass, light times, subject, drone height, what's in the way and a code that reopens this plan.</div><button class="plan-seg-b" id="planPrint">🖨 Print / Save as PDF</button><div class="note" style="margin-top:8px">${printHint()}</div></div>`;
-  cap("cal", i0);
+
   i0 = html.length;
   p.live = null;
   const sunRise = sun.rise ? `${fmtZ(sun.rise, tz)} <small>${Math.round(sun.riseAz)}° ${compassDir(sun.riseAz)}</small>` : `<small>${sun.polar === "up" ? "Sun stays up all day" : "Sun stays down all day"}</small>`;
@@ -5214,7 +5221,7 @@ function renderPlan(app, tabsHtml){
     const qr = ok ? planQrSvg(planLink(p)) : "";
     let root = $("printRoot"); if(!root){ root = document.createElement("div"); root.id = "printRoot"; document.body.appendChild(root); }
     root.innerHTML = planPrintHtml(p, pl, qr);
-    pb.textContent = "🖨 Print / Save as PDF";
+    pb.textContent = "🖨 Shoot card";
     // The card stays in the page (hidden on screen) and is rebuilt on every tap. iOS Safari can fire
     // "afterprint" before the print preview is drawn, so clearing it there printed a blank page.
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => window.print(), 150)));
@@ -6394,6 +6401,7 @@ function applyBigText(on){
   let busy = false;   // the panel stays open while it presses the old buttons for you
   const press = el => { busy = true; try{ el.click(); }finally{ busy = false; } };
   btn.addEventListener("click", e => { e.stopPropagation(); open(panel.hidden); });
+  const doneB = document.getElementById("setDone"); if(doneB) doneB.addEventListener("click", () => { open(false); btn.focus(); });   // 2.5.31
   panel.addEventListener("click", e => e.stopPropagation());
   panel.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { if(agUnits() !== b.dataset.unit) press(document.getElementById("unitBtn")); sync(); }));
   panel.querySelectorAll("[data-bigtext]").forEach(b => b.addEventListener("click", () => { const big = document.getElementById("textBtn").getAttribute("aria-pressed") === "true"; if(big !== (b.dataset.bigtext === "1")) press(document.getElementById("textBtn")); sync(); }));
