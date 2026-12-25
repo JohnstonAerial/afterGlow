@@ -24,6 +24,9 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**Fixed in 2.7.2**
+- **The Reality check now always includes the airports toward the sun.** If the airport reports loaded before the toward-the-sun forecast, those airports could be left out of the card and the live score for up to 10 minutes. The scoring formula is unchanged.
+
 **Fixed in 2.7.1**
 - **Today loads again around sunset.** For up to an hour around sunset, the Today page could stay on "Reading the sky over..." and never open. Scoring unchanged.
 

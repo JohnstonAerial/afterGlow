@@ -1,4 +1,4 @@
-<!-- Afterglow v2.7.1 -->
+<!-- Afterglow v2.7.2 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -920,7 +920,7 @@ timesApply();
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.7.1</span>
+    <span class="version">v2.7.2</span>
   </footer>
 </div>
 
@@ -3388,7 +3388,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.7.1";
+const RATE_VER = "2.7.2";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -3496,13 +3496,15 @@ function rcSlot(eventIso, mode, az, fc, where, fcHigh, quiet){
   if(!(minsLeft > -PEAK_OFFSET_MIN && minsLeft <= 180)){ el.innerHTML = '<div class="rc-hint">Reality check appears within 3 hours of sunrise or sunset. It compares airport and satellite reports with the forecast, and as the time gets closer it blends them into the score.</div>'; return; }
   const loc = state.loc, key = [loc.lat.toFixed(2), loc.lon.toFixed(2), eventIso].join("|");
   const draw = (rc, sat) => { if(!el.isConnected) return; el.innerHTML = rcCardHtml(rc, mode, minsLeft, fc, where, sat, fcHigh); const d = el.querySelector("details.rc-card"); if(d) d.addEventListener("toggle", () => { state.fold = state.fold || {}; state.fold.rc = d.open; }); liveSync(); };
-  if(state.rc && state.rc.key === key && Date.now() - state.rc.at < 600000) { draw(state.rc.list, state.rc.sat); return; }
+  const beam = where === "toward the sun";   // 2.7.2: reports fetched before the toward-the-sun forecast was in leave out the airports out there, so they are not reused once it is
+  if(state.rc && state.rc.key === key && (state.rc.beam || !beam) && Date.now() - state.rc.at < 600000) { draw(state.rc.list, state.rc.sat); return; }
   // Hold the card's space while the reports load, so the cards below don't jump when it appears
   if(!(quiet && el.querySelector("details.rc-card:not(.rc-skel)"))) el.innerHTML = rcSkelHtml(mode, minsLeft, where);
-  Promise.allSettled([rcLoad(loc, eventIso, az, where === "toward the sun"), satLoad(loc, az)]).then(([a, b]) => {
+  Promise.allSettled([rcLoad(loc, eventIso, az, beam), satLoad(loc, az)]).then(([a, b]) => {
+    if(!beam && state.rcArgs && state.rcArgs[0] === eventIso && state.rcArgs[4] === "toward the sun") return;   // a newer check with the far airports is already on its way
     const list = a.status === "fulfilled" ? a.value : null, sat = b.status === "fulfilled" ? b.value : null;
     if(!list && !sat){ if(el.isConnected) el.innerHTML = ""; return; }
-    if(list) state.rc = { key, at: Date.now(), list, sat }; // a failed airport lookup is not remembered, so the next draw tries again
+    if(list) state.rc = { key, at: Date.now(), list, sat, beam }; // a failed airport lookup is not remembered, so the next draw tries again
     draw(list, sat);
   });
 }
