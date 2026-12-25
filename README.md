@@ -8,14 +8,14 @@
 
 Afterglow predicts how good a sunrise or sunset is actually going to look — not just whether the sun is up, but whether the sky will put on a show. Built for planning drone shoots, timelapses, and just knowing when to grab a camera.
 
-☕ **Free to use.** If it helped you catch an epic shot — sunrise, sunset, or a moon timelapse — you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
+☕ **Free to use.** If you enjoy using Afterglow, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
 ## Screenshots
 
 <table>
   <tr>
-    <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/01-today-dark.png"><img src="screenshots/01-today-light.png" alt="The Today tab: the pinned day bar with the Sunrise and Sunset switch, a 75 Great sunset score for Coats, North Carolina, one list of times from golden hour to astronomical dusk, four tiles for direction, wind, daylight and visibility, then Sky breakdown and Moon and timelapse" width="200"></picture><br><sub><b>Today</b></sub></td>
-    <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/02-outlook-dark.png"><img src="screenshots/02-outlook-light.png" alt="The Outlook tab: ten days of sunrise and sunset scores, each with a short reason such as clear sky or overcast" width="200"></picture><br><sub><b>Outlook</b></sub></td>
+    <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/01-today-dark.png"><img src="screenshots/01-today-light.png" alt="The Today tab: a Great sunset score for Coats, North Carolina with a short answer beside it, a bar from golden hour to last light with sunset and best light marked, a strip for direction, wind, visibility and day length, then the Sky breakdown and Timelapse and Moon cards" width="200"></picture><br><sub><b>Today</b></sub></td>
+    <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/02-outlook-dark.png"><img src="screenshots/02-outlook-light.png" alt="The Outlook tab: ten days of sunrise and sunset scores, a Best tag on the best one of the next 7 days, and a short reason on each Flat or Fair day" width="200"></picture><br><sub><b>Outlook</b></sub></td>
     <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/03-plan-dark.png"><img src="screenshots/03-plan-light.png" alt="The Plan tab: the time bar, then the View from your spot picture with the Sun low in the south-west, a Water Tower Subject and an Oak tree, and the Sun, Moon and light rows" width="200"></picture><br><sub><b>Plan</b></sub></td>
   </tr>
 </table>
@@ -23,6 +23,24 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 <sub>Pictures use sample forecast numbers and the Coats, NC area. They follow your light or dark setting on GitHub.</sub>
 
 ## What's new
+
+**2.8.0**
+- **See the light at a glance.** Today's card has a bar from golden hour to last light (or first light to the end of golden hour), with sunset or sunrise marked and best light outlined. During that time a dot shows where you are, and a line says what is next, like "Best light now, 3 min left". Tap the bar, or **All times**, for the full list.
+- **A calmer look.** Plainer lettering, one thing in gold at a time, and a short answer beside the score. Longer explanations on Today and Plan open with a tap.
+- **Simpler Sky breakdown and Reality check.** Bars show how much cloud there is **overhead** and **toward the sunrise or sunset**. The Reality check puts the forecast, airports and satellite side by side, with gold on a reading that disagrees. It starts closed, with the answer on its title line; tap it for the details.
+- **Timelapse & Moon is one card:** timelapse windows first, then where the Moon is, its times and its path.
+- **Outlook** has a **Best** tag on the best one of the next 7 days, and a reason on every Flat or Fair day.
+- **A Now button on Today.** After looking at other days, one tap takes you back to the next sunrise or sunset. Plan has the same button in the same place, shown when the time bar is set to another time or day.
+- **Plan map.** Full screen has a clear **✕ Close** button, and your spot opens in the middle of the part you can see. On tablets and computers, the small map now labels the Sun and Moon lines too.
+- **Your subject's card on Plan starts closed,** with the light at sunrise and sunset on its title. Tap it for the angles and the Moon.
+- **My plans.** Saving, opening, copying a link and pasting one are now all in that card, and each saved plan has an **Open** button. The other card is now **Calendar & shoot card**.
+- **Tidier on tablets and computers,** and Settings keeps **Done** in view.
+- **A shorter rating card.** It starts as the question and five buttons, and folds to one line after you send. What it sends has not changed.
+- **Fixed:** Timelapse & Moon could say the Moon was up only in daylight on days when it is also up in the evening.
+- **Fixed:** Plan could show the next morning's moonset under the date you picked.
+- **Fixed:** with a pop-up open, a swipe near the edge could move the page behind it and leave the pop-up stuck.
+- **Fixed:** Safari's Adaptive Dark Mode could repaint parts of the light theme.
+- Scoring unchanged.
 
 **Fixed in 2.7.2**
 - **The Reality check now always includes the airports toward the sun.** If the airport reports loaded before the toward-the-sun forecast, those airports could be left out of the card and the live score for up to 10 minutes. The scoring formula is unchanged.
@@ -347,7 +365,7 @@ Afterglow has no accounts and no ads. If you search by a US ZIP code that the pl
 
 ## Support this project
 
-Afterglow is free. If it's saved you time, or helped you catch an epic sunset, sunrise, or moon shot you'd have otherwise missed, you can [buy me a coffee ☕](https://buymeacoffee.com/JohnstonAerial). It helps cover the time I put into keeping it accurate.
+Afterglow is free. If you enjoy using it, you can [buy me a coffee ☕](https://buymeacoffee.com/JohnstonAerial). It helps cover the time I put into keeping it accurate.
 
 Thank you, and good light.
 — Jim, Johnston Aerial
