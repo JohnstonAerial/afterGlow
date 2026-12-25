@@ -24,6 +24,9 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**Fixed in 2.7.1**
+- **Today loads again around sunset.** For up to an hour around sunset, the Today page could stay on "Reading the sky over..." and never open. Scoring unchanged.
+
 **2.7.0**
 - **Pick which times Today shows.** In **Settings**, open **Times on Today** and switch **Golden and blue hour**, **Best light**, or **Nautical and astronomical** on or off. Sunrise, sunset, first and last light and the scored time always show.
 - **Nautical and astronomical are now off to start with,** which makes the list shorter. Turn them on in Settings, or tap the small ⓘ next to a time to see every time for the day. Your choices are part of Back up & restore.
