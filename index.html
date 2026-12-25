@@ -1,4 +1,4 @@
-<!-- Afterglow v2.6.1 -->
+<!-- Afterglow v2.7.0 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,6 +37,11 @@
   var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", light ? "#f7f1e7" : "#1B1F3B");
   var cs = document.querySelector('meta[name="color-scheme"]'); if(cs) cs.setAttribute("content", light ? "only light" : "dark");
 })();
+// Times on Today (2.7.0a): which groups of rows the day's list shows. gb = golden and blue hour, best = best light, na = nautical and astronomical (off unless turned on). Hidden rows stay in the page, so the small i still lists every time.
+const TIMES_KEY = "ag_times", TIMES_DEF = { gb: 1, best: 1, na: 0 };
+function timesPrefs(){ const o = Object.assign({}, TIMES_DEF); try{ const v = JSON.parse(localStorage.getItem(TIMES_KEY)); if(v && typeof v === "object") Object.keys(o).forEach(k => { if(v[k] === 0 || v[k] === 1) o[k] = v[k]; }); }catch(e){} return o; }
+function timesApply(){ const o = timesPrefs(), c = document.documentElement.classList; Object.keys(o).forEach(k => c.toggle("t-no-" + k, !o[k])); }
+timesApply();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -131,6 +136,16 @@
   .tier .tr{ font-size:12px; color: var(--slate); }
   .tier .ts{ font-size:14px; margin-top:2px; }
   .tier .tw{ font-size:13px; color: var(--slate); margin-top:3px; }
+  html.t-no-gb .tl-row[data-help="golden"], html.t-no-gb .tl-row[data-help="blue"], html.t-no-best .tl-row[data-help="best"], html.t-no-na .tl-row[data-help="nautical"], html.t-no-na .tl-row[data-help="astro"]{ display:none; }   /* 2.7.0a */
+  .tl-more{ display:none; width:100%; min-height:40px; padding:8px 0; background:none; border:0; font:inherit; font-size:13px; color: rgba(245,230,211,0.78); text-align:left; cursor:pointer; }
+  .tl-more u{ text-underline-offset:2px; }
+  html.t-no-gb .tl-more, html.t-no-best .tl-more, html.t-no-na .tl-more{ display:block; }
+  .set-sub{ padding: 0 0 4px 12px; border-bottom:1px solid var(--line); }
+  .set-sub[hidden]{ display:none; }
+  .set-sub .set-row{ border-bottom:0; padding: 8px 0; }
+  .set-sub .set-k{ font-size:14px; min-width:0; }
+  .set-sub .set-seg{ flex:none; }
+  #timesLink[aria-expanded="true"] span{ transform: rotate(90deg); }
   .tl-row.tap{ cursor:pointer; }
   .tl-row.tap .score-info{ width:16px; height:16px; line-height:15px; font-size:10px; margin-left:5px; vertical-align:1px; }
   .tier-note{ font-size:12px; color: var(--slate); margin:10px 0 2px; }
@@ -324,12 +339,21 @@
   .tl-row.now .k, .tl-row.now .v{ font-weight:700; color: var(--sand); }
   .tl-row.now .k::after{ content:"NOW"; display:inline-block; margin-left:8px; padding:1px 6px; border-radius:999px; border:1px solid var(--gold); color: var(--gold); font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:0.08em; font-weight:700; vertical-align:2px; }
   .tl-row.glow .k, .tl-row.glow .v, .tl-row.glow .k small{ color: var(--gold); }
-  .hero-facts{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px; margin-top:14px; }
-  .hero-facts .hf:last-child:nth-child(odd){ grid-column: 1 / -1; }   /* 2.5.14c: two by two; if one tile is missing the last one spans the row */
-  .hf{ border:1px solid var(--line); border-radius:12px; padding:8px 10px; background: rgba(10,11,22,0.22); min-width:0; }
-  .hf .k{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color: rgba(245,230,211,0.6); }
-  .hf .v{ font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; color: var(--sand); margin-top:2px; white-space:nowrap; }
-  .hf .s{ font-size:11px; color: rgba(245,230,211,0.55); margin-top:1px; line-height:1.25; }
+  /* 2.7.0c: one strip of four. The type sizes itself to the card (cqi), so four fit across at any text size; two by two only on very narrow screens. No px sizes on .k/.v/.s here on purpose: Large text multiplies px sizes and would push the strip too wide. */
+  .hf-wrap{ container-type:inline-size; margin-top:10px; --fv:14px; --fk:11.5px; }
+  html.bigt .hf-wrap{ --fv:17px; --fk:13.5px; }
+  .hero-facts{ display:grid; grid-auto-flow:column; grid-auto-columns:auto; justify-content:space-between; }
+  .hf{ min-width:0; }
+  .hf + .hf{ border-left:1px solid var(--line); padding-left:min(2.8cqi, 12px); }
+  .hf .k, .hf .s, .hf .v small{ font-size:min(var(--fk), 4.5cqi) !important; line-height:1.3; color: rgba(245,230,211,0.72); white-space:nowrap; opacity:1 !important; }
+  .hf .v{ font-size:min(var(--fv), 5.35cqi); font-weight:600; line-height:1.35; color: var(--sand); white-space:nowrap; }
+  @container (max-width: 236px){
+    .hero-facts{ grid-auto-flow:row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px 14px; }
+    .hf + .hf{ border-left:0; padding-left:0; }
+    .hf .v{ font-size:min(var(--fv), 7cqi); }
+    .hf .k, .hf .s, .hf .v small{ font-size:min(var(--fk), 5.8cqi) !important; }
+  }
+  @container (min-width: 480px){ .hero-facts{ justify-content:start; gap:0 22px; } .hf + .hf{ padding-left:22px; } }
   .more-link{ background:none; border:0; color: var(--gold); font: inherit; font-size:13px; padding:4px 0; cursor:pointer; text-decoration:underline; }
   .today-fold .card{ border:1px solid var(--line); background: var(--card); border-radius:14px; padding:14px 16px; }
   .today-fold .card + .card{ border-top:1px solid var(--line); border-radius:14px; }
@@ -585,6 +609,11 @@
   #arX{ width:44px; height:44px; padding:0; font-size:20px; line-height:1; }
   .ar-line{ position:absolute; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 62px); text-align:center; font-family:Georgia,serif; font-size:19px; line-height:1.25; text-shadow:0 1px 6px #000, 0 0 3px #000; pointer-events:none; }
   .ar-line.hit{ color:#7fd99a; }
+  .ar-down{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top) + 62px); width:max-content; max-width:calc(100% - 24px); box-sizing:border-box; text-align:center; padding:12px 18px; border-radius:16px; background:rgba(20,22,40,.78); border:1px solid rgba(255,255,255,.25); }   /* 2.6.2a: the Sun or Moon is not up */
+  .ar-down b{ display:block; font-family:Georgia,serif; font-weight:600; font-size:19px; line-height:1.25; }
+  .ar-down span{ display:block; margin-top:3px; font-size:15px; line-height:1.35; }
+  #arView .ar-down button{ margin-top:10px; background:#F2B84B; color:#14172c; border-color:#F2B84B; font-weight:600; min-height:44px; }
+  .ar-down[hidden], .ar-down button[hidden]{ display:none; }
   .ar-msg{ position:absolute; left:16px; right:16px; top:42%; text-align:center; font-size:14px; line-height:1.4; text-shadow:0 1px 6px #000; pointer-events:none; }
   .ar-bottom{ position:absolute; left:0; right:0; bottom:0; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); }
   .ar-adj{ background:rgba(20,22,40,.6); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:8px 12px; margin-bottom:8px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
@@ -851,6 +880,13 @@
         <div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
         <div class="set-row"><span class="set-k">Sky rating card</span><div class="set-seg" role="group" aria-label="Sky rating card"><button type="button" data-rate="show">Show</button><button type="button" data-rate="hide">Hide</button></div></div>
         <div class="set-cap">Show or hide the How was the sky? card on Today, for every sunrise and sunset.</div>
+        <button type="button" class="set-link" id="timesLink" aria-expanded="false" aria-controls="timesSub">Times on Today <span aria-hidden="true">›</span></button>
+        <div class="set-sub" id="timesSub" hidden>
+          <div class="set-row"><span class="set-k">Golden and blue hour</span><div class="set-seg" role="group" aria-label="Golden and blue hour"><button type="button" data-times="gb" data-v="1">On</button><button type="button" data-times="gb" data-v="0">Off</button></div></div>
+          <div class="set-row"><span class="set-k">Best light</span><div class="set-seg" role="group" aria-label="Best light"><button type="button" data-times="best" data-v="1">On</button><button type="button" data-times="best" data-v="0">Off</button></div></div>
+          <div class="set-row"><span class="set-k">Nautical and astronomical</span><div class="set-seg" role="group" aria-label="Nautical and astronomical"><button type="button" data-times="na" data-v="1">On</button><button type="button" data-times="na" data-v="0">Off</button></div></div>
+          <div class="set-cap">Sunrise, sunset, first and last light and the scored time always show.</div>
+        </div>
         <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
         <a class="set-link" href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener" aria-label="Help and how it works (opens the README in a new tab)">Help &amp; how it works <span aria-hidden="true">›</span></a>
         <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
@@ -883,7 +919,7 @@
     Forecasts via Open&#8209;Meteo · Moon times by Astronomy Engine · not a substitute for checking the sky yourself.<br>
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a> · <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, how it's scored &amp; privacy</a> · <a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a coffee <svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></a> if this helped you catch an epic sky.<br>
     Also from Johnston Aerial:<br><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
-    <span class="version">v2.6.1</span>
+    <span class="version">v2.7.0</span>
   </footer>
 </div>
 
@@ -927,6 +963,7 @@
   <canvas id="arCv"></canvas>
   <div class="ar-top"><div class="ar-seg"><button type="button" id="arSun" class="on">Sun</button><button type="button" id="arMoon">Moon</button></div><button type="button" id="arX" aria-label="Close viewer">✕</button></div>
   <div class="ar-line" id="arLine" aria-live="polite"></div>
+  <div class="ar-down" id="arDown" role="status" hidden><b id="arDownH"></b><span id="arDownT"></span><button type="button" id="arDownGo" hidden></button></div>
   <div class="ar-msg" id="arMsg"></div>
   <div class="ar-bottom">
     <div class="ar-adj" id="arAdj" hidden>
@@ -2145,6 +2182,11 @@ function swatchGradient(s, mode){
 function heroIsDark(s){ return s.score < 44; }
 
 /* ---------- Rendering ---------- */
+// 2.7.0d: "7:04–8:01 AM" when both ends share AM or PM, "11:00 AM–2:00 PM" when they do not; 24-hour clocks are left alone.
+function tRange(a, b, sep){
+  const re = /[\s\u00a0\u202f]*([ap]\.?\s?m\.?)$/i, x = re.exec(a), y = re.exec(b);
+  return (x && y && x[1].toLowerCase() === y[1].toLowerCase() ? a.slice(0, x.index) : a) + (sep || "–") + b;
+}
 function fmtTime(iso){
   const d = new Date(iso);
   return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -2916,7 +2958,7 @@ function timelapseTile(title, r, emptyMsg, sub, wide){
   if(timelapseSunsetOnly(r)) return box(`<div class="tl-big">Only at sunset</div><div class="tl-time">${fmt(r.bestRun.points[0].time)}</div><div class="tl-sub">the daylight clouds only work right as the Sun sets</div>`);
   if(r.bestRun && r.bestRun.avg >= 45){
     const pts = r.bestRun.points, start = pts[0].time, end = pts[pts.length - 1].time;
-    const when = pts.length === 1 || fmt(start) === fmt(end) ? fmt(start) : fmt(start) + "–" + fmt(end);
+    const when = pts.length === 1 || fmt(start) === fmt(end) ? fmt(start) : tRange(fmt(start), fmt(end));
     return box(`<div class="tl-big">${timelapseLabel(Math.round(r.bestRun.avg))}</div><div class="tl-time">${when}</div><div class="tl-sub">${sub || "best window"}</div>`);
   }
   return msgBox(timelapseNoWindowMsg(timelapseNoWindowKind(r), r.trimmed));
@@ -2940,7 +2982,7 @@ function timelapseCardHTML(result){
     const ks = timelapseNoWindowKind(result.sun), km = timelapseNoWindowKind(result.moon);
     if(ks && ks === km) return `<div class="tl-tiles" style="grid-template-columns:1fr;"><div class="tl-tile"><div class="tl-lab">Daytime clouds and the Moon</div><div class="tl-msg">${timelapseNoWindowMsg(ks, (result.sun && result.sun.trimmed) || (result.moon && result.moon.trimmed))}</div></div></div>`;
     if(same) return `<div class="tl-tiles" style="grid-template-columns:1fr;">${timelapseTile("Sun and Moon both up", result.sun, "", "best window", true)}</div>`;
-    const moonSub = result.moon && result.moon.win ? `Moon up<br><span style="white-space:nowrap;">${fmt(frameN(result.moon.win.start)).replace(/\s/g, "")}–${fmt(frameN(result.moon.win.end)).replace(/\s/g, "")}</span>` : "";
+    const moonSub = result.moon && result.moon.win ? `Moon up<br><span style="white-space:nowrap;">${tRange(fmt(frameN(result.moon.win.start)).replace(/\s/g, ""), fmt(frameN(result.moon.win.end)).replace(/\s/g, ""))}</span>` : "";
     return `<div class="tl-tiles">${timelapseTile("Daytime cloud timelapse", result.sun, "No daylight forecast hours.")}${timelapseTile("Cloud over the Moon", result.moon, "The Moon isn't up during forecast hours today.", moonSub)}</div>`;
   })();
   return `<div class="card" style="grid-column: 1 / -1;">
@@ -3344,7 +3386,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.6.1";
+const RATE_VER = "2.7.0";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -3590,7 +3632,7 @@ function renderToday(app, tabsHtml){
   html += `<div class="upd-row"><span id="updTime">${state.updatedAt ? "Updated " + new Date(state.updatedAt).toLocaleTimeString([], { hour:"numeric", minute:"2-digit" }) : ""}</span><button class="upd-btn" id="updBtn" aria-label="Refresh the forecast">↻ Refresh</button></div>`;
   html += tzNoteHtml();
 
-  const bestLight = s.score >= 26 ? (() => { const e = new Date(eventIso).getTime(), m = 60000; return mode === "evening" ? fmt(new Date(e + 15*m)) + "–" + fmt(new Date(e + 20*m)) : fmt(new Date(e - 20*m)) + "–" + fmt(new Date(e - 15*m)); })() : "";
+  const bestLight = s.score >= 26 ? (() => { const e = new Date(eventIso).getTime(), m = 60000; return mode === "evening" ? tRange(fmt(new Date(e + 15*m)), fmt(new Date(e + 20*m))) : tRange(fmt(new Date(e - 20*m)), fmt(new Date(e - 15*m))); })() : "";
 const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best light</div><div class="v">${bestLight}</div></div>` : "";
   html += `<div class="hero">
     <div class="hero-swatch" style="background:${gradient}"></div>
@@ -3612,11 +3654,11 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
         const rows = [];
         const add = (t, k, v, cls, sub, help, win) => { if(t != null && v) rows.push({ t: ms(t), k, v, cls: cls || "", sub: sub || "", help: help || "", win: win || null }); };
         if(evening){
-          add(goldenStart, "Golden hour", `${fmt(goldenStart)}–${fmt(goldenEnd)}`, "tap", "", "golden", [ms(goldenStart), ms(goldenEnd)]);
+          add(goldenStart, "Golden hour", tRange(fmt(goldenStart), fmt(goldenEnd)), "tap", "", "golden", [ms(goldenStart), ms(goldenEnd)]);
           add(eventIso, "Sunset", fmtTime(eventIso), "", "", "", [ev - 3*min, ev + 3*min]);
-          if(s.score >= 26) add(ev + 15*min, "Best light", `${fmt(new Date(ev + 15*min))}–${fmt(new Date(ev + 20*min))}`, "tap", "", "best", [ev + 15*min, ev + 20*min]);
-          add(ev + PEAK_OFFSET_MIN*min, "Scored for the glow", fmt(new Date(ev + PEAK_OFFSET_MIN*min)), "glow tap", `${PEAK_OFFSET_MIN} min after sunset`, "glow");
-          add(blueStart, "Blue hour", `${fmt(blueStart)}–${fmt(blueEnd)}`, "tap", "", "blue", [ms(blueStart), ms(blueEnd)]);
+          if(s.score >= 26) add(ev + 15*min, "Best light", tRange(fmt(new Date(ev + 15*min)), fmt(new Date(ev + 20*min))), "tap", "", "best", [ev + 15*min, ev + 20*min]);
+          add(ev + PEAK_OFFSET_MIN*min, "Scored for the glow", fmt(new Date(ev + PEAK_OFFSET_MIN*min)), "glow tap", "", "glow");
+          add(blueStart, "Blue hour", tRange(fmt(blueStart), fmt(blueEnd)), "tap", "", "blue", [ms(blueStart), ms(blueEnd)]);
           if(twilight) add(twilight, twilightLabel, fmt(twilight), "tap", "", "civil");
           if(nauticalTwilight) add(nauticalTwilight, nauticalLabel, fmt(nauticalTwilight), "tap", "", "nautical");
           if(astroTwilight) add(astroTwilight, astroLabel, fmt(astroTwilight), "tap", "", "astro");
@@ -3624,15 +3666,15 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
           if(astroTwilight) add(astroTwilight, astroLabel, fmt(astroTwilight), "tap", "", "astro");
           if(nauticalTwilight) add(nauticalTwilight, nauticalLabel, fmt(nauticalTwilight), "tap", "", "nautical");
           if(twilight) add(twilight, twilightLabel, fmt(twilight), "tap", "", "civil");
-          add(blueStart, "Blue hour", `${fmt(blueStart)}–${fmt(blueEnd)}`, "tap", "", "blue", [ms(blueStart), ms(blueEnd)]);
-          if(s.score >= 26) add(ev - 20*min, "Best light", `${fmt(new Date(ev - 20*min))}–${fmt(new Date(ev - 15*min))}`, "tap", "", "best", [ev - 20*min, ev - 15*min]);
-          add(ev - PEAK_OFFSET_MIN*min, "Scored for the glow", fmt(new Date(ev - PEAK_OFFSET_MIN*min)), "glow tap", `${PEAK_OFFSET_MIN} min before sunrise`, "glow");
-          add(goldenStart, "Golden hour", `${fmt(goldenStart)}–${fmt(goldenEnd)}`, "tap", "", "golden", [ms(goldenStart), ms(goldenEnd)]);
+          add(blueStart, "Blue hour", tRange(fmt(blueStart), fmt(blueEnd)), "tap", "", "blue", [ms(blueStart), ms(blueEnd)]);
+          if(s.score >= 26) add(ev - 20*min, "Best light", tRange(fmt(new Date(ev - 20*min)), fmt(new Date(ev - 15*min))), "tap", "", "best", [ev - 20*min, ev - 15*min]);
+          add(ev - PEAK_OFFSET_MIN*min, "Scored for the glow", fmt(new Date(ev - PEAK_OFFSET_MIN*min)), "glow tap", "", "glow");
+          add(goldenStart, "Golden hour", tRange(fmt(goldenStart), fmt(goldenEnd)), "tap", "", "golden", [ms(goldenStart), ms(goldenEnd)]);
           add(eventIso, "Sunrise", fmtTime(eventIso), "", "", "", [ev - 3*min, ev + 3*min]);
         }
         rows.forEach((r, n) => r.n = n);
         rows.sort((a, b) => a.t - b.t || a.n - b.n);
-        const list = `<div class="time-list" data-anchor="times">${rows.map(r => `<div class="tl-row${r.cls ? " " + r.cls : ""}"${r.win ? ` data-ws="${r.win[0]}" data-we="${r.win[1]}"` : ""}${r.help ? ` data-help="${r.help}" role="button" tabindex="0" aria-label="What ${r.k.toLowerCase()} means"` : ""}><div class="k">${r.k}${r.help ? '<i class="score-info" aria-hidden="true">i</i>' : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div><div class="v">${r.v}</div></div>`).join("")}</div>`;
+        const list = `<div class="time-list" data-anchor="times">${rows.map(r => `<div class="tl-row${r.cls ? " " + r.cls : ""}"${r.win ? ` data-ws="${r.win[0]}" data-we="${r.win[1]}"` : ""}${r.help ? ` data-help="${r.help}" role="button" tabindex="0" aria-label="What ${r.k.toLowerCase()} means"` : ""}><div class="k">${r.k}${r.help ? '<i class="score-info" aria-hidden="true">i</i>' : ""}${r.sub ? `<small>${r.sub}</small>` : ""}</div><div class="v">${r.v}</div></div>`).join("")}<button type="button" class="tl-more" id="tlMore"><u>More times in Settings</u> <span aria-hidden="true">›</span></button></div>`;
         const w = windAtEvent(hourly, eventIso);
         // Daylight: today's sunrise to sunset, and how it changed from yesterday (the same solver for both days, so the difference is not thrown off by two sources).
         let dayTile = "";
@@ -3643,14 +3685,14 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
             const solverLen = d => { const r = civilTwilight(d, loc.lat, loc.lon, "dawn", 90.833), t = civilTwilight(d, loc.lat, loc.lon, "dusk", 90.833); return (r && t) ? (t - r) / min : null; };
             const a = solverLen(new Date(ss)), b = solverLen(new Date(ss - 86400000));
             let cmp = "";
-            if(a != null && b != null){ const dm = Math.round(a - b); cmp = dm === 0 ? "same as yesterday" : (dm > 0 ? "+" : "−") + Math.abs(dm) + " m vs yesterday"; }
-            dayTile = `<div class="hf"><div class="k">Day length</div><div class="v">${Math.floor(len / 60)} h ${String(len % 60).padStart(2, "0")} m</div>${cmp ? `<div class="s">${cmp}</div>` : ""}</div>`;
+            if(a != null && b != null){ const dm = Math.round(a - b); cmp = dm === 0 ? "" : `<span aria-label="${Math.abs(dm)} minute${Math.abs(dm) === 1 ? "" : "s"} ${dm > 0 ? "longer" : "shorter"} than yesterday">${dm > 0 ? "+" : "−"}${Math.abs(dm)} m</span>`; }   // 2.7.0b: nothing when the day is the same length
+            dayTile = `<div class="hf"><div class="k">Day</div><div class="v">${Math.floor(len / 60)}h ${String(len % 60).padStart(2, "0")}m</div>${cmp ? `<div class="s">${cmp}</div>` : ""}</div>`;
           }
         }catch(e){ dayTile = ""; }
         // 2.5.14c: the fourth tile is Visibility (or Humidity when there is no visibility figure), worded the same as the Sky breakdown.
         let visTile = "";
-        try{ const vr = skyMeters(sF, s).rows.find(r => r.label === "Visibility" || r.label === "Humidity"); if(vr) visTile = `<div class="hf"><div class="k">${vr.label}</div><div class="v">${vr.raw}</div><div class="s">${vr.word}</div></div>`; }catch(e){ visTile = ""; }
-        return list + `<div class="hero-facts" data-anchor="facts"><div class="hf"><div class="k">Direction</div><div class="v">${azimuthLabel}</div></div>${w ? `<div class="hf"><div class="k">Wind</div><div class="v">${w}</div></div>` : ""}${dayTile}${visTile}</div>`;
+        try{ const vr = skyMeters(sF, s).rows.find(r => r.label === "Visibility" || r.label === "Humidity"); if(vr) visTile = `<div class="hf vis"><div class="k">${vr.label}</div><div class="v">${String(vr.raw).replace(/^Under /, "&lt;")}</div><div class="s">${vr.word}</div></div>`; }catch(e){ visTile = ""; }
+        return list + `<div class="hf-wrap"><div class="hero-facts" data-anchor="facts"><div class="hf"><div class="k">Direction</div><div class="v">${azimuthLabel}</div></div>${w ? `<div class="hf"><div class="k">Wind</div><div class="v">${w}</div></div>` : ""}${visTile}${dayTile}</div></div>`;
       })()}
     </div>
   </div>
@@ -4119,10 +4161,10 @@ function planPrintHtml(p, pl, qr){
   const row = (a, b) => `<div class="pr-row"><span>${a}</span><b>${b}</b></div>`;
   const az = (d, a) => d ? ft(d) + " · " + Math.round(a) + "° " + compassDir(a) : null;
   let light = "";
-  if(w) light += row("Shoot window", ft(w.start) + " – " + ft(w.end));
-  if(sun.gEve && sun.set) light += row("Golden hour PM", ft(sun.gEve) + " – " + ft(sun.set));
+  if(w) light += row("Shoot window", tRange(ft(w.start), ft(w.end), " – "));
+  if(sun.gEve && sun.set) light += row("Golden hour PM", tRange(ft(sun.gEve), ft(sun.set), " – "));
   if(sun.set) light += row("Sunset", az(sun.set, sun.setAz));
-  if(sun.gMorn && sun.rise) light += row("Golden hour AM", ft(sun.rise) + " – " + ft(sun.gMorn));
+  if(sun.gMorn && sun.rise) light += row("Golden hour AM", tRange(ft(sun.rise), ft(sun.gMorn), " – "));
   if(sun.rise) light += row("Sunrise", az(sun.rise, sun.riseAz));
   if(moon.moonrise) light += row("Moonrise", ft(moon.moonrise) + " · " + Math.round(moon.moonriseAz) + "°");
   if(moon.moonset) light += row("Moonset", ft(moon.moonset) + " · " + Math.round(moon.moonsetAz) + "°");
@@ -4370,7 +4412,7 @@ function planShootLines(p, pl, mode, w){
   const { sun, moon } = pl, tz = p.loc.tz, ft = d => fmtZ(d, tz);
   const L = [], custom = mode === "custom"; mode = calEffMode(pl, mode, w);
   if((p.calNotes || "").trim()){ L.push(p.calNotes.trim().slice(0, 600)); L.push(""); }
-  L.push((custom ? "Shoot" : mode === "morning" ? "Sunrise shoot" : "Sunset shoot") + " window: " + ft(w.start) + " to " + ft(w.end) + (tz ? " (" + tz + ")" : ""));
+  L.push((custom ? "Shoot" : mode === "morning" ? "Sunrise shoot" : "Sunset shoot") + " window: " + tRange(ft(w.start), ft(w.end), " to ") + (tz ? " (" + tz + ")" : ""));
   if(sun.gMorn && sun.rise) L.push("Golden hour AM: " + ft(sun.rise) + " to " + ft(sun.gMorn));
   if(sun.gEve && sun.set) L.push("Golden hour PM: " + ft(sun.gEve) + " to " + ft(sun.set));
   if(sun.rise) L.push("Sunrise " + ft(sun.rise) + " at " + Math.round(sun.riseAz) + "° " + compassDir(sun.riseAz));
@@ -4846,7 +4888,7 @@ function renderPlan(app, tabsHtml){
       ? `<div class="cal-row"><select class="plan-name cal-sel" id="calOffH" aria-label="Hours">${hrOpts}</select><select class="plan-name cal-sel" id="calOffM" aria-label="Minutes">${mnOpts}</select><select class="plan-name cal-sel" id="calDir" aria-label="Before or after"><option value="before"${cc.dir === "before" ? " selected" : ""}>before</option><option value="after"${cc.dir === "after" ? " selected" : ""}>after</option></select></div><div class="cal-row"><select class="plan-name cal-sel" id="calAnchor" aria-label="Light event">${CAL_ANCHORS.map(selA).join("")}</select></div>`
       : `<input type="time" class="plan-name" id="calClock" value="${esc(cc.clock)}" aria-label="Start time" style="margin-bottom:8px;">`}<div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="calUseBar" data-bar="${barClock}">⏱ Use the time on the bar</button></div><div class="label" style="margin:6px 0;">Length</div><div class="plan-seg" style="margin-bottom:8px;">${lenChip(60)}${lenChip(120)}${lenChip(180)}<button class="plan-seg-b ${cc.lenKind === "sunset" ? "on" : ""}" data-callen="sunset">Until sunset</button></div><div class="cal-row"><span class="cal-t">Or type:</span><input type="number" class="plan-name cal-num" id="calLenH" min="0" max="12" value="${Math.floor(cc.lenMin / 60)}" aria-label="Hours long"><span class="cal-t">hr</span><input type="number" class="plan-name cal-num" id="calLenM" min="0" max="59" value="${cc.lenMin % 60}" aria-label="Minutes long"><span class="cal-t">min</span></div>` : "";
   const calWords = p.calMode === "custom" ? planCustomText(pl, p, tz) : "an hour before golden hour through " + (p.calMode === "morning" ? "the end of golden hour." : "sunset.");
-  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Add to calendar</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b ${p.calMode === "evening" ? "on" : ""}" data-cal="evening">Sunset shoot</button><button class="plan-seg-b ${p.calMode === "morning" ? "on" : ""}" data-cal="morning">Sunrise shoot</button><button class="plan-seg-b ${p.calMode === "custom" ? "on" : ""}" data-cal="custom">Custom</button></div><input class="plan-name" id="planCalTitle" value="${esc(p.calTitle || "")}" maxlength="80" placeholder="${esc(planEventTitle({ loc: p.loc, subject: p.subject }))}" aria-label="Event title">${customUi}<textarea class="plan-name" id="planCalNotes" rows="3" maxlength="600" placeholder="Your notes (optional): gear, who is coming, a reminder" aria-label="Your notes" style="resize:vertical;">${esc(p.calNotes || "")}</textarea>${cw && !cw.bad ? `<div class="note" style="margin-bottom:8px">${planDayLabel(p.date)}, ${fmtZ(cw.start, tz)} to ${fmtZ(cw.end, tz)}: ${calWords}</div><div class="plan-seg" style="margin:0;"><button class="plan-seg-b" id="planIcs">📅 Add to calendar</button><button class="plan-seg-b" id="planGcal">Google Calendar</button></div>` : cw && cw.bad ? `<div class="note">That ends before it starts. Try a longer length or an earlier start.</div>` : `<div class="note">${p.calMode === "custom" ? "That light event doesn't happen on this date here (the Moon doesn't always rise or set each day), so there's no window to add." : "The Sun doesn't " + (p.calMode === "morning" ? "rise" : "set") + " on this date here, so there's no window to add."}</div>`}</div>`;
+  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Add to calendar</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b ${p.calMode === "evening" ? "on" : ""}" data-cal="evening">Sunset shoot</button><button class="plan-seg-b ${p.calMode === "morning" ? "on" : ""}" data-cal="morning">Sunrise shoot</button><button class="plan-seg-b ${p.calMode === "custom" ? "on" : ""}" data-cal="custom">Custom</button></div><input class="plan-name" id="planCalTitle" value="${esc(p.calTitle || "")}" maxlength="80" placeholder="${esc(planEventTitle({ loc: p.loc, subject: p.subject }))}" aria-label="Event title">${customUi}<textarea class="plan-name" id="planCalNotes" rows="3" maxlength="600" placeholder="Your notes (optional): gear, who is coming, a reminder" aria-label="Your notes" style="resize:vertical;">${esc(p.calNotes || "")}</textarea>${cw && !cw.bad ? `<div class="note" style="margin-bottom:8px">${planDayLabel(p.date)}, ${tRange(fmtZ(cw.start, tz), fmtZ(cw.end, tz), " to ")}: ${calWords}</div><div class="plan-seg" style="margin:0;"><button class="plan-seg-b" id="planIcs">📅 Add to calendar</button><button class="plan-seg-b" id="planGcal">Google Calendar</button></div>` : cw && cw.bad ? `<div class="note">That ends before it starts. Try a longer length or an earlier start.</div>` : `<div class="note">${p.calMode === "custom" ? "That light event doesn't happen on this date here (the Moon doesn't always rise or set each day), so there's no window to add." : "The Sun doesn't " + (p.calMode === "morning" ? "rise" : "set") + " on this date here, so there's no window to add."}</div>`}</div>`;
   cap("cal", i0);
   i0 = html.length;
 
@@ -5867,6 +5909,27 @@ function ptStop(){
   window.removeEventListener("deviceorientation", ptOnOrient, true);
   PT.listening = false; clearTimeout(PT.timer); PT.hdg = null; PT.elev = null; PT.state = "idle";
 }
+// 2.6.2a: when the Sun or Moon is not up at this time, say when and where it rises. null while it is up. at = a time later the same day to jump to (the time bar covers one day), else null.
+const PT_DOWN = { key: "", v: null };
+function ptDown(which, when, alt){
+  if(alt >= 0 || !window.Astronomy) return null;
+  const min = Math.floor(when.getTime() / 60000), key = [which, min, PT.lat, PT.lon, PT.tz].join("|");
+  if(PT_DOWN.key === key) return PT_DOWN.v;
+  let v = null;
+  try{
+    const body = which === "moon" ? Astronomy.Body.Moon : Astronomy.Body.Sun, nm = which === "moon" ? "Moon" : "Sun", obs = new Astronomy.Observer(PT.lat, PT.lon, 0), from = new Date(when.getTime() + 60000);   // a minute ahead, so the clock minute of the rise already counts as up
+    const r = Astronomy.SearchRiseSet(body, obs, +1, from, 3), s = Astronomy.SearchRiseSet(body, obs, -1, from, 3);
+    if(!r) v = s ? null : { head: "The " + nm + " is below the horizon.", text: "It doesn\u2019t rise in the next few days here.", at: null };
+    else if(!s || r.date < s.date){   // the next thing it does is rise, so it is down (just at the horizon the height can read a hair under 0 while it is up)
+      const at = new Date(Math.floor(r.date.getTime() / 60000) * 60000), az = bodyHorizontal(body, at, PT.lat, PT.lon).az, dir = Math.round(az) + "\u00b0 " + compassDir(az);
+      const d0 = arDayStart(when), days = Math.round((arDayStart(at) - d0) / 86400000), today = arDayStart(new Date()).getTime() === d0.getTime();
+      const day = days === 0 ? "" : days === 1 ? (today ? "tomorrow " : "the next day ") : "in " + days + " days ";
+      v = { head: "The " + nm + (days === 0 ? " isn\u2019t up yet." : " has set."), text: "It rises " + (days === 0 ? "" : "again ") + day + "at " + fmtZ(r.date, PT.tz) + ", " + dir + ".", at: days === 0 ? at.getTime() : null };
+    }
+  }catch(e){ v = null; }
+  PT_DOWN.key = key; PT_DOWN.v = v;
+  return v;
+}
 function ptDraw(){
   if(!ptBackdrop.classList.contains("open")) return;
   const T = ptTarget(), nm = PT.body === "moon" ? "Moon" : "Sun";
@@ -5902,6 +5965,12 @@ function ptDraw(){
     else { line.textContent = nm + ": face " + compassDir(T.az) + ", " + (up ? Math.round(T.alt) + "° up" : "below the horizon"); note = "Tap Start compass to turn on live pointing."; }
   }
   if(PT.state === "live") note = (note ? note + " " : "") + (PT.mode === "back" ? "Hold the phone upright like taking a photo and aim the back of it. " : "Hold it like a compass, screen facing you, and tilt up until the top edge points at it. ") + "Compasses can be off a few degrees; keep away from metal and wave the phone in a figure of eight if it looks wrong.";
+  // 2.6.2a: not up yet, or already set: say so, with the next rise
+  const dn = ptDown(PT.body, T.when, T.alt);
+  if(dn && PT.state !== "denied" && PT.state !== "wait"){
+    line.textContent = dn.head + " " + dn.text; line.classList.remove("hit"); hit.style.opacity = 0;
+    if(PT.state === "live"){ arrow.style.opacity = 1; note = "The arrow shows where the " + nm + " is now, below the horizon. " + note.replace(/^(Sun|Moon) is below the horizon now[^.]*\.( Pick another time[^.]*\.)? ?/, "").replace(", and tilt up until the top edge points at it", ""); }
+  }
   $("ptNote").textContent = note;
 }
 function ptOpen(kind){
@@ -5971,17 +6040,40 @@ function arDayStart(date){
 }
 function arWhen(){ return PT.at ? new Date(PT.at) : new Date(); }
 function arBodyObj(){ return AR.body === "moon" ? Astronomy.Body.Moon : Astronomy.Body.Sun; }
+// 2.6.2b: the trip across the sky (rise to set) the Sun or Moon is on at this time, or its next one if it is down. null if it does not both rise and set within a few days (far north or south).
+// vf..vt = the span of times that belong to this trip: from the set before it to its own set.
+function arTrip(body, when){
+  try{
+    const obs = new Astronomy.Observer(PT.lat, PT.lon, 0), MIN = 60000, DAY = 86400000, from = new Date(when.getTime() + MIN);
+    const find = (dir, t) => { const x = Astronomy.SearchRiseSet(body, obs, dir, t, 3); return x ? x.date : null; };
+    const lastBefore = (dir, t) => { let best = null, x = find(dir, new Date(t.getTime() - 2.2 * DAY)); while(x && x <= t){ best = x; x = find(dir, new Date(x.getTime() + 10 * MIN)); } return best; };
+    const s = find(-1, from), r = find(+1, from);
+    if(!s || !r) return null;
+    const up = s < r, rise = up ? lastBefore(+1, from) : r, set = up ? s : find(-1, new Date(r.getTime() + 10 * MIN));
+    if(!rise || !set || set - rise > 1.5 * DAY) return null;
+    const ps = lastBefore(-1, rise);
+    return { rise, set, vf: ps ? ps.getTime() - MIN : (up ? rise.getTime() - MIN : when.getTime()), vt: set.getTime() - MIN };
+  }catch(e){ return null; }
+}
 function arBuildPath(){
-  const when = arWhen(), d0 = arDayStart(when), key = [AR.body, d0.getTime(), PT.lat.toFixed(3), PT.lon.toFixed(3)].join("|");
-  if(AR.pathKey === key) return;
+  const when = arWhen(), d0 = arDayStart(when), key = [AR.body, d0.getTime(), PT.lat.toFixed(3), PT.lon.toFixed(3)].join("|"), w = when.getTime();
+  if(AR.pathKey === key && !(AR.path && AR.path.trip && (w < AR.path.trip.vf || w >= AR.path.trip.vt))) return;
   AR.pathKey = key;
+  const trip = arTrip(arBodyObj(), when);
   const pts = [], hrs = [];
-  for(let m = 0; m <= 1440; m += 10){
+  if(trip){   // one unbroken line from rise to set, so an hour after midnight is the coming one and not last night's
+    const put = t => { const h = bodyHorizontal(arBodyObj(), t, PT.lat, PT.lon); pts.push({ az: h.az, alt: h.alt, t }); };
+    for(let t = trip.rise.getTime(); t < trip.set.getTime(); t += 600000) put(new Date(t));
+    put(trip.set);
+    for(let k = Math.ceil((trip.rise - d0) / 3600000); d0.getTime() + k * 3600000 <= trip.set.getTime(); k++){
+      const t = new Date(d0.getTime() + k * 3600000), h = bodyHorizontal(arBodyObj(), t, PT.lat, PT.lon); hrs.push({ az: h.az, alt: h.alt, t });
+    }
+  } else for(let m = 0; m <= 1440; m += 10){
     const t = new Date(d0.getTime() + m * 60000), h = bodyHorizontal(arBodyObj(), t, PT.lat, PT.lon);
     pts.push({ az: h.az, alt: h.alt, t });
     if(m % 60 === 0 && h.alt > -1 && m < 1440) hrs.push({ az: h.az, alt: h.alt, t });
   }
-  AR.path = { pts, hrs, d0 };
+  AR.path = { pts, hrs, d0, trip };
   // the time bar's colours: the Sun's height through the day
   const stops = [];
   for(let m = 0; m <= 1440; m += 30){
@@ -6019,7 +6111,7 @@ function arFrame(){
   $("arTime").textContent = fmtZ(when, PT.tz);
   $("arNow").classList.toggle("on", !PT.at);
   if(!AR.raw || AR.yawOff == null){
-    $("arLine").textContent = ""; $("arLine").classList.remove("hit");
+    $("arLine").textContent = ""; $("arLine").classList.remove("hit"); $("arDown").hidden = true;
     $("arMsg").textContent = AR.camErr ? "No camera picture (" + AR.camErr + "), so the sky is drawn on a dark screen. Allow the camera for this site in your browser settings to see the live picture." + (AR.sensorMsg ? " " + AR.sensorMsg : "") : (AR.sensorMsg || (PT.state === "none" ? "This device has no compass the page can read, so the viewer cannot be lined up with the sky. Use the Pointer screen for the bearing and height." : (AR.raw && AR.wch != null ? "To set the compass, hold the phone upright for a moment, facing the horizon, as if taking a photo straight ahead." : "Waiting for the compass… move the phone in a figure of eight if nothing happens.")));
     return;
   }
@@ -6083,8 +6175,15 @@ function arFrame(){
   if(on) msg = "You are pointing at the " + nm;
   else if(ahead && Math.hypot(dxs, dys) < 40) msg = nm + ": " + [onX ? "" : "move " + (dxs > 0 ? "right " : "left ") + Math.round(Math.abs(dxs)) + "°", onY ? "" : (dys > 0 ? "up " : "down ") + Math.round(Math.abs(dys)) + "°"].filter(Boolean).join(", ");
   else { const dAz = angDiff(T.az, camAz), dAlt = T.alt - camAlt; msg = nm + ": " + [Math.abs(dAz) <= 2 ? "" : "turn " + (dAz > 0 ? "right " : "left ") + Math.round(Math.abs(dAz)) + "°", Math.abs(dAlt) <= 2 ? "" : "tilt " + (dAlt > 0 ? "up " : "down ") + Math.round(Math.abs(dAlt)) + "°"].filter(Boolean).join(", "); }
-  line.textContent = msg + (T.alt < 0 && !on ? " (below the horizon)" : "");
-  line.classList.toggle("hit", on);
+  // 2.6.2a: not up yet, or already set: a clear message in place of the directions (the arrow stays)
+  const dn = ptDown(AR.body, when, T.alt), box = $("arDown");
+  box.hidden = !dn;
+  if(dn && AR.downShown !== dn){
+    AR.downShown = dn; $("arDownH").textContent = dn.head; $("arDownT").textContent = dn.text;
+    $("arDownGo").hidden = !dn.at; $("arDownGo").textContent = "Show me at " + (AR.body === "moon" ? "moonrise" : "sunrise");
+  }
+  line.textContent = dn ? "" : msg;
+  line.classList.toggle("hit", on && !dn);
 }
 function arOpen(){
   if(!window.Astronomy) return;
@@ -6117,6 +6216,7 @@ $("arX").addEventListener("click", arClose);
 $("arSun").addEventListener("click", () => { AR.body = "sun"; $("arSetNm2").textContent = "Sun"; $("arSun").classList.add("on"); $("arMoon").classList.remove("on"); });
 $("arMoon").addEventListener("click", () => { AR.body = "moon"; $("arSetNm2").textContent = "Moon"; $("arMoon").classList.add("on"); $("arSun").classList.remove("on"); });
 $("arNow").addEventListener("click", () => { PT.at = null; });
+$("arDownGo").addEventListener("click", () => { const d = AR.downShown; if(!d || !d.at || !AR.path) return; PT.at = d.at; $("arSlider").value = Math.max(0, Math.min(1439, Math.round((d.at - AR.path.d0) / 60000))); });
 $("arSet").addEventListener("click", () => {
   if(!AR.last || !AR.basis) return;
   const dm = arDir(AR.last.az, AR.last.alt), Q = arTurn(AR.basis.fwd, dm);
@@ -6623,6 +6723,7 @@ initLocation();
 const BIGTEXT_KEY = "ag_bigtext";
 function applyBigText(on){
   const old = document.getElementById("bigTextCss"); if(old) old.remove();
+  document.documentElement.classList.toggle("bigt", !!on);
   const btn = document.getElementById("textBtn"); if(btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
   if(!on) return;
   const out = [];
@@ -6670,7 +6771,7 @@ function applyBigText(on){
 // ---------- One-time "New" bar after an update (2.5.19) ----------
 // Shown once per NEW_ID on each device, never to a first-time visitor (nobody with no saved place). Change NEW_ID only for a release with something people would not find on their own.
 (function(){
-  const NEW_ID = "2.6.0", NEW_KEY = "ag_newseen";
+  const NEW_ID = "2.7.0", NEW_KEY = "ag_newseen";
   const help = document.querySelector('#setPanel a.set-link[href*="github.com"]');
   const base = help ? (help.getAttribute("href") || "").replace(/#.*$/, "") : "";
   const wl = document.getElementById("whatsNewLink"); if(wl && base) wl.href = base + "#whats-new";
@@ -6684,7 +6785,7 @@ function applyBigText(on){
   }
   const app = document.getElementById("app"); if(!app || !app.parentNode || !base) return;
   const bar = document.createElement("div"); bar.className = "newbar"; bar.setAttribute("role", "status");
-  bar.innerHTML = '<span><b>New in 2.6: Point your phone</b> \uD83D\uDCF1 Find the Sun or Moon, live or through your camera. <a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new</a></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
+  bar.innerHTML = '<span><b>New in 2.7: Pick your times</b> \uD83C\uDF05 Choose what the list on Today shows. Nautical and astronomical are now off; turn them on in Settings. <a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new</a></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
   bar.querySelector(".nb-x").addEventListener("click", () => { bar.remove(); try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   bar.querySelector("a").addEventListener("click", () => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   app.parentNode.insertBefore(bar, app);
@@ -6699,7 +6800,7 @@ function applyBigText(on){
   const obstCount = o => Object.keys(o || {}).reduce((n, k) => n + (Array.isArray(o[k]) ? o[k].length : 0), 0);
   const build = () => {
     const loc = jget("afterglow_loc", null);
-    return { app: "afterglow", v: 1, saved: new Date().toISOString(), plans: loadPlans(), obst: jget(OBST_KEY, {}), loc: (loc && loc.name && loc.name !== MYLOC && loc.name !== "Current location") ? loc : null, recent: loadRecents(), spots: loadSpots(), units: lsGet(UNITS_KEY), theme: lsGet("ag_theme"), bigtext: lsGet(BIGTEXT_KEY), ratehide: lsGet(RATE_OFF_KEY) === "1" ? "1" : "0" };
+    return { app: "afterglow", v: 1, saved: new Date().toISOString(), plans: loadPlans(), obst: jget(OBST_KEY, {}), loc: (loc && loc.name && loc.name !== MYLOC && loc.name !== "Current location") ? loc : null, recent: loadRecents(), spots: loadSpots(), units: lsGet(UNITS_KEY), theme: lsGet("ag_theme"), bigtext: lsGet(BIGTEXT_KEY), ratehide: lsGet(RATE_OFF_KEY) === "1" ? "1" : "0", times: timesPrefs() };
   };
   const toCode = o => PFX + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const fromText = t => {
@@ -6724,7 +6825,7 @@ function applyBigText(on){
   const say = (t, bad) => { const m = g("bkMsg"); m.textContent = t; m.style.color = bad ? "#e0775f" : ""; };
   const fresh = () => {
     const b = build(), np = b.plans.length, no = obstCount(b.obst);
-    g("bkSummary").textContent = "This device has " + np + " saved plan" + (np === 1 ? "" : "s") + ", " + no + " thing" + (no === 1 ? "" : "s") + " in the way" + (b.loc ? ", and your home place " + b.loc.name : "") + ". A backup holds all of that plus units, text size, theme and the sky rating card setting. It stays on your device unless you copy or save it.";
+    g("bkSummary").textContent = "This device has " + np + " saved plan" + (np === 1 ? "" : "s") + ", " + no + " thing" + (no === 1 ? "" : "s") + " in the way" + (b.loc ? ", and your home place " + b.loc.name : "") + ". A backup holds all of that plus units, text size, theme, the times shown on Today and the sky rating card setting. It stays on your device unless you copy or save it.";
     g("bkText").value = ""; say("");
   };
   // Back-up reminder, like the checklist's: shown after a plan or a thing in the way is saved, changed or removed; cleared by a finished backup or the X.
@@ -6825,6 +6926,7 @@ function applyBigText(on){
       if(["auto", "light", "dark"].includes(o.theme)) localStorage.setItem("ag_theme", o.theme);
       if(o.bigtext === "0" || o.bigtext === "1") localStorage.setItem(BIGTEXT_KEY, o.bigtext);
       if(o.ratehide === "1") localStorage.setItem(RATE_OFF_KEY, "1"); else if(o.ratehide === "0") localStorage.removeItem(RATE_OFF_KEY);   // 2.5.25: the Sky rating card switch; a backup from before this has no such field and leaves it alone
+      if(o.times && typeof o.times === "object"){ const t = timesPrefs(); Object.keys(t).forEach(k => { if(o.times[k] === 0 || o.times[k] === 1) t[k] = o.times[k]; }); localStorage.setItem(TIMES_KEY, JSON.stringify(t)); }   // 2.7.0
     }catch(e){}
     return { np, no };
   };
@@ -6865,6 +6967,8 @@ function applyBigText(on){
     const big = document.getElementById("textBtn").getAttribute("aria-pressed") === "true";
     panel.querySelectorAll("[data-bigtext]").forEach(b => { const on = (b.dataset.bigtext === "1") === big; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     panel.querySelectorAll("[data-rate]").forEach(b => { const on = (b.dataset.rate === "hide") === rateOff(); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    const tp = timesPrefs();
+    panel.querySelectorAll("[data-times]").forEach(b => { const on = String(tp[b.dataset.times]) === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     const th = document.documentElement.getAttribute("data-theme-pref") || "auto";
     panel.querySelectorAll("[data-th]").forEach(b => { const on = b.dataset.th === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
   };
@@ -6878,6 +6982,12 @@ function applyBigText(on){
   panel.querySelectorAll("[data-bigtext]").forEach(b => b.addEventListener("click", () => { const big = document.getElementById("textBtn").getAttribute("aria-pressed") === "true"; if(big !== (b.dataset.bigtext === "1")) press(document.getElementById("textBtn")); sync(); }));
   panel.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { try{ if(b.dataset.rate === "hide") localStorage.setItem(RATE_OFF_KEY, "1"); else localStorage.removeItem(RATE_OFF_KEY); }catch(e){} try{ rateSlot(); }catch(e){} sync(); }));
   panel.querySelectorAll("[data-th]").forEach(b => b.addEventListener("click", () => { const o = document.querySelector('.theme-opt[data-theme-pref="' + b.dataset.th + '"]'); if(o) press(o); sync(); }));
+  // 2.7.0a: Times on Today, folded until tapped
+  const tl = document.getElementById("timesLink"), ts = document.getElementById("timesSub");
+  const fold = on => { ts.hidden = !on; tl.setAttribute("aria-expanded", on ? "true" : "false"); };
+  tl.addEventListener("click", () => fold(ts.hidden));
+  panel.querySelectorAll("[data-times]").forEach(b => b.addEventListener("click", () => { const o = timesPrefs(); o[b.dataset.times] = +b.dataset.v; try{ localStorage.setItem(TIMES_KEY, JSON.stringify(o)); }catch(e){} timesApply(); sync(); }));
+  document.addEventListener("click", e => { const m = e.target.closest && e.target.closest("#tlMore"); if(!m) return; window.scrollTo(0, 0); fold(true); busy = true; open(true); setTimeout(() => { busy = false; }, 0); });
   document.addEventListener("click", () => { if(!busy && !panel.hidden) open(false); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden){ open(false); btn.focus(); } });
 })();

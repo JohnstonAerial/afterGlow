@@ -24,6 +24,14 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.7.0**
+- **Pick which times Today shows.** In **Settings**, open **Times on Today** and switch **Golden and blue hour**, **Best light**, or **Nautical and astronomical** on or off. Sunrise, sunset, first and last light and the scored time always show.
+- **Nautical and astronomical are now off to start with,** which makes the list shorter. Turn them on in Settings, or tap the small ⓘ next to a time to see every time for the day. Your choices are part of Back up & restore.
+- **Less to scroll.** Direction, Wind, Visibility and Day (its length) are one short strip instead of four boxes. Time ranges say AM or PM once ("7:04–8:01 AM") when both ends share it, and the note under "Scored for the glow" is now behind its ⓘ.
+- **Point your phone says when the Sun or Moon isn’t up.** The camera view shows when and where it rises, with a **Show me at moonrise** (or sunrise) button that moves the time bar there. The pointer shows the same message.
+- **One unbroken path in the camera view.** The dashed line follows the Sun or Moon from rise to set, instead of midnight to midnight. Before, the Moon’s line had a gap, and “12am” in the evening was last night’s spot.
+- Scoring unchanged.
+
 **2.6.0**
 - **Point your phone.** Find the Sun or Moon, live or through your camera. Open it from the Moon card on Today, or under **View from your spot** on Plan.
 - **Pointer:** turn and tilt directions to the Sun or Moon, with a red **Night mode**.
@@ -288,7 +296,7 @@ Afterglow 2.0 is a big redesign of the Plan tab, with a few new tools.
 ## Features
 
 - **Sky quality scoring** — a heuristic model based on published sunset-photography guidance: mid/high cloud in the right range catches color, low cloud blocks it, haze flattens it. Scores are checked against real shoots and still being refined. Like any forecast, it can miss, especially on high cloud.
-- **Golden & blue hour, precisely** — computed from actual solar angle (civil twilight math), not flat clock-time offsets. Nautical and astronomical twilight times shown when they fall that day.
+- **Golden & blue hour, precisely** — computed from actual solar angle (civil twilight math), not flat clock-time offsets. Nautical and astronomical twilight times can be switched on in Settings.
 - **Outlook** — the coming sunrises and sunsets, each scored, with past times dimmed.
 - **Any location** — search by town, ZIP or place name (parks, landmarks, trails), type coordinates or paste a map link, or use your current position, and switch any time with the location button. Your chosen location stays on your device.
 - **Saved spots** — save up to five named places in Change location and compare their forecast-only sunrise or sunset scores in a folded card on Today. Kept on your device and included in Back up & restore.
