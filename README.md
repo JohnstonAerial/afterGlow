@@ -14,7 +14,7 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 <table>
   <tr>
-    <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/01-today-dark.png"><img src="screenshots/01-today-light.png" alt="The Today tab: a Great sunset score for Coats, North Carolina with a short answer beside it, a bar from golden hour to last light with sunset and best light marked, a strip for direction, wind, visibility and day length, then the Sky breakdown and Timelapse and Moon cards" width="200"></picture><br><sub><b>Today</b></sub></td>
+    <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/01-today-dark.png"><img src="screenshots/01-today-light.png" alt="The Today tab: a Great sunset score for Coats, North Carolina with a short answer beside it, a bar from golden hour to last light with sunset and best light marked, a strip for direction, wind, visibility and day length, a Point your phone at the sunset button, then the Sky breakdown and Timelapse and Moon cards" width="200"></picture><br><sub><b>Today</b></sub></td>
     <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/02-outlook-dark.png"><img src="screenshots/02-outlook-light.png" alt="The Outlook tab: ten days of sunrise and sunset scores, a Best tag on the best one of the next 7 days, and a short reason on each Flat or Fair day" width="200"></picture><br><sub><b>Outlook</b></sub></td>
     <td align="center" width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/03-plan-dark.png"><img src="screenshots/03-plan-light.png" alt="The Plan tab: the time bar, then the View from your spot picture with the Sun low in the south-west, a Water Tower Subject and an Oak tree, and the Sun, Moon and light rows" width="200"></picture><br><sub><b>Plan</b></sub></td>
   </tr>
@@ -23,6 +23,13 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 <sub>Pictures use sample forecast numbers and the Coats, NC area. They follow your light or dark setting on GitHub.</sub>
 
 ## What's new
+
+**Fixed in 2.8.1**
+- **Point your phone, easier to find.** A button under the score on Today, **Point your phone at the sunset** (or sunrise), shows which way to face, set to that sunset or sunrise. **Use now** switches to where the Sun is this minute. The Moon's button is still in **Timelapse & Moon**.
+- **The Point your phone arrow no longer flips backwards** when you face something near the horizon. It shows which way to turn, and the **N** on the dial stays on north.
+- **Today stays on the sunrise until morning golden hour is over.** In the last 15 minutes before sunrise, the app and **Now** had already moved on to that evening's sunset.
+- **The rating card shows its Settings link again,** for anyone who wants to turn the card off.
+- Button labels in Point your phone fit at Large text, and Outlook says a day opens in Today. Scoring unchanged.
 
 **2.8.0**
 - **See the light at a glance.** Today's card has a bar from golden hour to last light (or first light to the end of golden hour), with sunset or sunrise marked and best light outlined. During that time a dot shows where you are, and a line says what is next, like "Best light now, 3 min left". Tap the bar, or **All times**, for the full list.
