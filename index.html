@@ -1,4 +1,4 @@
-<!-- Afterglow v2.8.4 -->
+<!-- Afterglow v2.8.5 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -626,34 +626,39 @@ timesApply();
 
   /* 2.5.32a: Point your phone */
   .pt-open{ display:block; width:100%; margin-top:10px; padding:11px 14px; border-radius:12px; border:1px solid var(--line); background: var(--card); color: var(--gold); font: inherit; font-size:14px; font-weight:600; cursor:pointer; text-align:center; }
-  html.bigt .pt-cam{ font-size:.82em !important; } @media (max-width:345px){ html.bigt .pt-cam{ display:none; } }   /* 2.8.1: fits at Large text */
   .pt-ev{ color: var(--sand); margin:12px 0; text-wrap:balance; }   /* 2.8.1: on Today, plain so gold stays with best light */
-  #pointBackdrop .modal{ max-width:420px; text-align:center; padding:12px 14px; max-height:calc(100dvh - 24px); overflow-y:auto; }
-  #pointBackdrop .modal h3{ margin:0 0 6px; font-size:18px; }
-  #pointBackdrop.night .pt-actions{ background:#0b0000; }
+  #pointBackdrop .modal{ position:relative; max-width:400px; text-align:center; padding:16px 16px 14px; max-height:calc(100dvh - 24px); overflow-y:auto; }
+  #pointBackdrop .modal h3{ margin:0 40px 2px; font-size:19px; }
+  #ptClose{ position:sticky; float:right; top:-8px; z-index:3; margin:-8px -8px -36px 0; width:44px; height:44px; border:0; border-radius:50%; background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--line); color:var(--sand); font:inherit; font-size:17px; cursor:pointer; }
+  .pt-place{ margin:0 36px 10px; font-size:14px; line-height:1.3; color:var(--slate); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }   /* 2.8.5: which place the arrow is for */
+  .pt-pick{ display:flex; gap:6px; max-width:340px; margin:0 auto; } .pt-pick button{ flex:1 1 0; min-width:0; min-height:48px; padding:5px 2px; border:1px solid var(--line); border-radius:12px; background:none; color:var(--sand); font:inherit; font-size:15px; font-weight:600; line-height:1.2; white-space:nowrap; cursor:pointer; } .pt-pick button[hidden]{ display:none; } .pt-pick small{ display:block; font-size:12px; font-weight:400; color:var(--slate); } .pt-pick button.on{ background:#F2B84B; border-color:#F2B84B; color:#1b1b1f; } .pt-pick button.on small{ color:#1b1b1f; }
+  @media(max-width:350px){ .pt-pick{ gap:4px; margin:0 -6px; max-width:none; } .pt-pick button{ font-size:13px; padding:5px 0; } .pt-pick small{ font-size:11px; } }
+  .pt-seg{ display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .pt-seg button{ padding:6px 24px; min-height:40px; border:0; border-radius:999px; background:none; color:var(--slate); font:inherit; font-size:15px; line-height:1.15; white-space:nowrap; cursor:pointer; }
+  .pt-seg button.on{ color:#1b1b1f; background:#F2B84B; font-weight:600; }
+  .pt-dial{ --g:0; position:relative; width:min(280px, 34vh, 100%); aspect-ratio:1; margin:8px auto 6px; color:var(--slate); }
+  .pt-dial svg{ position:relative; width:100%; height:100%; display:block; }
+  .pt-glow{ position:absolute; inset:1%; border-radius:50%; background:radial-gradient(circle, rgba(242,184,75,.95), rgba(255,138,61,.38) 52%, rgba(255,107,53,0) 72%); opacity:var(--g); transition:opacity .2s linear; }
+  .pt-ring{ fill:none; stroke:currentColor; stroke-opacity:.4; stroke-width:1.5; } .pt-dial.hit .pt-ring{ stroke:#F2B84B; stroke-opacity:1; stroke-width:4; }
+  .pt-dial text{ font-size:17px; font-weight:500; fill:currentColor; text-anchor:middle; } .pt-dial text.n{ font-weight:700; fill:var(--sand); } .pt-mark{ fill:var(--sand); }
+  #ptN, #ptArrow{ transition:transform .12s linear; }
+  #ptArrow .a{ fill:#F2B84B; } #ptArrow .h1, #ptArrow .h2{ fill:none; stroke:#F2B84B; stroke-linejoin:round; stroke-width:9; opacity:calc(.12 + var(--g) * .22); } #ptArrow .h2{ stroke-width:22; opacity:calc(.05 + var(--g) * .14); }
+  .pt-dial.hit #ptArrow .a{ fill:#FFD98A; } html[data-theme="light"] .pt-dial.hit #ptArrow .a{ fill:#cf7f0c; }
+  .pt-line{ font-weight:700; font-size:26px; line-height:1.15; min-height:30px; } .pt-line.long{ font-size:18px; font-weight:600; line-height:1.25; }
+  .pt-line.hit{ color:var(--gold); }
+  .pt-then{ font-size:16px; font-weight:600; line-height:1.3; min-height:21px; margin-top:2px; } .pt-then[hidden]{ display:none; }
+  .pt-sub{ font-size:14px; line-height:1.35; color:var(--slate); margin:3px 0 12px; }
+  .pt-note{ font-size:13px; line-height:1.4; color:var(--slate); margin:-4px 0 12px; } .pt-note:empty{ display:none; }
+  .pt-camb{ display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:48px; border:0; border-radius:13px; background:#F2B84B; color:#1b1b1f; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+  .pt-actions{ display:flex; gap:8px; margin-top:8px; } .pt-actions button{ flex:1 1 0; min-height:44px; padding:6px 4px; border-radius:11px; border:1px solid var(--line); background:none; color:var(--sand); font:inherit; font-size:14px; white-space:nowrap; cursor:pointer; } .pt-actions button[hidden]{ display:none; }
+  .pt-actions #ptHelpB{ flex:0 0 48px; font-weight:700; font-size:16px; } #ptHelpB[aria-expanded="true"]{ background:var(--card); color:var(--gold); }
+  .pt-how{ margin-top:12px; padding-top:12px; border-top:1px solid var(--line); text-align:left; } .pt-how[hidden]{ display:none; } .pt-how p{ margin:0 0 9px; font-size:13.5px; line-height:1.45; color:var(--slate); } .pt-how p:empty{ display:none; }
+  .pt-hold{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px 12px; font-size:14px; } .pt-hold .pt-seg button{ padding:6px 13px; font-size:14px; }
   #pointBackdrop.night .modal{ background:#0b0000; border-color:#4a0f0f; color:#ff5a4d; }
   #pointBackdrop.night .modal *{ color:#ff5a4d !important; border-color:#4a0f0f !important; }
-  #pointBackdrop.night .modal button{ background:#190000 !important; }
-  #pointBackdrop.night .pt-read > div{ background:transparent !important; }
-  #pointBackdrop.night .pt-seg button.on{ background:#3a0a0a !important; font-weight:700; }
-  #pointBackdrop.night #ptHit{ stroke:#ff5a4d; }
-  #pointBackdrop.night #ptArrow path{ fill:#ff5a4d; }
-  .pt-seg{ display:flex; gap:6px; justify-content:center; margin:0 0 6px; }
-  .pt-seg button{ flex:1 1 0; padding:6px 6px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--slate); font:inherit; font-size:13px; cursor:pointer; }
-  .pt-seg button{ white-space:nowrap; line-height:1.15; min-height:34px; overflow:hidden; text-overflow:ellipsis; }
-  .pt-seg button.on{ color:var(--ink); background:var(--gold); border-color:var(--gold); font-weight:600; }
-  .pt-dial{ position:relative; width:min(150px, 17vh); aspect-ratio:1; margin:2px auto 0; }
-  .pt-dial svg{ width:100%; height:100%; display:block; }
-  .pt-line{ font-weight:600; font-size:16px; line-height:1.2; margin:4px 0 2px; min-height:41px; }
-  .pt-line.hit{ color:#7fd99a; }
-  .pt-read{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:6px 0; text-align:left; }
-  .pt-read > div{ border:1px solid var(--line); border-radius:10px; padding:5px 9px; background:var(--card); min-width:0; }
-  .pt-read .label{ font-size:12px; color:var(--slate); }
-  .pt-read .v{ font-size:14px; font-weight:600; margin-top:1px; line-height:1.2; }
-  .pt-note{ font-size:11px; color:var(--slate); line-height:1.35; margin:4px 0; }
-  .pt-actions{ display:flex; gap:8px; justify-content:space-between; margin-top:6px; position:sticky; bottom:0; padding:8px 0 2px; background:inherit; z-index:2; }
-  .pt-actions button{ flex:1 1 auto; }
-  .pt-actions button{ padding:8px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--sand); font:inherit; font-size:14px; cursor:pointer; }
+  #pointBackdrop.night .modal button{ background:#190000 !important; } #pointBackdrop.night .pt-seg button.on, #pointBackdrop.night .pt-pick button.on{ background:#3a0a0a !important; font-weight:700; } #pointBackdrop.night .pt-camb{ background:#3a0a0a !important; }
+  #pointBackdrop.night .pt-glow{ background:radial-gradient(circle, rgba(190,30,20,.55), rgba(150,20,14,.22) 52%, rgba(120,0,0,0) 72%); }
+  #pointBackdrop.night #ptArrow .a, #pointBackdrop.night .pt-mark, #pointBackdrop.night .pt-dial text.n{ fill:#ff5a4d; } #pointBackdrop.night #ptArrow .h1, #pointBackdrop.night #ptArrow .h2, #pointBackdrop.night .pt-dial.hit .pt-ring{ stroke:#ff5a4d; }
 
   /* 2.5.32f: Point your phone, viewer mode (camera) */
   #arView{ position:fixed; inset:0; z-index:6000; background:#000; display:none; color:#fff; font-family:inherit; touch-action:none; }
@@ -665,14 +670,21 @@ timesApply();
   .ar-top{ position:absolute; left:0; right:0; top:0; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:calc(env(safe-area-inset-top) + 10px) 12px 0; }
   .ar-seg{ display:flex; gap:6px; }
   #arX{ width:44px; height:44px; padding:0; font-size:20px; line-height:1; }
-  .ar-line{ position:absolute; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 62px); text-align:center; font-weight:600; font-size:18px; line-height:1.25; text-shadow:0 1px 6px #000, 0 0 3px #000; pointer-events:none; }
+  .ar-line{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top) + 62px); width:max-content; max-width:calc(100% - 24px); box-sizing:border-box; padding:8px 16px; border-radius:14px; background:rgba(20,22,40,.78); text-align:center; font-weight:600; font-size:18px; line-height:1.25; font-variant-numeric:tabular-nums; pointer-events:none; }   /* 2.8.5: on a dark strip, readable over a bright sky */
   .ar-line.hit{ color:#7fd99a; }
+  /* 2.8.5: which place this is for: under the direction, or in the card when the Sun or Moon is not up */
+  .ar-line::after, .ar-down::after{ content:attr(data-place); display:block; margin-top:3px; font-weight:400; font-size:13px; line-height:1.3; color:rgba(255,255,255,.82); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ar-line:has(+ .ar-down:not([hidden])){ display:none; } .ar-down::after{ margin-top:8px; }
   .ar-down{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top) + 62px); width:max-content; max-width:calc(100% - 24px); box-sizing:border-box; text-align:center; padding:12px 18px; border-radius:16px; background:rgba(20,22,40,.78); border:1px solid rgba(255,255,255,.25); }   /* 2.6.2a: the Sun or Moon is not up */
   .ar-down b{ display:block; font-weight:600; font-size:18px; line-height:1.25; }
   .ar-down span{ display:block; margin-top:3px; font-size:15px; line-height:1.35; }
   #arView .ar-down button{ margin-top:10px; background:#F2B84B; color:#14172c; border-color:#F2B84B; font-weight:600; min-height:44px; }
   .ar-down[hidden], .ar-down button[hidden]{ display:none; }
-  .ar-msg{ position:absolute; left:16px; right:16px; top:42%; text-align:center; font-size:14px; line-height:1.4; text-shadow:0 1px 6px #000; pointer-events:none; }
+  #arView .ar-seg i{ font-style:normal; font-size:.8em; opacity:.8; }
+  .ar-when{ position:absolute; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 62px); display:flex; gap:6px; max-width:360px; } .ar-when[hidden], .ar-when button[hidden]{ display:none; }
+  #arView .ar-when button{ flex:1 1 0; min-width:0; min-height:50px; padding:5px 4px; border-radius:14px; background:rgba(20,22,40,.82); font-size:15px; font-weight:600; line-height:1.2; white-space:nowrap; } #arView .ar-when small{ display:block; font-size:12px; font-weight:400; } #arView .ar-when button.on{ background:#F2B84B; }
+  .ar-when:not([hidden]) ~ .ar-line, .ar-when:not([hidden]) ~ .ar-down{ display:none; }   /* the choices say it all while they are open */
+  .ar-msg{ position:absolute; left:16px; right:16px; top:60%; text-align:center; font-size:14px; line-height:1.4; text-shadow:0 1px 6px #000; pointer-events:none; }
   .ar-bottom{ position:absolute; left:0; right:0; bottom:0; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); }
   .ar-adj{ background:rgba(20,22,40,.6); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:8px 12px; margin-bottom:8px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   .ar-adj label{ display:flex; justify-content:space-between; font-size:13px; margin:4px 0 2px; }
@@ -681,6 +693,7 @@ timesApply();
   .ar-two label{ font-size:12px; }
   .ar-adj .ar-fine{ font-size:12px; opacity:.75; line-height:1.35; margin-top:2px; }
   .ar-row{ display:flex; gap:8px; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  #arTime, #arView .ar-row button{ white-space:nowrap; } @media (max-width:360px){ #arView .ar-row{ gap:5px; } #arView .ar-row button, #arView #arTime{ padding-left:9px; padding-right:9px; font-size:13px; } }
   #arTime{ flex:1 1 auto; text-align:center; background:rgba(20,22,40,.62); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:9px 12px; font-size:14px; font-variant-numeric:tabular-nums; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   #arSlider{ width:100%; height:34px; margin:0; -webkit-appearance:none; appearance:none; background:transparent; }
   #arSlider::-webkit-slider-runnable-track{ height:14px; border-radius:8px; background:var(--artrack, #223); }
@@ -692,24 +705,46 @@ timesApply();
   /* 2.8.0: while a pop-up is open the page behind it stays put (it used to take over the scrolling), and Close stays in view. */
   html.pop-on{ overflow:hidden; }
   .modal-backdrop .modal{ overscroll-behavior:contain; }
-  #scoreBackdrop .modal-actions, #lightBackdrop .modal-actions, #backupBackdrop .modal-actions{ position:sticky; bottom:-22px; margin:10px -22px -22px; padding:10px 22px 16px; background:var(--ink-2); border-top:1px solid var(--line); z-index:1; }
+  #scoreBackdrop .modal-actions, #lightBackdrop .modal-actions, #backupBackdrop .modal-actions, #helpBackdrop .modal-actions{ position:sticky; bottom:-22px; margin:10px -22px -22px; padding:10px 22px 16px; background:var(--ink-2); border-top:1px solid var(--line); z-index:1; }
   .modal{ background: var(--ink-2); border: 1px solid var(--line); border-radius: 18px; padding: 22px; width: 100%; max-width: 380px; max-height: 90vh; overflow-y: auto; }
   .modal h3{ margin: 0 0 12px; font-weight: 600; }
+  /* 2.8.5: Help */
+  #helpBackdrop{ padding:12px; } #helpBackdrop .modal{ max-width:600px; max-height:calc(100dvh - 24px - env(safe-area-inset-top, 0px)); padding:18px 14px 22px; }
+  #helpBackdrop h3{ margin:0 4px 12px; font-size:21px; outline:none; } #helpBackdrop h4{ margin:18px 4px 7px; font-size:13px; font-weight:600; color:var(--slate); }
+  #helpBackdrop .modal-actions{ margin-left:-14px; margin-right:-14px; }
+  .hp-c{ padding:0 14px; border:1px solid var(--line); border-radius:14px; background:var(--card); } .hp-c > details + details, .hp-l a + a{ border-top:1px solid var(--line); }
+  .hp-c summary, .hp-l a{ display:flex; align-items:center; gap:10px; min-height:50px; padding:6px 0; font-size:14.5px; line-height:1.3; color:var(--sand); cursor:pointer; list-style:none; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+  .hp-c summary::-webkit-details-marker{ display:none; }
+  .hp-c summary::after, .hp-l a::after{ content:""; flex:none; width:8px; height:8px; margin:-4px 3px 0 auto; border:solid var(--slate); border-width:0 2px 2px 0; transform:rotate(45deg); } .hp-l a::after{ margin-top:0; transform:rotate(-45deg); }
+  .hp-c details[open] > summary, .hp-bak > summary{ font-weight:700; } .hp-c details[open] > summary::after, .hp-bak[open] > summary::after{ margin-top:4px; transform:rotate(225deg); }
+  .hp-c p, .hp-c li{ margin:0; font-size:14px; line-height:1.5; color:var(--slate); } .hp-c p{ padding:0 0 13px; } .hp-c p b, .hp-c li b{ color:var(--sand); font-weight:600; }
+  .hp-c ul{ margin:0; padding:0 0 6px 18px; } .hp-c li{ margin:0 0 8px; } .hp-bak{ border-color:var(--gold); } .hp-bak > summary{ font-size:16px; }
+  .hp-go{ display:block; min-height:44px; margin:-7px 0 5px; padding:0; border:0; background:none; color:var(--gold); font-family:inherit; font-size:14.5px; font-weight:600; text-align:left; cursor:pointer; }
+  #helpBack{ position:fixed; z-index:1105; left:50%; transform:translateX(-50%); bottom:calc(84px + env(safe-area-inset-bottom, 0px)); display:flex; width:max-content; max-width:calc(100vw - 20px); border:1.5px solid var(--gold); border-radius:14px; background:var(--panel); box-shadow:0 4px 16px rgba(0,0,0,.35); overflow:hidden; }
+  #helpBack button{ min-height:46px; padding:0 18px; border:0; background:none; color:var(--gold); font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; } #helpBack button + button{ padding:0 15px; border-left:1px solid var(--line); color:var(--slate); font-weight:400; }
+  html.pop-on #helpBack, html.map-full #helpBack{ display:none; } @media print{ #helpBack{ display:none; } }
   .modal input{
     width:100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
     background: rgba(0,0,0,0.2); color: var(--sand); font-size: 14px; margin-bottom: 10px;
   }
-  .loc-row{ display:flex; gap:8px; align-items:flex-start; }
-  .loc-row input{ width:auto; flex:1 1 auto; min-width:0; }
-  .loc-go{ margin-bottom:10px; padding:11px 14px; flex:none; }
-  .modal-results{ max-height: min(42vh, 340px); overflow-y: auto; }
-  #locResults{ min-height: 220px; }
-  /* 2.5.28: with the keyboard open (Safari tab, small phones) the window sits at the top of the visible area and the list takes what is left and scrolls, so Saved spots are not hidden behind the keyboard */
-  #modalBackdrop.kb{ align-items:flex-start; padding:calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; }   /* 2.6.1: leave room for the iPhone status bar in the Home Screen app, or My location sits under the clock */
-  #modalBackdrop.kb .modal{ display:flex; flex-direction:column; padding:14px 16px; max-height:100%; }
-  #modalBackdrop.kb .modal h3{ margin:0 0 8px; font-size:16px; }
-  #modalBackdrop.kb #locResults{ flex:1 1 auto; min-height:60px; max-height:none; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-  #modalBackdrop.kb .modal-actions{ margin-top:6px; flex:none; }   /* 2.4.9k: keep the search box the same height while results load, so the popup does not jump (layout shift 0.32 seen in Cloudflare analytics) */
+  /* 2.8.5: the x in every other text box */
+  :root { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%233a3f63'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%23f5e6d3' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); } html[data-theme="light"] { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23d5d3d0'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%232a2a35' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .xt:not(:placeholder-shown):not(:disabled) { padding-right: 38px !important; background-image: var(--xi) !important; background-repeat: no-repeat !important; background-size: 20px 20px !important; background-position: right 11px center !important; }
+  textarea.xt:not(:placeholder-shown):not(:disabled) { background-position: right 11px top 11px !important; }
+  /* 2.8.5: an x inside a search box, only while something is typed */
+  .cx{ position:relative; display:flex; flex:1 1 auto; min-width:0; }
+  .cx input{ flex:1 1 auto; width:100%; min-width:0; padding-right:44px !important; -webkit-appearance:none; appearance:none; }
+  .cx input::-webkit-search-cancel-button, .cx input::-webkit-search-decoration{ -webkit-appearance:none; appearance:none; display:none; }
+  .cx .cx-b{ position:absolute; right:0; top:0; bottom:0; width:44px; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; color:var(--sand); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .cx .cx-b svg{ width:20px; height:20px; padding:3px; box-sizing:border-box; border-radius:50%; background:var(--line); }
+  .cx input:placeholder-shown + .cx-b{ display:none; }
+  .cx textarea{ flex:1 1 auto; width:100%; min-width:0; padding-right:44px; } .cx textarea:placeholder-shown + .cx-b{ display:none; } .cx textarea + .cx-b{ bottom:auto; height:44px; }
+  .cx .bk-ta{ margin:0; padding-right:44px; } .cx.cx-bk{ margin:6px 0 8px; } .cx.cx-pl{ margin-bottom:10px; } .cx.cx-pl input{ margin-bottom:0; }
+  /* 2.8.5: the place list, the same on Today, Outlook and Plan */
+  #placePanel{ margin:0 0 14px; } #placePanel[hidden]{ display:none; } #useGps{ margin:0 0 6px; }
+  #locResults{ margin:4px 0 8px; } #locResults .modal-result{ padding-left:4px; } #locResults .pl-note{ padding:8px 4px; font-size:14px; line-height:1.4; color:var(--slate); } #locResults .pl-note.bad{ color:var(--rose); }
+  .plan-res small{ display:block; font-size:12px; color:var(--slate); }
+  @media print{ #placePanel, #tabsHost{ display:none !important; } }
   .modal-result{ padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
   .modal-result:hover{ background: rgba(245,230,211,0.08); }
   /* 2.8.4: saved spots and recent places: star, name, pencil, X */
@@ -721,7 +756,6 @@ timesApply();
   .modal-result.mr-h{ cursor:default; color:var(--slate); font-size:12px; } .modal-result.mr-h:hover, .mr-edit:hover{ background:none !important; }
   .mr-row .mr-all{ color:var(--gold); padding-left:34px; }
   .mr-edit{ gap:6px; cursor:default; } .mr-edit input{ flex:1; min-width:0; height:42px; box-sizing:border-box; padding:0 10px; background:rgba(255,255,255,.08); color:inherit; border:1px solid var(--slate); border-radius:8px; font:inherit; font-size:16px; } .mr-row button.mr-ok{ min-width:56px; color:var(--gold); }
-  #planPlaces{ margin:4px 0 8px; } #planPlaces .modal-result{ padding-left:4px; }
   .sp-pick{ display:block; min-height:44px; padding:0; border:0; background:none; color:var(--gold); font:inherit; font-size:14px; cursor:pointer; }
   .sp-ck{ display:flex; align-items:center; gap:12px; min-height:44px; font-size:14.5px; cursor:pointer; } .sp-ck input{ flex:none; width:21px; height:21px; margin:0; accent-color:var(--gold); } .sp-ck span{ min-width:0; overflow-wrap:anywhere; } .sp-ck input:disabled + span{ opacity:.5; }
   .modal-actions{ display:flex; justify-content: space-between; margin-top: 10px; }
@@ -733,8 +767,7 @@ timesApply();
   .chk-btn small{ display:block; margin-top:2px; font-size:12.5px; font-weight:500; opacity:.9; }
   .chk-btn svg{ width:30px; height:30px; flex:none; }
   .loc-ico{ width:18px; height:18px; flex:none; }
-  #planGps, .modal-gps{ display:flex; align-items:center; gap:10px; }
-  .modal-gps{ width:100%; text-align:left; margin:0 0 10px; background: var(--card); border:1px solid var(--line); color: var(--sand); border-radius: 12px; padding: 9px 12px; font-size: 14px; cursor:pointer; font-family: inherit; }
+  #useGps{ display:flex; align-items:center; gap:10px; }
 
   /* v1.5.0i: Plan time dock, pin hint on the map, Today/Outlook touches, Larger text */
   .map-wrap{ height: clamp(240px, 30vh, 260px); }   /* 2.8.0: tall enough for the five buttons to clear the map credits */
@@ -831,6 +864,7 @@ timesApply();
   .newbar{ display:flex; align-items:flex-start; gap:10px; margin:0 0 16px; width:100%; box-sizing:border-box; padding:10px 12px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--sand); font-size:13px; line-height:1.4; }
   .newbar b{ color:var(--sand); }
   .newbar a{ color:inherit; text-decoration:underline; white-space:nowrap; }
+  .newbar .nb-l{ display:flex; flex-wrap:wrap; gap:0 22px; } .newbar .nb-l a{ display:inline-flex; align-items:center; min-height:40px; color:var(--gold); font-weight:600; text-decoration:none; }
   .newbar .nb-x{ margin-left:auto; flex:none; background:none; border:0; color:var(--slate); font-size:20px; line-height:1; padding:0 4px; cursor:pointer; }
   .set-link{ display:flex; justify-content:space-between; align-items:center; padding: 12px 0; border-bottom:1px solid var(--line); color: var(--sand); text-decoration:none; font-size:15px; }
   .set-link:last-child{ border-bottom:0; }
@@ -985,10 +1019,12 @@ timesApply();
   .upd-row .fold-all{ margin-right:auto; } .fold-bar{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 2px 4px; font-size:12.5px; color:var(--slate); }
   @media print{ .fold-bar, .fold-all{ display:none; } }
   /* 2.8.2: Top button at the bottom right on every tab, once you have scrolled a little (same as the checklist app) */
-  .to-top{ position:fixed; right:calc(10px + env(safe-area-inset-right, 0px)); bottom:calc(34px + env(safe-area-inset-bottom, 0px)); z-index:1090; font-family:inherit; font-size:12px; font-weight:700; line-height:1.3; color:#1b1b1f; background:#F2B84B; border:1px solid rgba(0,0,0,0.18); border-radius:999px; padding:8px 13px; box-shadow:0 3px 12px rgba(0,0,0,0.35); cursor:pointer; opacity:0; pointer-events:none; transform:translateZ(0); will-change:opacity; transition:opacity .2s; }   /* faded, not removed: Safari on Mac and iPad does not always repaint a fixed button */
+  .to-top{ position:fixed; right:calc(10px + env(safe-area-inset-right, 0px)); bottom:calc(34px + env(safe-area-inset-bottom, 0px)); z-index:1110; font-family:inherit; font-size:12px; font-weight:700; line-height:1.3; color:#1b1b1f; background:#F2B84B; border:1px solid rgba(0,0,0,0.18); border-radius:999px; padding:8px 13px; box-shadow:0 3px 12px rgba(0,0,0,0.35); cursor:pointer; opacity:0; pointer-events:none; transform:translateZ(0); will-change:opacity; transition:opacity .2s; }   /* faded, not removed: Safari on Mac and iPad does not always repaint a fixed button */
   .to-top.show{ opacity:1; pointer-events:auto; }
   .to-top:focus-visible{ outline:2px solid var(--sand); outline-offset:2px; }
   html.map-full .to-top, html.pop-on .to-top, body:has(#restoredMsg) .to-top{ opacity:0; pointer-events:none; }
+  #fabAll{ right:auto; left:calc(10px + env(safe-area-inset-left, 0px)); }
+  .to-top{ box-sizing:border-box; min-width:9em; text-align:center; white-space:nowrap; }   /* 2.8.5: the two floating buttons match, and keep their size when the words change */
   @media print{ .to-top{ display:none; } }
 </style>
 <!-- Leaflet (free, keyless map tiles for the Plan tab's sun-direction view) is no longer loaded here: since 2.4.9m loadLeaflet() fetches it
@@ -1004,6 +1040,10 @@ timesApply();
       <button id="notifBtn" title="Notifications" aria-label="Notifications">🔔</button>
       <button id="setBtn" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.6" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.6" fill="currentColor" stroke="none"/></svg></button>
       <div id="setPanel" class="set-panel" role="dialog" aria-label="Settings" hidden>
+        <!-- 2.8.5: Help first, in the same order as the checklist app's menu -->
+        <button type="button" class="set-link" id="helpLink" aria-haspopup="dialog">Help <span aria-hidden="true">›</span></button>
+        <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
+        <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
         <div class="set-row"><span class="set-k">Units</span><div class="set-seg" role="group" aria-label="Units"><button type="button" data-unit="mi">mi</button><button type="button" data-unit="km">km</button></div></div>
         <div class="set-row"><span class="set-k">Text size</span><div class="set-seg" role="group" aria-label="Text size"><button type="button" data-bigtext="0">Normal</button><button type="button" data-bigtext="1">Large</button></div></div>
         <div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
@@ -1016,9 +1056,6 @@ timesApply();
           <div class="set-row"><span class="set-k">Nautical and astronomical</span><div class="set-seg" role="group" aria-label="Nautical and astronomical"><button type="button" data-times="na" data-v="1">On</button><button type="button" data-times="na" data-v="0">Off</button></div></div>
           <div class="set-cap">For the All times list. Sunrise, sunset and the scored time always show; first and last light are the ends of blue hour.</div>
         </div>
-        <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
-        <a class="set-link" href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener" aria-label="Help and how it works (opens the README in a new tab)">Help &amp; how it works <span aria-hidden="true">›</span></a>
-        <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
         <a class="set-link" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)">☕ Buy me a coffee <span aria-hidden="true">›</span></a>
         <button type="button" class="set-done" id="setDone">Done</button>
       </div>
@@ -1041,29 +1078,67 @@ timesApply();
 
   <div class="bk-banner" id="bkBanner" role="status"><span>⚠ <b>Your saved plans and things in the way are on this device only.</b> Back them up so you do not lose them.</span><button type="button" class="bk-go" id="bkBannerGo">Back up now</button><button type="button" class="bk-x" id="bkBannerX" aria-label="Dismiss">✕</button></div>
 
+  <div id="tabsHost"></div>
+  <div id="placePanel" role="group" aria-label="Choose a place" hidden>
+    <div class="plan-search"><span class="cx"><input type="text" id="locInput" placeholder="Town, ZIP, or place" autocomplete="off" enterkeyhint="go"><button type="button" class="cx-b" id="locClear" aria-label="Clear the search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span><button type="button" class="plan-btn" id="locGo">Search</button></div>
+    <button type="button" class="plan-btn plan-res" id="useGps"><svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>My location</span></button>
+    <div id="locResults"></div>
+    <button type="button" class="plan-btn plan-res" id="placeHome" hidden></button>
+  </div>
   <div id="app"><div class="loading">Reading the sky…</div></div>
 
   <footer>
     <p class="about-seo">Afterglow is a free sunrise and sunset forecast and planning app for photographers and drone pilots. It scores the sky for each day, shows where the Sun and Moon will be, and prints a one-page shoot card for a location. No account, and it is open source.</p>
     <p>Forecasts are a guide, so check the sky yourself.<br><span class="nw">Forecasts via Open&#8209;Meteo</span><br><span class="nw">Moon times by Astronomy Engine</span></p>
     <div class="foot-links">
-    <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">How to use Afterglow</a>
+    <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" id="helpFoot">How to use Afterglow</a>
     <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, scoring &amp; privacy</a>
     <span class="foot-also">Also from Johnston Aerial:</span><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
     </div>
     <p><a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a <span style="white-space:nowrap">coffee<svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></span></a> if you enjoy using Afterglow.</p>
-    <span class="version">v2.8.3</span>
+    <span class="version">v2.8.5</span>
   </footer>
 </div>
 
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" role="dialog" aria-label="Change location">
-    <button type="button" class="modal-gps" id="useGps"><svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>My location</span></button>
-    <div class="loc-row"><input type="text" id="locInput" placeholder="Town, ZIP, or place" autocomplete="off" enterkeyhint="go"><button type="button" class="plan-btn loc-go" id="locGo">Search</button></div>
-    <div class="modal-results" id="locResults"></div>
-    <div class="modal-actions">
-      <button id="closeModal">Close</button>
+<!-- 2.8.5: Help inside the app. It comes before the other pop-ups, so Back up, the scores and the alerts open on top of it and closing them comes back here. -->
+<div class="modal-backdrop" id="helpBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h3 id="helpTitle" tabindex="-1">Help</h3>
+    <details class="hp-c hp-bak" open><summary>💾 Back up your setup</summary><p>Everything you set up lives only on this device. If it is lost, or the browser is cleared, a backup is the only way to get it back.</p><ul>
+      <li><b>Back up whenever you save or change</b> a plan, a spot or a thing in the way.</li>
+      <li><b>Each browser and each Home Screen icon keeps its own copy.</b> They do not share with each other or with your other devices.</li>
+      <li><b>To match your devices,</b> save a file on one, send it to the other and restore it there. Restoring adds the plans and spots to what is already there, and brings back your home place and settings. Alerts are not included, so turn those on again on each device.</li>
+      <li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul>
+      <button type="button" class="hp-go" data-to="backup">Open Back up &amp; restore ›</button></details>
+    <h4>The score</h4><div class="hp-c">
+      <details><summary>What do the scores mean?</summary><p>The score runs from 0 to 100, with a word for each part: <b>Flat</b>, <b>Fair</b>, <b>Good</b>, <b>Great</b> and <b>Epic</b>. It is about how much color the sky is likely to have, not whether the weather is nice. A clear blue evening often scores Fair, because there are no clouds to light up.</p><button type="button" class="hp-go" data-to="scores">See the five words ›</button></details>
+      <details><summary>Why did the score change?</summary><p>A new forecast came in, or the sky is close enough to check. In the last 3 hours, airport reports and satellite pictures move the score toward what is really out there. Look again closer to the time.</p></details>
+      <details><summary>What is the Reality check?</summary><p>In the last 3 hours before sunrise or sunset it compares the forecast with airport reports and a satellite picture along the sun’s path. Tap the card on <b>Today</b> to see where they disagree.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
+      <details><summary>What are golden hour, blue hour and best light?</summary><p>Golden hour is the warm, low light around sunrise and sunset. Blue hour is the short cool time just outside it. Best light is when the color usually peaks: about 15 to 20 minutes after sunset, or before sunrise. On <b>Today</b>, tap the light bar for all the times, then the small <b>i</b> beside one to read more.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
+      <details><summary>What happens when I rate the sky?</summary><p>After the glow, <b>Today</b> asks how it looked. Your rating is sent with your note, what the app showed and your place rounded to about 1 km. No name, and nothing goes until you tap <b>Send my rating</b>. It helps check the score against real skies. You can hide the card in <b>Settings</b>.</p><button type="button" class="hp-go" data-to="settings">Open Settings ›</button></details>
     </div>
+    <h4>Places and days</h4><div class="hp-c">
+      <details><summary>How do I check another place?</summary><p>Tap the place name at the top. Type a town, a ZIP code, a park or coordinates, or paste a full map link. On <b>Plan</b> it moves only the plan, so your forecast stays where it was.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
+      <details><summary>How do I save a spot?</summary><p>Tap the place name, then <b>Save this spot</b>, or tap the star beside a recent place. You can keep ten. Tap the pencil to rename one. Once you have saved a spot, <b>Compare my spots</b> on <b>Today</b> ranks them for you.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
+      <details><summary>Which day looks best?</summary><p><b>Outlook</b> lists the next 10 days of sunrises and sunsets with their scores. Tap one to open it. The last three days have a dashed outline because they are less certain.</p><button type="button" class="hp-go" data-to="outlook">Open Outlook ›</button></details>
+    </div>
+    <h4>Planning a shoot</h4><div class="hp-c">
+      <details><summary>What is Plan for?</summary><p>It shows where the Sun and Moon will be from any spot, on any date, even years ahead. Drag the time slider and the lines on the map move. Tap the map to set where you will stand and what you want to shoot.</p><button type="button" class="hp-go" data-to="plan">Open Plan ›</button></details>
+      <details><summary>Can it show trees or buildings in my way?</summary><p>Yes. Set how high you will be, on the ground or on a drone, then add trees, buildings or hills. They are drawn in the picture at their real size.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="view">Open Height &amp; things in the way ›</button></details>
+      <details><summary>How do I save or share a plan?</summary><p>Under <b>My plans</b>, type a name and tap <b>Save this plan</b>. To send one, use <b>Copy link</b> or <b>Share</b>. The link opens the same plan for the other person. Your notes are not in it.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="plans">Open My plans ›</button></details>
+      <details><summary>How do I print a shoot card?</summary><p>Open <b>Calendar &amp; shoot card</b> and tap <b>Print or save as PDF</b>. You get one page with the times, the compass and a code to scan. You can add the shoot to your calendar there too.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="tools">Open Calendar &amp; shoot card ›</button></details>
+      <details><summary>How do I find the Sun or Moon with my phone?</summary><p>Tap <b>Point your phone</b> on <b>Today</b> or <b>Plan</b>. Hold the phone like a compass and follow the arrow. It glows brighter as you get closer. The buttons at the top pick the sunrise or sunset, the Sun now or the Moon now. If the Moon isn’t up yet, the arrow points to where it rises. <b>Open camera view</b> shows the path over your camera picture. Tap <b>Sun</b> or <b>Moon</b> there to jump to now, the next rise or the next set. It aims for the place picked in the app, not where you are standing. Nearby is fine, but if you have been looking at somewhere far away, go back to <b>My location</b> first.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
+    </div>
+    <h4>Alerts and your phone</h4><div class="hp-c">
+      <details><summary>How do I get alerts?</summary><p><b>Afterglow has to be on your Home Screen first.</b> Alerts do not work from a browser page. Add it, open it from its icon, tap the bell, pick your alerts and tap <b>Save</b>. Your phone then asks for permission: allow it. You can ask for only Good skies or better.</p><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
+      <details><summary>How do I put it on my Home Screen?</summary><p>On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Install app</b> or <b>Add to Home screen</b>. On a Mac, use <b>Share</b>, then <b>Add to Dock</b> in Safari. The icon keeps its own copy of your plans and spots, so back up in the browser first and restore in the icon.</p></details>
+      <details><summary>Why am I not getting alerts?</summary><p>Check four things. Afterglow was opened from its icon when you turned them on. You tapped <b>Save</b>. Your phone’s own settings allow notifications from Afterglow. And <b>Only if the forecast is</b> is not set so high that most days do not count. If you moved to a new place, open the bell and tap <b>Save</b> again.</p><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
+      <details><summary>Does it work with no signal?</summary><p>Partly. The app opens, and Sun and Moon directions are worked out on your device. The forecast, the map and place search need a signal. Without one, <b>Today</b> shows the last forecast and says it is old.</p></details>
+      <details><summary>How do I change the units, text size or colors?</summary><p>Tap the sliders at the top right. You can pick miles or kilometers, larger text, light or dark, and which times show on <b>Today</b>.</p><button type="button" class="hp-go" data-to="settings">Open Settings ›</button></details>
+      <details><summary>Does the app keep my information?</summary><p>There is no account and there are no ads. Your plans, spots and settings stay on your device. To get the forecast, the app sends the location to the weather service. If you turn on alerts, your place and choices are stored so they can be sent, and removed when you turn them off. The public website counts visits, without cookies or personal information.</p></details>
+    </div>
+    <h4>More</h4><div class="hp-c hp-l"><a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">Full guide on GitHub</a><a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, scoring &amp; privacy</a></div>
+    <div class="modal-actions"><button id="closeHelpModal">Close</button></div>
   </div>
 </div>
 
@@ -1076,7 +1151,7 @@ timesApply();
     <div class="tier-note" id="bkHint" style="margin-top:2px"></div>
     <div class="bk-h">Restore</div>
     <div class="tier-note" style="margin-top:2px">Paste a backup code, or restore from a backup file. Restoring adds your saved plans, saved spots and things in the way to what is already here, and brings back your home place, units, text size, theme and sky rating card setting.</div>
-    <textarea class="bk-ta" id="bkText" placeholder="Paste backup code here" aria-label="Backup code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    <span class="cx cx-bk"><textarea class="bk-ta" id="bkText" placeholder="Paste backup code here" aria-label="Backup code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><button type="button" class="cx-b" id="bkClear" aria-label="Clear the code"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
     <div class="bk-row"><button type="button" id="bkRestore">Restore from code</button><label class="bk-file">Restore from file…<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
     <div class="bk-msg" id="bkMsg" role="status"></div>
     <div class="modal-actions"><button id="closeBackupModal">Close</button></div>
@@ -1095,7 +1170,8 @@ timesApply();
 <div id="arView" role="dialog" aria-modal="true" aria-label="Viewer: camera with the Sun or Moon">
   <video id="arVid" playsinline muted autoplay></video>
   <canvas id="arCv"></canvas>
-  <div class="ar-top"><div class="ar-seg"><button type="button" id="arSun" class="on">Sun</button><button type="button" id="arMoon">Moon</button></div><button type="button" id="arX" aria-label="Close viewer">✕</button></div>
+  <div class="ar-top"><div class="ar-seg"><button type="button" id="arSun" class="on" aria-expanded="false" aria-controls="arWhenM"><span>Sun</span> <i aria-hidden="true">▾</i></button><button type="button" id="arMoon" aria-expanded="false" aria-controls="arWhenM"><span>Moon</span> <i aria-hidden="true">▾</i></button></div><button type="button" id="arX" aria-label="Close viewer">✕</button></div>
+  <div class="ar-when" id="arWhenM" role="group" aria-label="Which time" hidden><button type="button" data-w="now">Now<small>&nbsp;</small></button><button type="button" data-w="rise">Rise<small></small></button><button type="button" data-w="set">Set<small></small></button></div>
   <div class="ar-line" id="arLine" aria-live="polite"></div>
   <div class="ar-down" id="arDown" role="status" hidden><b id="arDownH"></b><span id="arDownT"></span><button type="button" id="arDownGo" hidden></button></div>
   <div class="ar-msg" id="arMsg"></div>
@@ -1115,23 +1191,29 @@ timesApply();
 
 <div class="modal-backdrop" id="pointBackdrop">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pointTitle">
+    <!-- 2.8.5: the arrow first. How you hold the phone is worked out; the choice and the instructions are behind the ? -->
+    <button type="button" id="ptClose" aria-label="Close">✕</button>
     <h3 id="pointTitle">Point your phone</h3>
-    <div class="pt-seg" role="group" aria-label="Mode"><button type="button" id="ptModeP" class="on">Pointer</button><button type="button" id="ptModeV" aria-label="Viewer (camera)">Viewer <span class="pt-cam">(camera)</span></button></div>
-    <div class="pt-seg" role="group" aria-label="What to find"><button type="button" id="ptSun" class="on">Sun</button><button type="button" id="ptMoon">Moon</button></div>
-    <div class="pt-seg" role="group" aria-label="Aim with"><button type="button" id="ptTop" class="on">Top edge</button><button type="button" id="ptBack">Back camera</button></div>
-    <div class="pt-dial"><svg viewBox="0 0 220 220" aria-hidden="true">
-      <circle cx="110" cy="110" r="100" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
-      <g id="ptN" style="transform-origin:110px 110px;transition:transform .12s linear;"><text x="110" y="23" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor" fill-opacity=".7">N</text></g>
-      <g id="ptArrow" style="transform-origin:110px 110px;transition:transform .12s linear;"><path d="M110 28 L140 98 L118 98 L118 178 L102 178 L102 98 L80 98 Z" fill="#F2B84B"/></g>
-      <circle id="ptHit" cx="110" cy="110" r="46" fill="none" stroke="#7fd99a" stroke-width="5" opacity="0"/>
+    <div class="pt-place" id="ptPlace"></div>
+    <div class="pt-pick" role="group" aria-label="What to find"><button type="button" id="ptEvB" hidden></button><button type="button" id="ptSun"></button><button type="button" id="ptMoon"></button></div>
+    <div class="pt-dial" id="ptDial"><div class="pt-glow"></div><svg viewBox="0 0 280 280" aria-hidden="true">
+      <circle class="pt-ring" cx="140" cy="140" r="130"/>
+      <g id="ptN" style="transform-origin:140px 140px;"><line x1="140" y1="22" x2="140" y2="12" transform="rotate(0 140 140)" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(10 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(20 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(30 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(40 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(50 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(60 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(70 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(80 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="22" x2="140" y2="12" transform="rotate(90 140 140)" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(100 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(110 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(120 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(130 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(140 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(150 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(160 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(170 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="22" x2="140" y2="12" transform="rotate(180 140 140)" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(190 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(200 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(210 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(220 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(230 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(240 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(250 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(260 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="22" x2="140" y2="12" transform="rotate(270 140 140)" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(280 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(290 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(300 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(310 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(320 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(330 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(340 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><line x1="140" y1="18" x2="140" y2="12" transform="rotate(350 140 140)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/></g><g id="ptL"><text x="140" y="45" class="n">N</text><text x="235" y="146">E</text><text x="140" y="241">S</text><text x="45" y="146">W</text></g>
+      <path class="pt-mark" d="M140 1 l8 14 h-16z"/>
+      <g id="ptArrow" style="transform-origin:140px 140px;"><path class="h2" d="M140 52 L176 122 L152 113 L152 212 L128 212 L128 113 L104 122Z"/><path class="h1" d="M140 52 L176 122 L152 113 L152 212 L128 212 L128 113 L104 122Z"/><path class="a" d="M140 52 L176 122 L152 113 L152 212 L128 212 L128 113 L104 122Z"/></g>
     </svg></div>
     <div class="pt-line" id="ptLine" aria-live="polite"></div>
-    <div class="pt-read">
-      <div><div class="label" id="ptTL">Sun is at</div><div class="v" id="ptTV"></div></div>
-      <div><div class="label">Your phone</div><div class="v" id="ptPV">no compass</div></div>
-    </div>
+    <div class="pt-then" id="ptThen"></div>
+    <div class="pt-sub" id="ptSub"></div>
     <div class="pt-note" id="ptNote"></div>
-    <div class="pt-actions"><button type="button" id="ptNight">Night mode</button><button type="button" id="ptNow" hidden>Use now</button><button type="button" id="ptClose">Close</button></div>
+    <button type="button" class="pt-camb" id="ptModeV"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Open camera view</button>
+    <div class="pt-actions"><button type="button" id="ptNight">Night mode</button><button type="button" id="ptHelpB" aria-label="How to use this" aria-expanded="false" aria-controls="ptHow">?</button></div>
+    <div class="pt-how" id="ptHow" hidden>
+      <p id="ptHowT"></p>
+      <p>Compasses can be off a few degrees. Keep away from metal, and move the phone in a figure of eight if it looks wrong.</p>
+      <p id="ptPV"></p>
+      <div class="pt-hold"><span>How you hold it</span><div class="pt-seg" role="group" aria-label="How you hold it"><button type="button" id="ptAuto" class="on">Auto</button><button type="button" id="ptTop">Flat</button><button type="button" id="ptBack">Upright</button></div></div>
+    </div>
   </div>
 </div>
 
@@ -3328,12 +3410,15 @@ function syncLocLabel(){
   if(fc) fc.href = checklistLink(null);
   if(onPlan){ ln.textContent = ""; const sm = document.createElement("small"); sm.className = "loc-from"; sm.textContent = "Planning from"; ln.appendChild(sm); ln.appendChild(document.createTextNode(state.plan.loc.name)); }
   else ln.textContent = (state.loc && state.loc.name) || "Choose location";
-  if(lb){ lb.setAttribute("aria-label", onPlan ? "Change or save planning place" : "Change or save location"); const c = lb.querySelector(".loc-change"), op = onPlan && state.plan.searching; if(c) c.textContent = op ? "Close ▴" : "Change or save ▾"; lb.setAttribute("aria-expanded", String(!!op)); if(op) lb.setAttribute("aria-label", "Close the place list"); }
+  if(lb){ lb.setAttribute("aria-label", onPlan ? "Change or save planning place" : "Change or save location"); const c = lb.querySelector(".loc-change"), op = placesOpen(); if(c) c.textContent = op ? "Close ▴" : "Change or save ▾"; lb.setAttribute("aria-expanded", String(!!op)); if(op) lb.setAttribute("aria-label", "Close the place list"); }
 }
+// 2.8.5: the tabs are drawn with the page, then moved above the place list, which stays put between them
+function hoistTabs(){ const t = $("app").querySelector(":scope > .view-tabs"); $("tabsHost").replaceChildren(...(t ? [t] : [])); }
 function render(){
   const app = $("app");
-  // 2.5.8: the 90%-of-window reserve (CSS) only holds the footer steady while the forecast loads; once the forecast is in, the content sets the height, so a tall window shows no gap above the footer
-  if(!state.daily){ app.style.minHeight = ''; app.innerHTML = '<div class="loading">Reading the sky…</div>'; return; }
+  if(placesOpen() && placeView !== state.view) closePlaces();
+  // 2.5.8b: the 90%-of-window reserve (CSS) only holds the footer steady while the forecast loads; once the forecast is in, the content sets the height, so a tall window shows no gap above the footer
+  if(!state.daily){ app.style.minHeight = ''; app.innerHTML = '<div class="loading">Reading the sky…</div>'; hoistTabs(); return; }
   app.style.minHeight = '0';
   const tabsHtml = `<div class="view-tabs">
     <button class="view-tab ${state.view==='today'?'active':''}" data-view="today">Today</button>
@@ -3603,7 +3688,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.8.4";
+const RATE_VER = "2.8.5";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -3849,7 +3934,7 @@ function renderToday(app, tabsHtml){
   const sunset = daily.sunset[activeDay];
   const eventIso = mode === "evening" ? sunset : sunrise;
   const s = scoreWindow(hourly, eventIso, mode, sampleAt(state.sample[mode], eventIso), liveObsFor(eventIso, mode));
-  if(!s){ app.innerHTML = tabsHtml + '<div class="err">Could not compute a forecast for this day.</div>'; return; }
+  if(!s){ app.innerHTML = tabsHtml + '<div class="err">Could not compute a forecast for this day.</div>'; hoistTabs(); return; }
   state.shownScore = s.score; state.shownLive = !!s.fc;
   const sF = s.fc ? Object.assign({}, s, s.fc) : s;   // forecast-only numbers, for the Sky breakdown and the Reality check comparison
   const gradient = swatchGradient(s, mode);
@@ -4048,7 +4133,7 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
 
   html += spotsFoldHtml();
   html += checklistBtnHtml(state.loc, "todayChk");
-  app.innerHTML = html;
+  app.innerHTML = html; hoistTabs();
   spotsFill();
   // Airport sensors only see cloud below 12,000 ft, so they are compared with the forecast's LOW cloud only (mid cloud is mostly above what they can see).
   rcSlot(eventIso, mode, azimuth, { low: sF.low, mid: sF.mid, bLow: sF.beam != null ? sF.beamLow : null, bMid: sF.beam != null ? sF.beamMid : null }, sF.beam != null ? "toward the sun" : "at your spot", sF.high);
@@ -4153,7 +4238,7 @@ function renderOutlook(app, tabsHtml){
     if(i === 7) html += `<div class="ag-far-note">Days 8 to 10: less certain. Forecasts shift most this far out.</div>`;
     html += `<div class="ag-row"><div class="ag-day">${dow}<small>${parseLocalDate(t).toLocaleDateString([], { month: "short", day: "numeric" })}</small></div>${cellHtml(cells[i * 2])}${cellHtml(cells[i * 2 + 1])}</div>`;
   });
-  app.innerHTML = html;
+  app.innerHTML = html; hoistTabs();
 
   // Tapping a cell jumps to that day/mode on the Today view (same state the hero reads).
   document.querySelectorAll(".ag-cell[data-day]").forEach(b => b.addEventListener("click", () => {
@@ -5120,7 +5205,7 @@ function renderPlan(app, tabsHtml){
   try{ pl = computePlan(p); }
   catch(e){
     console.error("Plan failed:", e);
-    app.innerHTML = tabsHtml + '<div class="err-box"><div class="err-head">Couldn\'t work out the Sun and Moon for that date</div><div class="err-body">Try another date or place.</div></div>';
+    app.innerHTML = tabsHtml + '<div class="err-box"><div class="err-head">Couldn\'t work out the Sun and Moon for that date</div><div class="err-body">Try another date or place.</div></div>'; hoistTabs();
     return;
   }
   const { sun, moon } = pl;
@@ -5135,15 +5220,6 @@ function renderPlan(app, tabsHtml){
   // About 2 km: a fresh "My location" lookup moves a little each time, and that is still the same place.
   const sameAsSaved = Math.abs(state.loc.lat - p.loc.lat) < 0.02 && Math.abs(state.loc.lon - p.loc.lon) < 0.02;
   html += "<!--DOCK-->";   // 2.5.21g: the date and time bar goes first, right under the tabs, and sticks to the top
-  if(p.searching){
-    html += `<form class="plan-search" id="planForm"><input id="planQ" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search"><button class="plan-btn" type="submit">Search</button></form>`;
-    html += `<button type="button" class="plan-btn plan-res" id="planGps" style="margin-top:8px;"><svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>${p.loc.name === MYLOC ? "Update my location" : "My location"}</span></button>`;
-    if(!p.results.length && !p.msg){
-      html += '<div id="planPlaces">' + placesHtml(p.loc, true) + "</div>";
-    }
-    html += p.results.map((r, i) => `<button type="button" class="plan-btn plan-res" data-i="${i}">${esc(placeLabel(r))}${r.admin2 ? " · " + esc(r.admin2) : ""}</button>`).join("");
-    if(!sameAsSaved) html += `<button type="button" class="plan-btn plan-res" id="planSaved">Back to ${esc(state.loc.name)}</button>`;
-  }
   if(p.msg) html += `<div class="plan-msg">${esc(p.msg)}</div>`;
   html += `<div class="plan-seg plan-tap-row" role="group" aria-label="What a map tap places"><span class="plan-seg-l">Tap places:</span><button class="plan-seg-b ${p.tap === "subject" ? "on" : ""}" data-tap="subject">Subject</button><button class="plan-seg-b ${p.tap === "you" ? "on" : ""}" data-tap="you">Your spot</button></div>`;
   if(p.subject){ const nv = (p.subject.name && p.subject.name !== "Subject") ? p.subject.name : ""; html += `<input class="plan-name plan-subjname" id="planSubjName" value="${esc(nv)}" maxlength="40" placeholder="Name this spot (optional), e.g. Water tower" aria-label="Name this spot (optional)">`; html += `<div class="plan-row plan-subjname"><span style="font-size:13px;flex:0 0 auto;">Looks like</span><select class="plan-name" id="planSubjType" aria-label="What the subject looks like in the picture" style="margin:0;">${SUBJ_TYPES.map(q => `<option value="${q[0]}"${(p.subject.type || "marker") === q[0] ? " selected" : ""}>${q[1]}</option>`).join("")}</select></div>`; }
@@ -5254,7 +5330,7 @@ function renderPlan(app, tabsHtml){
   const vTitle = "Height &amp; things in the way<span class=\"sub\">" + (vDrone ? lenOut(vFt, planUnit()) : "From the ground") + " · " + (vObs ? vObs + " in the way" : "nothing in the way") + "</span>";
   html = html.replace("<!--DOCK-->", () => parts.time || "");
   html += (parts.hz || "") + (parts.sky || "");
-  html += '<div class="fold-bar"><span>More for this plan</span><button type="button" class="fold-all" data-foldall="plan">Expand all</button></div>';
+  html += '<div class="fold-bar"><button type="button" class="fold-all" data-foldall="plan">Expand all</button><span>More for this plan</span></div>';
   html += foldBody("view", vTitle, parts.view || "", false, "two");
   html += (parts.subj || "") + (parts.find || "");
   html += foldBody("dial", "Sky view<span class=\"sub\">top-down, north up</span>", parts.dial || "", false, "two");
@@ -5274,13 +5350,13 @@ function renderPlan(app, tabsHtml){
     <div class="plan-link-sec"><div class="label">Move or share a plan</div>
     <div class="plan-seg" style="margin-bottom:10px;"><button class="plan-seg-b" id="planCopy">🔗 Copy link</button>${navigator.share ? '<button class="plan-seg-b" id="planShare">Share…</button>' : ""}</div>
     ${p.shareMsg ? `<div class="note" style="margin-bottom:8px;color:var(--gold)">${esc(p.shareMsg)}</div>` : ""}
-    <input class="plan-name" id="planLoadLink" placeholder="Or paste a plan link here" aria-label="Paste a plan link" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <span class="cx cx-pl"><input class="plan-name" id="planLoadLink" placeholder="Or paste a plan link here" aria-label="Paste a plan link" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="cx-b" id="planLinkClear" aria-label="Clear the link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
     <div class="plan-seg"><button class="plan-seg-b" id="planLoadBtn">Open this link</button></div></div>
     ${planMore("planshow", "What gets saved and shared", `<div class="note" style="margin-bottom:6px">A link opens the place${p.subject ? ', the subject pin' : ''} and date you see now, in Afterglow on any phone, tablet or computer. Nothing is stored on a server.</div><div class="note">The place, date, time, Subject, height and things in the way. It stays in this browser, so you can open it again later. Other browsers and devices keep their own list; to move plans, use a plan link or Settings, Back up &amp; restore.</div>`)}`;
   html += foldBody("plans", "My plans<span class=\"sub\">" + (myPlans.length ? myPlans.length + " saved" : "save, open, share") + "</span>", plansInner, !!p.plansMsg || !!p.shareMsg);
   html += foldBody("tools", "Calendar &amp; shoot card", (parts.share || "") + (parts.cal || ""), false);
   html += `<div class="map-note" style="margin-top:4px;">Times and directions are calculated for a flat horizon, so hills and buildings change what you see. No sky forecast past about ten days. Forecasts shift, so check again closer to the day.${esc(tzNote)}</div>` + (parts.chk || "");
-  app.innerHTML = html;
+  app.innerHTML = html; hoistTabs();
   document.querySelectorAll("details.plan-fold").forEach(d => d.addEventListener("toggle", () => { p.fold[d.dataset.fold] = d.open; }));
 
   destroySunMap();
@@ -5703,6 +5779,7 @@ function renderPlan(app, tabsHtml){
     if(p.plansDel !== b.dataset.planDel){ p.plansDel = b.dataset.planDel; render(); return; }
     const list = loadPlans().filter(y => y.id !== b.dataset.planDel); savePlans(list); p.plansDel = null; p.plansMsg = "Deleted."; render();
   }));
+  const plx = $("planLinkClear"); if(plx) plx.addEventListener("click", () => { const q = $("planLoadLink"); q.value = ""; q.focus(); });
   const plb = $("planLoadBtn"); if(plb) plb.addEventListener("click", () => { const v = ($("planLoadLink").value || "").trim(); if(!v){ p.plansMsg = "Paste a plan link first."; render(); return; } openPlanLink(v, ""); });
   const sn = $("planSubjName");
   if(sn) sn.addEventListener("change", () => { p.subject.name = sn.value.trim().slice(0, 40) || "Subject"; render(); });
@@ -5780,66 +5857,9 @@ function renderPlan(app, tabsHtml){
   $("dockNext").addEventListener("click", () => go(planShift(p.date, 1)));
   $("planDate").addEventListener("change", (e) => go(e.target.value));
   // 2.5.21f: the invisible date input fills only the date text and is clipped to it, so it opens the picker on a tap there and never covers the arrows (a 1px input with showPicker would not open on iPhone)
-  const setPlace = (loc) => { addRecent(loc); p.calTitle = ""; p.calNotes = ""; p.loc = loc; p.subject = null; p.view = null; p.scan = null; p.searching = false; p.results = []; p.msg = ""; p.date = p.date || planToday(loc.tz); render(); };
-  const gpsBtn = $("planGps");
-  if(gpsBtn) gpsBtn.addEventListener("click", () => {
-    if(!navigator.geolocation){ p.msg = "Location services aren't available in this browser."; render(); return; }
-    p.msg = "Finding your location…"; render();
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const la = pos.coords.latitude, lo = pos.coords.longitude;
-        const ztz = await planTimeZoneFor(la, lo);
-        setPlace({ name: MYLOC, lat: la, lon: lo, tz: ztz });
-      },
-      (err) => {
-        p.msg = err && err.code === 1 ? "Location is blocked for this site. Allow it in your browser settings, or search for a place instead."
-          : err && err.code === 3 ? "Your location is taking too long to find. Try again, or search for a place instead."
-          : "Your location isn't available right now. Try again, or search for a place instead.";
-        render();
-      },
-      { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 }
-    );
-  });
-  const saved = $("planSaved");
-  if(saved) saved.addEventListener("click", () => setPlace({ name: state.loc.name, lat: state.loc.lat, lon: state.loc.lon, tz: state.tz || null }));
-  const pp = $("planPlaces");
-  if(pp) placesBind(pp, p.loc, r => {
-    if(r.tz){ setPlace({ name: r.name, lat: r.lat, lon: r.lon, tz: r.tz }); return; }
-    p.msg = "Looking up the time zone…"; render();
-    planTimeZoneFor(r.lat, r.lon).then(z => setPlace({ name: r.name, lat: r.lat, lon: r.lon, tz: z }));
-  }, () => render(), n => { if(p.loc.name !== MYLOC && isSpot(p.loc)) p.loc = Object.assign({}, p.loc, { name: n }); });   // a dropped pin takes the name you gave it
-  document.querySelectorAll(".plan-res[data-i]").forEach(b => b.addEventListener("click", () => {
-    const r = p.results[+b.dataset.i];
-    setPlace({ name: placeLabel(r), lat: r.latitude, lon: r.longitude, tz: r.timezone || null });
-  }));
-  const form = $("planForm");
-  if(form) form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const q = $("planQ").value.trim();
-    if(!q) return;
-    const ll = parseLatLon(q);
-    if(!ll && isMapLink(q)){ p.msg = MAP_LINK_MSG; render(); return; }
-    if(!ll && looksLikeCoords(q) && stripZip4(q) === q){ p.msg = "That doesn't look like coordinates. Latitude is -90 to 90 and longitude is -180 to 180, for example 35.7672, -78.6631."; render(); return; }
-    if(ll){
-      const la = ll.lat, lo = ll.lon;
-      p.msg = "Looking up the time zone…"; render();
-      const nnP = nearName(la, lo);
-      const [ztz, nn] = await Promise.all([planTimeZoneFor(la, lo), Promise.race([nnP, new Promise(r => setTimeout(() => r(""), 4000))])]);
-      setPlace({ name: nn || (la.toFixed(4) + ", " + lo.toFixed(4)), lat: la, lon: lo, tz: ztz });
-      if(!nn) upgradeCoordName(la, lo, () => state.plan && state.plan.loc);
-      return;
-    }
-    p.msg = "Searching…"; render();
-    try{
-      let res = await geocode(q);
-      if(!res.length){ p.msg = "Searching more places…"; render(); res = await osmSearch(q); }
-      p.results = res;
-      p.msg = res.length ? "" : "No matches. Try adding the state or country (for example Raleigh, NC or Toronto, Canada), a nearby town, or paste coordinates from Google Maps like 35.7672, -78.6631.";
-    }catch(err){ p.results = []; p.msg = "Search didn't go through. Check your connection and try again."; }
-    p.searching = true; render();
-    const q2 = $("planQ"); if(q2) q2.value = q;
-  });
 }
+
+function planSetPlace(loc){ const p = state.plan; if(!p) return; addRecent(loc); p.calTitle = ""; p.calNotes = ""; p.loc = loc; p.subject = null; p.view = null; p.scan = null; p.msg = ""; p.date = p.date || planToday(loc.tz); render(); }
 
 function var2color(val, ref, sweetOrMax, inverse){
   // returns a hex for the bar fill
@@ -6100,7 +6120,7 @@ async function boot(loc, keep){
   state.stale = null;
   if(keepDay) state.rc = null; // a refresh also pulls a fresh airport and satellite check
   const esc = (t) => String(t).replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
-  const say = (msg) => { $("app").style.minHeight = ''; $("app").innerHTML = `<div class="loading">${msg}</div>`; };
+  const say = (msg) => { $("app").style.minHeight = ''; $("app").innerHTML = `<div class="loading">${msg}</div>`; hoistTabs(); };
 
   if(!keepDay) say('Reading the sky over ' + esc(loc.name) + '…');
 
@@ -6169,6 +6189,7 @@ async function boot(loc, keep){
       return;
     }
 
+    $("tabsHost").replaceChildren();
     $("app").innerHTML = `<div class="err-box">
       <div class="err-head">${info.headline}</div>
       <div class="err-body">${info.body}</div>
@@ -6181,32 +6202,35 @@ async function boot(loc, keep){
   }
 }
 
-/* ---------- Location modal ---------- */
-const backdrop = $("modalBackdrop");
-// 2.5.28b: fit the Change location window to the part of the screen the keyboard leaves free
-function fitLocModal(){
-  const vv = window.visualViewport;
-  const kb = !!vv && backdrop.classList.contains("open") && (window.innerHeight - vv.height) > 120;
-  backdrop.classList.toggle("kb", kb);
-  backdrop.style.top = kb ? vv.offsetTop + "px" : "";
-  backdrop.style.height = kb ? vv.height + "px" : "";
+/* ---------- The place list (2.8.5: one list in the page for Today, Outlook and Plan; it was a popup on Today and Outlook) ---------- */
+let placeView = "", pickSeq = 0;
+const placeOnPlan = () => state.view === "plan" && !!state.plan;
+const placeCur = () => placeOnPlan() ? state.plan.loc : state.loc;
+function placesOpen(){ const b = $("placePanel"); return !!b && !b.hidden; }
+function openPlaces(){
+  spotReset(); placeView = state.view; $("placePanel").hidden = false; $("locInput").value = ""; setGpsBtn(gpsLabel());
+  if(state.plan && placeOnPlan()) state.plan.msg = "";
+  showRecentPlaces(); syncLocLabel(); if(typeFirst(placeCur())) $("locInput").focus();
 }
-if(window.visualViewport){
-  window.visualViewport.addEventListener("resize", fitLocModal);
-  window.visualViewport.addEventListener("scroll", fitLocModal);
-  new MutationObserver(fitLocModal).observe(backdrop, { attributes: true, attributeFilter: ["class"] });
+function closePlaces(){ clearTimeout(searchTimeout); enterWanted = false; pickSeq++; spotReset(); $("placePanel").hidden = true; $("locInput").value = ""; syncLocLabel(); }
+function placeNote(t, bad){ const b = $("locResults"); b.onclick = b.onkeydown = null; b.innerHTML = `<div class="pl-note${bad ? " bad" : ""}" role="status">${t}</div>`; }
+// A place was picked. On Plan it moves only the plan; on Today and Outlook it becomes your place.
+async function pickPlace(loc, coord){
+  if(!placeOnPlan()){
+    const l = { name: loc.name, lat: loc.lat, lon: loc.lon }; if(loc.tz && loc.keepTz) l.tz = loc.tz;
+    saveLoc(l); closePlaces(); boot(l); if(coord) upgradeCoordName(l.lat, l.lon, () => state.loc); return;
+  }
+  const p = state.plan; let tz = loc.tz || null;
+  if(!tz){ placeNote("Looking up the time zone…"); const n = ++pickSeq; try{ tz = await planTimeZoneFor(loc.lat, loc.lon); }catch(e){} if(n !== pickSeq || state.plan !== p || !placeOnPlan()) return; }
+  closePlaces(); planSetPlace({ name: loc.name, lat: loc.lat, lon: loc.lon, tz });
+  if(coord) upgradeCoordName(loc.lat, loc.lon, () => state.plan && state.plan.loc);
 }
-$("locBtn").addEventListener("click", () => {
-  if(state.view === "plan" && state.plan){ const p = state.plan; spotReset(); p.searching = !p.searching; p.results = []; p.msg = ""; render(); if(p.searching){ const q = $("planQ"); if(q) q.focus(); } return; }
-  spotReset(); backdrop.classList.add("open"); $("locInput").value = ""; showRecentPlaces(); $("locInput").focus();
-});
-$("closeModal").addEventListener("click", () => backdrop.classList.remove("open"));
+$("locBtn").addEventListener("click", () => { if(placesOpen()) closePlaces(); else openPlaces(); });
+$("placeHome").addEventListener("click", () => pickPlace({ name: state.loc.name, lat: state.loc.lat, lon: state.loc.lon, tz: state.tz || null }));
 document.addEventListener("keydown", e => {   // 2.8.4: Esc closes the place list
-  if(e.key !== "Escape" || e.defaultPrevented) return;
-  if(backdrop.classList.contains("open")){ backdrop.classList.remove("open"); $("locBtn").focus(); }
-  else if(state.view === "plan" && state.plan && state.plan.searching && !state.plan.full){ state.plan.searching = false; state.plan.results = []; state.plan.msg = ""; spotReset(); render(); $("locBtn").focus({ preventScroll: true }); }
+  if(e.key !== "Escape" || e.defaultPrevented || !placesOpen() || document.querySelector(".modal-backdrop.open") || (placeOnPlan() && state.plan.full)) return;
+  closePlaces(); $("locBtn").focus({ preventScroll: true });
 });
-backdrop.addEventListener("click", (e) => { if(e.target === backdrop) backdrop.classList.remove("open"); });
 
 /* ---------- What the scores mean (2.5.16a): tap the score on Today ---------- */
 const SCORE_TIERS = [
@@ -6218,7 +6242,7 @@ const SCORE_TIERS = [
 ];
 const scoreBackdrop = $("scoreBackdrop");
 function openScoreSheet(score){
-  const cur = label(score);
+  const cur = score == null ? "" : label(score);   // from Help there may be no score on the page
   $("scoreTiers").innerHTML = SCORE_TIERS.map(t => `<div class="tier${t[0] === cur ? " now" : ""}"><div class="th"><span class="tn">${t[0]}</span><span class="tr">${t[1]}${t[0] === cur ? " · now " + score : ""}</span></div><div class="ts">${t[2]}</div><div class="tw">${t[3]}</div></div>`).join("");
   scoreBackdrop.classList.add("open");
 }
@@ -6283,7 +6307,7 @@ function magDeclination(lat, lon, date){
 
 const ptBackdrop = $("pointBackdrop");
 
-const PT = { body: "sun", lat: 0, lon: 0, tz: undefined, at: null, planAt: null, hdg: null, elev: null, mode: "top", decl: null, listening: false, timer: 0, night: false, state: "idle" };
+const PT = { body: "sun", lat: 0, lon: 0, tz: undefined, at: null, base: null, ev: null, pick: "sun", cur: null, syncT: 0, hdg: null, elev: null, mode: "top", hold: "auto", on: false, tAlt: 0, decl: null, listening: false, timer: 0, night: false, state: "idle" };
 function ptTarget(){
   const when = PT.at ? new Date(PT.at) : new Date();
   const h = bodyHorizontal(PT.body === "moon" ? Astronomy.Body.Moon : Astronomy.Body.Sun, when, PT.lat, PT.lon);
@@ -6298,6 +6322,11 @@ function ptOnOrient(e){
   }
   const a = e.alpha, b = e.beta, g = e.gamma;
   const r = Math.PI / 180;
+  // 2.8.5: flat like a compass (the top edge aims) or upright like taking a photo (the back aims). Aiming the top edge at something high also stands the phone up, so the change comes later for a high Sun or Moon.
+  if(PT.hold === "auto" && b != null && (typeof e.webkitCompassHeading === "number" || e.absolute === true)){
+    const lim = Math.max(60, PT.tAlt + 15), m = PT.mode === "back" ? (b < lim - 15 ? "top" : "back") : (b > lim ? "back" : "top");
+    if(m !== PT.mode){ PT.mode = m; PT.hdg = null; PT.elev = null; }
+  }
   if(typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) hdg = e.webkitCompassHeading;   // iPhone: magnetic heading
   else if(e.absolute === true && a != null && b != null && g != null){
     const cA = Math.cos(a * r), sA = Math.sin(a * r), cB = Math.cos(b * r), sB = Math.sin(b * r), cG = Math.cos(g * r), sG = Math.sin(g * r);
@@ -6338,11 +6367,11 @@ function ptStop(){
   PT.listening = false; clearTimeout(PT.timer); PT.hdg = null; PT.elev = null; PT.state = "idle";
 }
 // 2.6.2a: when the Sun or Moon is not up at this time, say when and where it rises. null while it is up. at = a time later the same day to jump to (the time bar covers one day), else null.
-const PT_DOWN = { key: "", v: null };
+const PT_DOWN = new Map();
 function ptDown(which, when, alt){
   if(alt >= 0 || !window.Astronomy) return null;
   const min = Math.floor(when.getTime() / 60000), key = [which, min, PT.lat, PT.lon, PT.tz].join("|");
-  if(PT_DOWN.key === key) return PT_DOWN.v;
+  if(PT_DOWN.has(key)) return PT_DOWN.get(key);
   let v = null;
   try{
     const body = which === "moon" ? Astronomy.Body.Moon : Astronomy.Body.Sun, nm = which === "moon" ? "Moon" : "Sun", obs = new Astronomy.Observer(PT.lat, PT.lon, 0), from = new Date(when.getTime() + 60000);   // a minute ahead, so the clock minute of the rise already counts as up
@@ -6352,80 +6381,93 @@ function ptDown(which, when, alt){
       const at = new Date(Math.floor(r.date.getTime() / 60000) * 60000), az = bodyHorizontal(body, at, PT.lat, PT.lon).az, dir = Math.round(az) + "\u00b0 " + compassDir(az);
       const d0 = arDayStart(when), days = Math.round((arDayStart(at) - d0) / 86400000), today = arDayStart(new Date()).getTime() === d0.getTime();
       const day = days === 0 ? "" : days === 1 ? (today ? "tomorrow " : "the next day ") : "in " + days + " days ";
-      v = { head: "The " + nm + (days === 0 ? " isn\u2019t up yet." : " has set."), text: "It rises " + (days === 0 ? "" : "again ") + day + "at " + fmtZ(r.date, PT.tz) + ", " + dir + ".", at: days === 0 ? at.getTime() : null };
+      v = { head: "The " + nm + (days === 0 ? " isn\u2019t up yet." : " has set."), text: "It rises " + (days === 0 ? "" : "again ") + day + "at " + fmtZ(r.date, PT.tz) + ", " + dir + ".", at: days === 0 ? at.getTime() : null, rise: at.getTime(), day };
     }
   }catch(e){ v = null; }
-  PT_DOWN.key = key; PT_DOWN.v = v;
+  if(PT_DOWN.size > 20) PT_DOWN.clear(); PT_DOWN.set(key, v);
   return v;
 }
 // 2.8.1: turn a dial part the short way round, so it doesn't spin back when it crosses straight behind you
 const PT_ROT = {};
 function ptTurn(id, deg){ const p = PT_ROT[id] == null ? 0 : PT_ROT[id]; PT_ROT[id] = p + ((deg - p) % 360 + 540) % 360 - 180; $(id).style.transform = "rotate(" + PT_ROT[id].toFixed(1) + "deg)"; }
+const PT_NESW = document.querySelectorAll("#ptL text");
+// 2.8.5: what can be picked: the sunrise or sunset it was opened for, the Sun, the Moon. One that is not up becomes its next rise, so the arrow always points somewhere useful.
+function ptSync(){
+  if(AR.open || (Date.now() - PT.syncT < 1000)) return;   // the camera view moves the time by itself
+  PT.syncT = Date.now();
+  const base = PT.base, when = base ? new Date(base) : new Date();
+  const of = (w) => {
+    const alt = bodyHorizontal(w === "moon" ? Astronomy.Body.Moon : Astronomy.Body.Sun, when, PT.lat, PT.lon).alt, dn = alt < (base ? -1 : 0) ? ptDown(w, when, alt) : null, nm = w === "moon" ? "Moon" : "Sun";
+    return dn && dn.rise ? { body: w, at: dn.rise, nm: nm + "rise", t: fmtZ(new Date(dn.rise), PT.tz), dn, lab: true } : { body: w, at: base, nm, t: base ? fmtZ(when, PT.tz) : "now" };
+  };
+  const C = { ev: PT.ev, sun: of("sun"), moon: of("moon") }, same = C.ev && C.sun.dn && Math.abs(C.sun.at - C.ev.at) < 1200000;   // tonight, set to tomorrow's sunrise: the Sun's button would be the same thing twice
+  if(PT.pick === "sun" && same) PT.pick = "ev";
+  for(const [k, id] of [["ev", "ptEvB"], ["sun", "ptSun"], ["moon", "ptMoon"]]){
+    const b = $(id), c = C[k], key = c && !(k === "sun" && same) ? c.nm + "|" + c.t : "";
+    if(b.dataset.key !== key){ b.dataset.key = key; b.hidden = !key; b.textContent = ""; if(key){ b.append(c.nm + " "); const sm = document.createElement("small"); sm.textContent = c.t; b.append(sm); } }   // only when it changes, so a tap is never lost
+    b.classList.toggle("on", PT.pick === k); b.setAttribute("aria-pressed", String(PT.pick === k));
+  }
+  const c = C[PT.pick]; PT.cur = c; PT.body = c.body; PT.at = c.at;
+}
+function ptPick(k){ PT.pick = k; PT.on = false; PT.syncT = 0; ptDraw(); }
 function ptDraw(){
   if(!ptBackdrop.classList.contains("open")) return;
-  const T = ptTarget(), nm = PT.body === "moon" ? "Moon" : "Sun";
-  const up = T.alt >= 0, azTxt = Math.round(T.az) + "° " + compassDir(T.az), altTxt = up ? Math.round(T.alt) + "° up" : Math.round(-T.alt) + "° below horizon";
-  $("ptTL").textContent = PT.ev && PT.at === PT.ev.at && PT.body === "sun" ? PT.ev.label : nm + (PT.at ? " at " + fmtZ(T.when, PT.tz) : " now");
-  $("ptTV").textContent = azTxt + ", " + altTxt;
-  $("ptNow").hidden = !PT.planAt || !PT.at;
-  const line = $("ptLine"), arrow = $("ptArrow"), hit = $("ptHit");
-  let note = "";
-  if(PT.state === "live" && PT.hdg != null){
-    const dAz = angDiff(T.az, PT.hdg), dAlt = T.alt - PT.elev;
-    $("ptPV").textContent = Math.round(PT.hdg) + "° " + compassDir(PT.hdg) + ", " + (Math.round(PT.elev) === 0 ? "level" : PT.elev > 0 ? Math.round(PT.elev) + "° up" : Math.round(-PT.elev) + "° down");
-    const onAz = Math.abs(dAz) <= 3, onAlt = Math.abs(dAlt) <= 3;
-    const turn = onAz ? "" : "turn " + (dAz > 0 ? "right " : "left ") + Math.round(Math.abs(dAz)) + "°";
-    const tilt = onAlt ? "" : "tilt " + (dAlt > 0 ? "up " : "down ") + Math.round(Math.abs(dAlt)) + "°";
-    const below = !up && PT.mode === "top";   // the top edge cannot point below the horizon, so only the direction is useful
-    // 2.8.1: near the horizon, held like a compass, only the direction matters (tilt used to flip the arrow backwards just as you faced the right way)
-    const low = !below && PT.mode === "top" && T.alt < 5, evt = PT.ev && PT.at === PT.ev.at && PT.body === "sun" ? PT.ev.what : "";
-    const on = below || low ? onAz : onAz && onAlt;
-    line.textContent = below
-      ? (onAz ? "You are facing where the " + nm + " is, but it is below the horizon" : nm + " is below the horizon: " + turn + " to face its direction")
-      : low ? (onAz ? "You are facing the " + (evt || nm) : turn.charAt(0).toUpperCase() + turn.slice(1) + " to face the " + (evt || nm))
-      : on ? "You are pointing at the " + (evt || nm) : nm + ": " + [turn, tilt].filter(Boolean).join(", ");
-    line.classList.toggle("hit", on);
-    hit.style.opacity = on ? 1 : 0;
-    ptTurn("ptArrow", onAz ? (PT.mode === "back" && !onAlt && dAlt < 0 ? 180 : 0) : dAz);   // held flat: turn only. Back camera, held upright: up or down once you face it
-    ptTurn("ptN", -PT.hdg); $("ptN").style.opacity = 1;
-    arrow.style.opacity = on && !low && !below ? 0.25 : 1;
-    if(!up) note = PT.mode === "top" ? nm + " is below the horizon now. Pick another time on Plan, or use Back camera to aim down." : nm + " is below the horizon now, so aim below the horizon line.";
-    else if(PT.mode === "back" && Math.abs(PT.elev) > 70) note = "Aiming the back camera this high, the heading is not reliable. Try Top edge.";
+  ptSync();
+  const T = ptTarget(), nm = PT.body === "moon" ? "Moon" : "Sun", cur = PT.cur, lab = cur.lab && PT.at === cur.at;
+  PT.tAlt = T.alt;
+  $("ptSub").textContent = (lab ? cur.nm + " " + cur.t : nm + (PT.at ? " at " + fmtZ(T.when, PT.tz) : " now")) + " \u00b7 " + Math.round(T.az) + "\u00b0 " + compassDir(T.az) + (Math.round(T.alt) >= 1 ? ", " + Math.round(T.alt) + "\u00b0 up" : Math.round(T.alt) <= -1 && !lab ? ", " + Math.round(-T.alt) + "\u00b0 below the horizon" : "");
+  const line = $("ptLine"), then = $("ptThen"), arrow = $("ptArrow"), dial = $("ptDial");
+  let big = "", more = null, note = "", hit = false, glow = 0, long = false;   // more: null = no second line, "" = its room is kept
+  const live = PT.state === "live" && PT.hdg != null;
+  if(live){
+    const dAz = angDiff(T.az, PT.hdg), dAlt = T.alt - PT.elev, tol = PT.on ? 5 : 3;   // once you are on it, a shaky hand does not switch it off and on
+    $("ptPV").textContent = "Your phone now points to " + Math.round(PT.hdg) + "\u00b0 " + compassDir(PT.hdg) + ", " + (Math.round(PT.elev) === 0 ? "level" : PT.elev > 0 ? Math.round(PT.elev) + "\u00b0 up" : Math.round(-PT.elev) + "\u00b0 down") + ".";
+    // near the horizon (sunrise, sunset, moonrise) only the direction matters, however the phone is held
+    const flat = T.alt < 5, onAz = Math.abs(dAz) <= tol, onAlt = flat || Math.abs(dAlt) <= tol;
+    const turn = "Turn " + (dAz > 0 ? "right " : "left ") + Math.round(Math.abs(dAz)) + "\u00b0", tilt = "ilt " + (dAlt > 0 ? "up " : "down ") + Math.round(Math.abs(dAlt)) + "\u00b0";
+    hit = PT.on = onAz && onAlt;
+    if(!flat) more = "";
+    if(hit) big = "That\u2019s it"; else if(onAz) big = "T" + tilt; else { big = turn; if(!onAlt) more = "then t" + tilt; }
+    const off = flat ? Math.abs(dAz) : Math.min(180, Math.hypot(dAz, dAlt)); glow = hit ? 1 : 0.1 + 0.55 * Math.max(0, 1 - off / 100);
+    ptTurn("ptArrow", onAz ? (PT.mode === "back" && !onAlt && dAlt < 0 ? 180 : 0) : dAz);   // held flat: turn only. Upright: up or down once you face it
+    ptTurn("ptN", -PT.hdg); PT_NESW.forEach((t, i) => { const a = (i * 90 - PT.hdg) * Math.PI / 180; t.setAttribute("x", (140 + 95 * Math.sin(a)).toFixed(1)); t.setAttribute("y", (146 - 95 * Math.cos(a)).toFixed(1)); });   /* placed, not turned: Safari drops letters that are turned back upright */
+    if(PT.mode === "back" && Math.abs(PT.elev) > 70) note = "This high up, the heading is not reliable when you hold the phone upright. Hold it flat and point the top edge.";
   } else {
-    line.classList.remove("hit"); hit.style.opacity = 0; arrow.style.opacity = 0.25; ptTurn("ptArrow", 0); $("ptN").style.opacity = 0;   // no compass: nothing to turn with
-    $("ptPV").textContent = "no compass";
-    if(PT.state === "denied"){ line.textContent = "The compass is turned off for this page."; note = "To use it, close this window, then allow Motion & Orientation for the site in your browser settings (on an iPhone: Settings, Safari, Motion & Orientation Access), and try again. You can still use the bearing and height above."; }
-    else if(PT.state === "none"){ line.textContent = nm + ": face " + compassDir(T.az) + ", " + (up ? Math.round(T.alt) + "° up" : "below the horizon"); note = "This device has no compass that the page can read (most computers don't). Use the bearing above with a compass or a map."; }
-    else if(PT.state === "wait"){ line.textContent = "Waiting for the compass…"; note = "If nothing happens, move the phone in a figure of eight to wake it up."; }
-    else { line.textContent = nm + ": face " + compassDir(T.az) + ", " + (up ? Math.round(T.alt) + "° up" : "below the horizon"); note = "Tap Start compass to turn on live pointing."; }
+    PT.on = false; $("ptPV").textContent = ""; ptTurn("ptArrow", 0);   // no compass: nothing to turn with
+    long = true; big = PT.state === "none" || PT.state === "idle" ? "Face " + compassDir(T.az) + ", " + Math.round(T.az) + "\u00b0" : "Waiting for the compass\u2026";
+    if(PT.state === "denied"){ big = "The compass is turned off for this page"; note = "To use it, close this window, allow Motion & Orientation for the site in your browser settings (on an iPhone: Settings, Safari, Motion & Orientation Access), and try again. The direction above still works with a compass or a map."; }
+    else if(PT.state === "none") note = "This device has no compass that the page can read (most computers don't). Use the direction above with a compass or a map.";
+    else if(PT.state === "wait") note = "If nothing happens, move the phone in a figure of eight to wake it up.";
   }
-  if(PT.state === "live") note = (note ? note + " " : "") + (PT.mode === "back" ? "Hold the phone upright like taking a photo and aim the back of it. " : (T.alt >= 0 && T.alt < 5 ? "Hold it like a compass and turn until the arrow points straight ahead. " : "Hold it like a compass, screen facing you, and tilt up until the top edge points at it. ")) + "Compasses can be off a few degrees; keep away from metal and wave the phone in a figure of eight if it looks wrong.";
   // 2.6.2a: not up yet, or already set: say so, with the next rise
-  const dn = ptDown(PT.body, T.when, T.alt);
-  if(dn && PT.state !== "denied" && PT.state !== "wait"){
-    line.textContent = dn.head + " " + dn.text; line.classList.remove("hit"); hit.style.opacity = 0;
-    if(PT.state === "live"){ arrow.style.opacity = 1; note = "The arrow shows where the " + nm + " is now, below the horizon. " + note.replace(/^(Sun|Moon) is below the horizon now[^.]*\.( Pick another time[^.]*\.)? ?/, "").replace(", and tilt up until the top edge points at it", ""); }
-  }
+  if(cur.dn && live && !note) note = cur.dn.head + " The arrow points to where it rises" + (cur.dn.day ? " " + cur.dn.day.trim() : "") + ".";
+  const dn = T.alt < -1 && !lab ? ptDown(PT.body, T.when, T.alt) : null;   // only where it does not rise for days
+  if(dn && PT.state !== "denied" && PT.state !== "wait"){ big = dn.head; more = dn.text; long = true; hit = false; glow = Math.min(glow, 0.15); note = live ? "The arrow shows where the " + nm + " is now, below the horizon." : note; }
+  line.textContent = big; line.classList.toggle("long", long); line.classList.toggle("hit", hit);
+  then.hidden = more == null; then.textContent = more || "";
+  dial.classList.toggle("hit", hit); dial.style.setProperty("--g", glow.toFixed(2)); arrow.style.opacity = live ? 1 : 0.25; $("ptN").style.opacity = $("ptL").style.opacity = live ? 1 : 0;
   $("ptNote").textContent = note;
+  $("ptHowT").textContent = PT.mode === "back" ? "You are holding it upright, like taking a photo. Aim the back of the phone. The arrow points up when you face the right way." : "Hold the phone like a compass, screen facing you, and turn until the arrow points straight up." + (T.alt >= 5 ? " Then tilt the phone until its top edge points at the " + nm + "." : " Or hold it upright and aim the back of it.");
 }
 function ptOpen(kind, btn){
-  let loc = null, at = null;
-  if(kind === "plan" && state.plan){ loc = state.plan.loc; at = state.plan.curAt || null; PT.planAt = at; }
-  else { loc = state.loc; PT.planAt = null; }
-  PT.ev = null;
-  if(kind === "event" && btn && loc && typeof loc.lat === "number"){   // 2.8.1: from Today, the Sun at that sunrise or sunset
-    const eve = btn.dataset.mode === "evening", t0 = placeLocalToMs(btn.dataset.iso, state.tz);
-    if(isFinite(t0)){
-      at = t0;   // at the listed time only the Sun's top edge is still up, so step to the nearest minute its middle is on the horizon
-      for(let i = 0; i < 20 && bodyHorizontal(Astronomy.Body.Sun, new Date(at), loc.lat, loc.lon).alt < 0; i++) at += eve ? -60000 : 60000;
-      PT.planAt = at; PT.ev = { at, what: eve ? "sunset" : "sunrise", label: (btn.dataset.day ? btn.dataset.day + " " : "") + (btn.dataset.day ? (eve ? "sunset" : "sunrise") : (eve ? "Sunset" : "Sunrise")) + ", " + fmtTime(btn.dataset.iso) };
-    }
-    PT.body = "sun";
-  }
+  const loc = kind === "plan" && state.plan ? state.plan.loc : state.loc;
   if(!loc || typeof loc.lat !== "number") return;
-  PT.lat = loc.lat; PT.lon = loc.lon; PT.tz = loc.tz || (kind === "plan" ? loc.tz : state.tz); PT.at = at; PT.decl = null;
-  if(kind === "today") PT.body = "moon";   // the button on Today sits in the Moon card
-  $("ptSun").classList.toggle("on", PT.body === "sun"); $("ptMoon").classList.toggle("on", PT.body === "moon");
+  PT.lat = loc.lat; PT.lon = loc.lon; PT.tz = loc.tz || (kind === "plan" ? loc.tz : state.tz); PT.decl = null;
+  PT.ev = null; PT.base = null; PT.on = false; PT.syncT = 0; $("ptHow").hidden = true; $("ptHelpB").setAttribute("aria-expanded", "false");
+  if(kind === "plan"){   // the time on Plan's bar, for both the Sun and the Moon
+    const at = state.plan && state.plan.curAt; PT.base = at && Math.abs(at - Date.now()) > 90000 ? at : null;
+    const w = new Date(PT.base || Date.now()), su = bodyHorizontal(Astronomy.Body.Sun, w, PT.lat, PT.lon).alt, mo = bodyHorizontal(Astronomy.Body.Moon, w, PT.lat, PT.lon).alt;
+    PT.pick = (Math.abs(mo) < 1 && Math.abs(su) >= 1) || (su < -1 && mo >= -1) ? "moon" : "sun";   // set to a moonrise or moonset, or the Moon is the one that is up
+  } else {
+    const eb = kind === "event" ? btn : document.querySelector("#app .pt-ev"), t0 = eb ? placeLocalToMs(eb.dataset.iso, state.tz) : NaN;
+    if(isFinite(t0)){   // 2.8.1: from Today, the Sun at that sunrise or sunset
+      const eve = eb.dataset.mode === "evening"; let at = t0;   // at the listed time only the Sun's top edge is still up, so step to the nearest minute its middle is on the horizon
+      for(let i = 0; i < 20 && bodyHorizontal(Astronomy.Body.Sun, new Date(at), loc.lat, loc.lon).alt < 0; i++) at += eve ? -60000 : 60000;
+      PT.ev = { body: "sun", at, nm: eve ? "Sunset" : "Sunrise", t: (eb.dataset.day ? eb.dataset.day + " " : "") + fmtTime(eb.dataset.iso), lab: true };
+    }
+    PT.pick = kind === "event" ? (PT.ev ? "ev" : "sun") : "moon";   // the other button on Today sits in the Moon card
+  }
+  $("ptPlace").textContent = $("arLine").dataset.place = $("arDown").dataset.place = "For " + (!loc.name || loc.name === MYLOC || loc.name === "Current location" ? MYLOC : loc.name);
   ptBackdrop.classList.toggle("night", PT.night);
   ptBackdrop.classList.add("open");
   ptDraw();
@@ -6434,13 +6476,15 @@ function ptOpen(kind, btn){
 }
 function ptClose(){ if(typeof AR !== "undefined" && AR.open) arClose(); ptBackdrop.classList.remove("open"); ptStop(); clearInterval(PT.tick); AR.raw = null; AR.yawOff = null; AR.wch = null; }
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pt-open"); if(b) ptOpen(b.dataset.pt, b); });
-function ptMode(m){ PT.mode = m; PT.hdg = null; PT.elev = null; $("ptTop").classList.toggle("on", m === "top"); $("ptBack").classList.toggle("on", m === "back"); if(PT.state === "live") PT.state = "wait"; ptDraw(); }
-$("ptTop").addEventListener("click", () => ptMode("top"));
-$("ptBack").addEventListener("click", () => ptMode("back"));
-$("ptSun").addEventListener("click", () => { PT.body = "sun"; $("ptSun").classList.add("on"); $("ptMoon").classList.remove("on"); ptDraw(); });
-$("ptMoon").addEventListener("click", () => { PT.body = "moon"; $("ptMoon").classList.add("on"); $("ptSun").classList.remove("on"); ptDraw(); });
+function ptHold(h){ PT.hold = h; if(h !== "auto") PT.mode = h; PT.hdg = null; PT.elev = null; $("ptAuto").classList.toggle("on", h === "auto"); $("ptTop").classList.toggle("on", h === "top"); $("ptBack").classList.toggle("on", h === "back"); if(PT.state === "live") PT.state = "wait"; ptDraw(); }
+$("ptAuto").addEventListener("click", () => ptHold("auto"));
+$("ptTop").addEventListener("click", () => ptHold("top"));
+$("ptBack").addEventListener("click", () => ptHold("back"));
+$("ptHelpB").addEventListener("click", () => { const h = $("ptHow"), on = h.hidden; h.hidden = !on; $("ptHelpB").setAttribute("aria-expanded", String(on)); if(on) h.scrollIntoView({ block: "nearest" }); });
+$("ptEvB").addEventListener("click", () => ptPick("ev"));
+$("ptSun").addEventListener("click", () => ptPick("sun"));
+$("ptMoon").addEventListener("click", () => ptPick("moon"));
 $("ptNight").addEventListener("click", () => { PT.night = !PT.night; ptBackdrop.classList.toggle("night", PT.night); $("ptNight").textContent = PT.night ? "Day mode" : "Night mode"; });
-$("ptNow").addEventListener("click", () => { PT.at = null; ptDraw(); });
 $("ptClose").addEventListener("click", ptClose);
 ptBackdrop.addEventListener("click", (e) => { if(e.target === ptBackdrop) ptClose(); });
 document.addEventListener("keydown", (e) => { if(e.key === "Escape" && ptBackdrop.classList.contains("open")) ptClose(); });
@@ -6552,12 +6596,14 @@ function arFrame(){
   arBuildPath();
   // time
   const when = arWhen(), mins = Math.max(0, Math.min(1439, Math.round((when - AR.path.d0) / 60000)));
-  if(!PT.at){ if(document.activeElement !== $("arSlider")) $("arSlider").value = mins; }
-  $("arTime").textContent = fmtZ(when, PT.tz);
-  $("arNow").classList.toggle("on", !PT.at);
+  if(AR.fresh || (!PT.at && document.activeElement !== $("arSlider"))){ $("arSlider").value = mins; AR.fresh = false; }   // 2.8.5: opened at a sunrise, a sunset or a time from Plan, the dot starts there too (it sat in the middle)
+  $("arTime").textContent = arLab() ? AR.lab.nm + " " + AR.lab.t : fmtZ(when, PT.tz);   // "Sunset 4:31 PM" until the time is moved
+  $("arNow").classList.toggle("on", !PT.at); arNames();
+  // the strips at the top and the bar at the bottom: nothing is drawn behind the words, and the edge arrow stays between them
+  const kz = W / (arEl.getBoundingClientRect().width || W), boxes = ["arWhenM", "arLine", "arDown"].map(id => $(id).getBoundingClientRect()).filter(b => b.height > 0), topY = Math.max(62, ...boxes.map(b => b.bottom * kz)), botY = arEl.querySelector(".ar-bottom").getBoundingClientRect().top * kz;
   if(!AR.raw || AR.yawOff == null){
     $("arLine").textContent = ""; $("arLine").classList.remove("hit"); $("arDown").hidden = true;
-    $("arMsg").textContent = AR.camErr ? "No camera picture (" + AR.camErr + "), so the sky is drawn on a dark screen. Allow the camera for this site in your browser settings to see the live picture." + (AR.sensorMsg ? " " + AR.sensorMsg : "") : (AR.sensorMsg || (PT.state === "none" ? "This device has no compass the page can read, so the viewer cannot be lined up with the sky. Use the Pointer screen for the bearing and height." : (AR.raw && AR.wch != null ? "To set the compass, hold the phone upright for a moment, facing the horizon, as if taking a photo straight ahead." : "Waiting for the compass… move the phone in a figure of eight if nothing happens.")));
+    $("arMsg").textContent = AR.camErr ? "No camera picture (" + AR.camErr + "), so the sky is drawn on a dark screen. Allow the camera for this site in your browser settings to see the live picture." + (AR.sensorMsg ? " " + AR.sensorMsg : "") : (AR.sensorMsg || (PT.state === "none" ? "This device has no compass the page can read, so the viewer cannot be lined up with the sky. Close this for the direction and height." : (AR.raw && AR.wch != null ? "To set the compass, hold the phone upright for a moment, facing the horizon, as if taking a photo straight ahead." : "Waiting for the compass… move the phone in a figure of eight if nothing happens.")));
     return;
   }
   $("arMsg").textContent = AR.camErr ? "No camera picture (" + AR.camErr + "). The sky is drawn on a dark screen." : "";
@@ -6587,6 +6633,7 @@ function arFrame(){
   ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
   ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
   for(const h of AR.path.hrs){ const q = arProject(h.az, h.alt, B, W, H, f); if(q.z > 0.1 && q.x > 4 && q.x < W - 30 && q.y > 4 && q.y < H - 4){ ctx.fillStyle = warm; ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, 6.3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.shadowColor = "#000"; ctx.shadowBlur = 4; ctx.fillText(arHourLabel(h.t), q.x + 7, q.y + 4); ctx.shadowBlur = 0; } }
+  for(const b of boxes) ctx.clearRect(b.left * kz, b.top * kz, b.width * kz, b.height * kz);
   // the marker for the chosen time
   const T = bodyHorizontal(arBodyObj(), when, PT.lat, PT.lon), q = arProject(T.az, T.alt, B, W, H, f);
   const inView = q.z > 0.1 && q.x > 0 && q.x < W && q.y > 0 && q.y < H;
@@ -6600,18 +6647,19 @@ function arFrame(){
     ctx.fillText(nm + " · " + Math.round(T.az) + "° · " + Math.round(T.alt) + "°", q.x, q.y - 58); ctx.shadowBlur = 0;
   } else {
     // an arrow at the edge of the screen toward it
-    let vx = q.z > 0.02 ? q.vx / q.z : -q.vx, vy = q.z > 0.02 ? q.vy / q.z : -q.vy; if(Math.abs(vx) + Math.abs(vy) < 1e-6){ vx = 0; vy = 1; }
-    const ang = Math.atan2(-vy, vx), cx = W / 2, cy = H / 2, k = Math.min((W / 2 - 38) / Math.abs(Math.cos(ang) || 1e-6), (H / 2 - 130) / Math.abs(Math.sin(ang) || 1e-6));
+    let vx = q.vx, vy = q.vy;   // 2.8.5: right and up as the camera sees it, also when it is behind you (the arrow used to point the opposite way then)
+    if(Math.abs(vx) + Math.abs(vy) < 1e-6){ vx = 0; vy = 1; }
+    const ang = Math.atan2(-vy, vx), cx = W / 2, cy = H / 2, k = Math.min((W / 2 - 38) / Math.abs(Math.cos(ang) || 1e-6), Math.max(24, Math.sin(ang) < 0 ? H / 2 - topY - 26 : botY - H / 2 - 26) / Math.abs(Math.sin(ang) || 1e-6));
     const ex = cx + Math.cos(ang) * k, ey = cy + Math.sin(ang) * k;
     ctx.save(); ctx.translate(ex, ey); ctx.rotate(ang); ctx.fillStyle = warm; ctx.strokeStyle = "#000"; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-10, -14); ctx.lineTo(-4, 0); ctx.lineTo(-10, 14); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
     ctx.fillStyle = "#fff"; ctx.font = "600 13px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
-    ctx.fillText(nm, Math.max(24, Math.min(W - 24, ex - Math.cos(ang) * 30)), Math.max(150, Math.min(H - 150, ey - Math.sin(ang) * 30))); ctx.shadowBlur = 0;
+    ctx.fillText(nm, Math.max(24, Math.min(W - 24, ex - Math.cos(ang) * 30)), Math.max(topY + 18, Math.min(botY - 10, ey - Math.sin(ang) * 30))); ctx.shadowBlur = 0;
   }
   // crosshair and readout
   ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(W / 2, H / 2, 14, 0, 6.3); ctx.moveTo(W / 2 - 22, H / 2); ctx.lineTo(W / 2 - 8, H / 2); ctx.moveTo(W / 2 + 8, H / 2); ctx.lineTo(W / 2 + 22, H / 2); ctx.moveTo(W / 2, H / 2 - 22); ctx.lineTo(W / 2, H / 2 - 8); ctx.moveTo(W / 2, H / 2 + 8); ctx.lineTo(W / 2, H / 2 + 22); ctx.stroke();
   ctx.fillStyle = "#fff"; ctx.font = "600 15px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
-  ctx.fillText(Math.round(camAz) + "°", W / 2 + 26, H / 2 + 5); ctx.textAlign = "center"; ctx.fillText((camAlt < 0 ? "-" : "") + Math.abs(Math.round(camAlt)) + "°", W / 2, H / 2 + 44); ctx.shadowBlur = 0;
+  ctx.fillText(Math.round(camAz) + "°", W / 2 + 26, H / 2 + 5); ctx.textAlign = "center"; ctx.fillText((Math.round(camAlt) < 0 ? "-" : "") + Math.abs(Math.round(camAlt)) + "°", W / 2, H / 2 + 44); ctx.shadowBlur = 0;
   // the plain line
   // how far off, measured on the screen (so straight overhead a big compass difference is correctly a small one)
   const dm = arDir(T.az, T.alt), df = arDot(Bt.fwd, dm), dxs = Math.atan2(arDot(Bt.right, dm), df) * R2D, dys = Math.atan2(arDot(Bt.up, dm), df) * R2D, line = $("arLine");
@@ -6625,21 +6673,53 @@ function arFrame(){
   box.hidden = !dn;
   if(dn && AR.downShown !== dn){
     AR.downShown = dn; $("arDownH").textContent = dn.head; $("arDownT").textContent = dn.text;
-    $("arDownGo").hidden = !dn.at; $("arDownGo").textContent = "Show me at " + (AR.body === "moon" ? "moonrise" : "sunrise");
+    $("arDownGo").hidden = !dn.rise; $("arDownGo").textContent = "Show me at " + (AR.body === "moon" ? "moonrise" : "sunrise");
   }
   line.textContent = dn ? "" : msg;
   line.classList.toggle("hit", on && !dn);
 }
+// 2.8.5: tap Sun or Moon for Now, Rise and Set. Rise and Set are the next ones (from the time on Plan's bar when it was opened there).
+function arLab(){ return !!(AR.lab && AR.lab.at === PT.at && AR.lab.body === AR.body); }
+function arNames(){
+  for(const [id, w, nm] of [["arSun", "sun", "Sun"], ["arMoon", "moon", "Moon"]]){
+    const b = $(id), t = AR.body === w && arLab() ? AR.lab.nm : nm, sp = b.firstElementChild;
+    if(sp.textContent !== t) sp.textContent = t;
+    b.classList.toggle("on", AR.body === w);
+  }
+  if(!$("arWhenM").hidden) for(const b of $("arWhenM").children) b.classList.toggle("on", b.dataset.w === "now" ? !PT.at : arLab() && AR.lab.w === b.dataset.w);
+}
+function arNext(body, w){
+  try{
+    const o = body === "moon" ? Astronomy.Body.Moon : Astronomy.Body.Sun, from = new Date(PT.base || Date.now()), r = Astronomy.SearchRiseSet(o, new Astronomy.Observer(PT.lat, PT.lon, 0), w === "rise" ? 1 : -1, from, 3);
+    if(!r) return null;
+    let at = Math.floor(r.date.getTime() / 60000) * 60000;
+    if(w === "set") for(let i = 0; i < 20 && bodyHorizontal(o, new Date(at), PT.lat, PT.lon).alt < 0; i++) at -= 60000;   // the last minute its middle is still up
+    const days = Math.round((arDayStart(r.date) - arDayStart(new Date())) / 86400000), z = planZoneOk(PT.tz) ? { timeZone: PT.tz } : {};
+    const day = days === 0 ? "" : r.date.toLocaleDateString("en-US", Object.assign(days > 0 && days < 7 ? { weekday: "short" } : { month: "short", day: "numeric" }, z)) + " ";
+    return { body, w, at, nm: (body === "moon" ? "Moon" : "Sun") + w, t: fmtZ(r.date, PT.tz), day };
+  }catch(e){ return null; }
+}
+function arMenu(on){
+  const m = $("arWhenM"); m.hidden = !on;
+  $("arSun").setAttribute("aria-expanded", String(on && AR.body === "sun")); $("arMoon").setAttribute("aria-expanded", String(on && AR.body === "moon"));
+  if(!on) return;
+  AR.opts = { rise: arNext(AR.body, "rise"), set: arNext(AR.body, "set") };
+  for(const w of ["rise", "set"]){ const b = m.querySelector('[data-w="' + w + '"]'), o = AR.opts[w]; b.hidden = !o; if(o) b.querySelector("small").textContent = o.day + o.t; }
+  m.querySelector('[data-w="now"] small').textContent = fmtZ(new Date(), PT.tz);
+  arNames();
+}
+function arGo(o){ PT.at = o ? o.at : null; if(o) AR.lab = o; AR.fresh = true; arMenu(false); }   // fresh: the time bar's dot goes there too, also on another day
+function arBody(w){ const same = AR.body === w; AR.body = w; $("arSetNm2").textContent = w === "moon" ? "Moon" : "Sun"; arMenu(same ? $("arWhenM").hidden : true); arNames(); }
 function arOpen(){
   if(!window.Astronomy) return;
-  AR.body = PT.body; AR.basis = null; AR.corr = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; AR.path = null; AR.pathKey = ""; AR.camErr = ""; AR.sensorMsg = "";
+  AR.fresh = true; AR.body = PT.body; AR.lab = PT.cur && PT.cur.lab ? { body: PT.cur.body, at: PT.cur.at, nm: PT.cur.nm, t: PT.cur.t, w: /rise$/.test(PT.cur.nm) ? "rise" : "set" } : null; arMenu(false); AR.basis = null; AR.corr = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; AR.path = null; AR.pathKey = ""; AR.camErr = ""; AR.sensorMsg = "";
   PT.decl = magDeclination(PT.lat, PT.lon, new Date());
-  $("arSun").classList.toggle("on", AR.body === "sun"); $("arMoon").classList.toggle("on", AR.body === "moon"); $("arSetNm2").textContent = AR.body === "moon" ? "Moon" : "Sun";
+  $("arSetNm2").textContent = AR.body === "moon" ? "Moon" : "Sun";
   $("arNudge").value = AR.nudge; $("arNudgeV").textContent = (AR.nudge > 0 ? "+" : "") + AR.nudge + "°";
   $("arFov").value = AR.fov; $("arFovV").textContent = AR.fov + "°"; $("arAdj").hidden = true; $("arAdjB").classList.remove("on");
   arEl.classList.add("open"); AR.open = true;
   const D = window.DeviceOrientationEvent;
-  if(!D) AR.sensorMsg = "This device has no compass the page can read, so the viewer cannot be lined up with the sky. Use the Pointer screen for the bearing and height.";
+  if(!D) AR.sensorMsg = "This device has no compass the page can read, so the viewer cannot be lined up with the sky. Close this for the direction and height.";
   else if(!PT.listening) ptStart();
   if(PT.state === "denied") AR.sensorMsg = "The compass is turned off for this page. Allow Motion & Orientation for the site in your browser settings, then try again.";
   if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
@@ -6653,15 +6733,16 @@ function arClose(){
   AR.open = false; cancelAnimationFrame(AR.raf);
   if(AR.stream){ AR.stream.getTracks().forEach(t => t.stop()); AR.stream = null; }
   arVid.srcObject = null; arEl.classList.remove("open");
-  $("ptModeP").classList.add("on"); $("ptModeV").classList.remove("on");
+  PT.syncT = 0; ptDraw();   // back to what was picked, whatever the time bar was moved to
 }
-$("ptModeV").addEventListener("click", () => { $("ptModeV").classList.add("on"); $("ptModeP").classList.remove("on"); arOpen(); });
-$("ptModeP").addEventListener("click", () => { if(AR.open) arClose(); });
+$("ptModeV").addEventListener("click", arOpen);
 $("arX").addEventListener("click", arClose);
-$("arSun").addEventListener("click", () => { AR.body = "sun"; $("arSetNm2").textContent = "Sun"; $("arSun").classList.add("on"); $("arMoon").classList.remove("on"); });
-$("arMoon").addEventListener("click", () => { AR.body = "moon"; $("arSetNm2").textContent = "Moon"; $("arMoon").classList.add("on"); $("arSun").classList.remove("on"); });
-$("arNow").addEventListener("click", () => { PT.at = null; });
-$("arDownGo").addEventListener("click", () => { const d = AR.downShown; if(!d || !d.at || !AR.path) return; PT.at = d.at; $("arSlider").value = Math.max(0, Math.min(1439, Math.round((d.at - AR.path.d0) / 60000))); });
+$("arSun").addEventListener("click", () => arBody("sun"));
+$("arMoon").addEventListener("click", () => arBody("moon"));
+$("arWhenM").addEventListener("click", (e) => { const b = e.target.closest("button"); if(b) arGo(b.dataset.w === "now" ? null : AR.opts[b.dataset.w]); });
+arCv.addEventListener("click", () => arMenu(false));
+$("arNow").addEventListener("click", () => arGo(null));
+$("arDownGo").addEventListener("click", () => { const d = AR.downShown; if(!d || !d.rise) return; arGo({ body: AR.body, w: "rise", at: d.rise, nm: (AR.body === "moon" ? "Moon" : "Sun") + "rise", t: fmtZ(new Date(d.rise), PT.tz) }); });
 $("arSet").addEventListener("click", () => {
   if(!AR.last || !AR.basis) return;
   const dm = arDir(AR.last.az, AR.last.alt), Q = arTurn(AR.basis.fwd, dm);
@@ -6840,6 +6921,7 @@ async function unsubscribeFromPush() {
 }
 
 const notifBackdrop = $("notifBackdrop");
+document.addEventListener("keydown", e => { if(e.key === "Escape") notifBackdrop.classList.remove("open"); });   // 2.8.5: like the other pop-ups
 $("notifBtn").addEventListener("click", () => {
   const prefs = loadNotifPrefs();
   $("notifSunrise").checked = !!prefs.sunrise;
@@ -6931,7 +7013,9 @@ function renameSpot(i, name){
 let spotAll = false, spotNaming = false, spotDraft = "";
 function spotReset(){ spotEdit = -1; spotFull = false; spotAll = false; spotNaming = false; spotDraft = ""; }
 function placeRecents(cur){ const sp = loadSpots(); return recentsFor(cur).filter(x => !sp.some(y => spotSame(x, y))); }   // a saved spot is not listed twice
-function placesHtml(cur, onPlan){
+// 2.8.5: on a phone or tablet the keyboard would cover the saved and recent places, so it waits for a tap in the search box. With no places to show, or on a computer, the cursor goes straight to the box.
+function typeFirst(cur){ let touch = false; try{ touch = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); }catch(e){} return !touch || !(loadSpots().length || placeRecents(cur).length); }
+function placesHtml(cur){
   const esc = escH, spots = loadSpots(), list = placeRecents(cur);
   const hd = t => `<div class="modal-result mr-h">${t}</div>`;
   const nameRow = (v, lab) => `<div class="modal-result mr-row mr-edit"><input id="spotNameIn" type="text" maxlength="40" value="${esc(v)}" placeholder="Name this spot" autocomplete="off" enterkeyhint="done" aria-label="${lab}"><button type="button" class="mr-ok" data-spotok="1">Save</button><button type="button" data-spotno="1" aria-label="Cancel">✕</button></div>`;
@@ -6943,7 +7027,7 @@ function placesHtml(cur, onPlan){
     else h += `<div class="modal-result mr-row" data-spotsave="1" role="button" tabindex="0"><span class="mr-st" aria-hidden="true">☆</span><span class="mr-n">Save this spot</span></div>`;
   }
   if(spots.length){
-    const cut = onPlan && !spotAll && spots.length > 5 ? 5 : spots.length;
+    const cut = !spotAll && spots.length > 6 ? 5 : spots.length;
     h += hd("Saved spots") + spots.slice(0, cut).map((r, i) => i === spotEdit ? nameRow(spotDraft, "New name for " + esc(r.name))
       : `<div class="modal-result mr-row" data-spot="${i}"><span class="mr-st" aria-hidden="true">★</span><span class="mr-n" role="button" tabindex="0">${esc(r.name)}</span><button type="button" data-spotedit="${i}" aria-label="Rename ${esc(r.name)}">✎</button><button type="button" data-spotx="${i}" aria-label="Remove ${esc(r.name)}">✕</button></div>`).join("");
     if(cut < spots.length) h += `<div class="modal-result mr-row" data-spotall="1" role="button" tabindex="0"><span class="mr-n mr-all">Show all ${spots.length}</span></div>`;
@@ -6987,58 +7071,47 @@ function placesBind(box, cur, pick, redraw, named){
   if(inp){ inp.oninput = () => { spotDraft = inp.value; }; inp.focus({ preventScroll: false }); try{ if(inp.value && inp.value === spotDraft && spotEdit >= 0 && !inp.dataset.s){ inp.dataset.s = 1; inp.select(); } }catch(e){} }
 }
 function showRecentPlaces(){
-  const box = $("locResults"); box.innerHTML = placesHtml(state.loc, false);
-  placesBind(box, state.loc, r => { const loc = { name: r.name, lat: r.lat, lon: r.lon, tz: r.tz || undefined }; saveLoc(loc); backdrop.classList.remove("open"); boot(loc); }, () => { showRecentPlaces(); render(); });
+  const box = $("locResults"), cur = placeCur(), plan = placeOnPlan(), home = $("placeHome"); box.innerHTML = placesHtml(cur);
+  placesBind(box, cur, r => pickPlace({ name: r.name, lat: r.lat, lon: r.lon, tz: r.tz, keepTz: 1 }), () => { showRecentPlaces(); render(); },
+    n => { const p = state.plan; if(plan && p && p.loc.name !== MYLOC && isSpot(p.loc)) p.loc = Object.assign({}, p.loc, { name: n }); });   // on Plan a dropped pin takes the name you gave it
+  // About 2 km: a fresh "My location" lookup moves a little each time, and that is still the same place.
+  home.hidden = !(plan && state.loc && cur && (Math.abs(state.loc.lat - cur.lat) >= 0.02 || Math.abs(state.loc.lon - cur.lon) >= 0.02)); if(!home.hidden) home.textContent = "Back to " + state.loc.name;
 }
 // 2.5.28: results of a place search. With nothing found, a "Search more places" row looks on OpenStreetMap when tapped (or on Return).
 const escH = (t) => String(t).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
 let locEmptyQ = "";
 function showLocResults(results, q, afterOsm){
   const box = $("locResults"); box.onclick = box.onkeydown = null;
-  box.innerHTML = results.map(r =>
-    `<div class="modal-result" data-lat="${r.latitude}" data-lon="${r.longitude}" data-name="${escH(placeLabel(r))}">
-      ${escH(placeLabel(r))}${r.admin2 ? '<span style="display:block;font-size:12px;color:var(--slate);">' + escH(r.admin2) + '</span>' : ""}
-    </div>`
-  ).join("") || ('<div class="modal-result" style="cursor:default;color:var(--slate);white-space:normal;">No matches. Try adding the state or country (for example Raleigh, NC or Toronto, Canada), a nearby town, or coordinates like 35.77, -78.64.</div>'
-    + (afterOsm ? "" : '<div class="modal-result" style="cursor:default;color:var(--slate);white-space:normal;font-size:12px;">Tap <b>Search</b> (or press Return) to also look for parks, landmarks and trails.</div>'));
+  box.innerHTML = results.map(r => `<button type="button" class="plan-btn plan-res" data-lat="${r.latitude}" data-lon="${r.longitude}" data-tz="${escH(r.timezone || "")}" data-name="${escH(placeLabel(r))}">${escH(placeLabel(r))}${r.admin2 ? "<small>" + escH(r.admin2) + "</small>" : ""}</button>`).join("")
+    || ('<div class="pl-note">No matches. Try adding the state or country (for example Raleigh, NC or Toronto, Canada), a nearby town, or coordinates like 35.77, -78.64.</div>'
+    + (afterOsm ? "" : '<div class="pl-note" style="font-size:12px;">Tap <b>Search</b> (or press Return) to also look for parks, landmarks and trails.</div>'));
   locEmptyQ = (!results.length && !afterOsm) ? q : "";
-  box.querySelectorAll(".modal-result[data-lat]").forEach(el => {
-    el.addEventListener("click", () => {
-      const loc = { name: el.dataset.name, lat: parseFloat(el.dataset.lat), lon: parseFloat(el.dataset.lon) };
-      saveLoc(loc);
-      backdrop.classList.remove("open");
-      boot(loc);
-    });
-  });
+  bindHits(false);
+}
+function bindHits(coord){
+  $("locResults").querySelectorAll("[data-lat]").forEach(el => el.addEventListener("click", () => pickPlace({ name: el.dataset.name, lat: parseFloat(el.dataset.lat), lon: parseFloat(el.dataset.lon), tz: el.dataset.tz || null }, coord && /^-?\d/.test(el.dataset.name))));
 }
 async function runOsm(q){
-  $("locResults").innerHTML = '<div class="modal-result" style="cursor:default;color:var(--slate);">Searching more places…</div>';
+  placeNote("Searching more places…");
   try{
     const res = await osmSearch(q);
     if($("locInput").value.trim() !== q) return;
     showLocResults(res, q, true); shownQ = q;
-  }catch(err){ $("locResults").innerHTML = '<div class="modal-result" style="cursor:default;color:var(--rose)">Search didn\'t go through. Check your connection and try again.</div>'; }
+  }catch(err){ placeNote("Search didn't go through. Check your connection and try again.", true); }
 }
+$("locClear").addEventListener("click", () => { const q = $("locInput"); q.value = ""; q.dispatchEvent(new Event("input")); q.focus(); });
 $("locInput").addEventListener("input", (e) => {
   clearTimeout(searchTimeout); enterWanted = false;
   const q = e.target.value.trim();
   if(q.length < 2){ showRecentPlaces(); return; }
   const ll = parseLatLon(q);
-  if(!ll && isMapLink(q)){ $("locResults").innerHTML = `<div class="modal-result" style="cursor:default;color:var(--slate);white-space:normal;">${MAP_LINK_MSG}</div>`; return; }
+  if(!ll && isMapLink(q)){ placeNote(MAP_LINK_MSG); return; }
   if(ll){
     const nm = ll.lat.toFixed(4) + ", " + ll.lon.toFixed(4);
-    $("locResults").innerHTML = `<div class="modal-result" data-lat="${ll.lat}" data-lon="${ll.lon}" data-name="${nm}">Use these coordinates: ${nm}</div>`;
+    placeNote(""); $("locResults").innerHTML = `<button type="button" class="plan-btn plan-res" data-lat="${ll.lat}" data-lon="${ll.lon}" data-name="${nm}">Use these coordinates: ${nm}</button>`;
     shownQ = q;
-    nearName(ll.lat, ll.lon).then(nn => { const el = document.querySelector('#locResults .modal-result[data-lat]'); if(nn && el && +el.dataset.lat === ll.lat && +el.dataset.lon === ll.lon){ el.dataset.name = nn; el.textContent = "Use these coordinates: " + nm + " · " + nn; } });
-    document.querySelectorAll(".modal-result[data-lat]").forEach(el => {
-      el.addEventListener("click", () => {
-        const loc = { name: el.dataset.name, lat: parseFloat(el.dataset.lat), lon: parseFloat(el.dataset.lon) };
-        saveLoc(loc);
-        backdrop.classList.remove("open");
-        boot(loc);
-        if(/^-?\d/.test(loc.name)) upgradeCoordName(loc.lat, loc.lon, () => state.loc);
-      });
-    });
+    nearName(ll.lat, ll.lon).then(nn => { const el = document.querySelector('#locResults [data-lat]'); if(nn && el && +el.dataset.lat === ll.lat && +el.dataset.lon === ll.lon){ el.dataset.name = nn; el.textContent = "Use these coordinates: " + nm + " · " + nn; } });
+    bindHits(true);
     return;
   }
   searchTimeout = setTimeout(async () => {
@@ -7047,8 +7120,8 @@ $("locInput").addEventListener("input", (e) => {
       if($("locInput").value.trim() !== q) return;
       showLocResults(results, q, false);
       shownQ = q;
-      if(enterWanted){ enterWanted = false; const first = document.querySelector("#locResults .modal-result[data-lat]"); if(first) first.click(); else if(!results.length) runOsm(q); }
-    }catch(err){ enterWanted = false; $("locResults").innerHTML = '<div class="modal-result" style="cursor:default;color:var(--rose)">Search failed</div>'; }
+      if(enterWanted){ enterWanted = false; const first = document.querySelector("#locResults [data-lat]"); if(first) first.click(); else if(!results.length) runOsm(q); }
+    }catch(err){ enterWanted = false; placeNote("Search failed", true); }
   }, 350);
 });
 // 2.5.29: the Search button lists the matches (and looks on OpenStreetMap by itself when there are none), like the Search button in the Checklist
@@ -7057,13 +7130,14 @@ $("locGo").addEventListener("click", async () => {
   if(q.length < 2) return;
   clearTimeout(searchTimeout); enterWanted = false;
   if(parseLatLon(q) || isMapLink(q)){ $("locInput").dispatchEvent(new Event("input")); return; }
+  if(looksLikeCoords(q) && stripZip4(q) === q){ placeNote("That doesn't look like coordinates. Latitude is -90 to 90 and longitude is -180 to 180, for example 35.7672, -78.6631."); return; }
   $("locInput").blur();
-  $("locResults").innerHTML = '<div class="modal-result" style="cursor:default;color:var(--slate);">Searching…</div>';
+  placeNote("Searching…");
   try{
     const res = await geocode(q);
     if($("locInput").value.trim() !== q) return;
     if(res.length){ showLocResults(res, q, false); shownQ = q; } else runOsm(q);
-  }catch(err){ $("locResults").innerHTML = '<div class="modal-result" style="cursor:default;color:var(--rose)">Search failed</div>'; }
+  }catch(err){ placeNote("Search failed", true); }
 });
 // Return (Go) does what tapping the top result does; if the matches haven't arrived yet it waits for them.
 $("locInput").addEventListener("keydown", (e) => {
@@ -7071,32 +7145,26 @@ $("locInput").addEventListener("keydown", (e) => {
   e.preventDefault();
   const q = e.target.value.trim();
   if(q.length < 2) return;
-  const first = document.querySelector("#locResults .modal-result[data-lat]");
+  if(!parseLatLon(q) && looksLikeCoords(q) && stripZip4(q) === q){ clearTimeout(searchTimeout); placeNote("That doesn't look like coordinates. Latitude is -90 to 90 and longitude is -180 to 180, for example 35.7672, -78.6631."); return; }
+  const first = document.querySelector("#locResults [data-lat]");
   if(first && shownQ === q){ first.click(); return; }
   if(!first && shownQ === q && locEmptyQ === q){ runOsm(q); return; }
   enterWanted = true;
 });
 
 const GPS_ICON = '<svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>';
-const gpsLabel = () => (state.loc && state.loc.name === MYLOC) ? "Update my location" : "My location";
+const gpsLabel = () => ((placeCur() || {}).name === MYLOC) ? "Update my location" : "My location";
 const setGpsBtn = (txt) => { $("useGps").innerHTML = GPS_ICON + "<span></span>"; $("useGps").lastChild.textContent = txt; };
-$("locBtn").addEventListener("click", () => { setGpsBtn(gpsLabel()); });
 $("useGps").addEventListener("click", () => {
-  if(!navigator.geolocation){ alert("Location services aren't available in this browser."); return; }
-  setGpsBtn("Locating…");
+  if(!navigator.geolocation){ placeNote("Location services aren't available in this browser.", true); return; }
+  setGpsBtn("Locating…"); const n = ++pickSeq;
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const loc = { name: MYLOC, lat: pos.coords.latitude, lon: pos.coords.longitude };
-      saveLoc(loc);
-      backdrop.classList.remove("open");
-      setGpsBtn(gpsLabel());
-      boot(loc);
-    },
+    (pos) => { if(n !== pickSeq || !placesOpen()) return; setGpsBtn(gpsLabel()); pickPlace({ name: MYLOC, lat: pos.coords.latitude, lon: pos.coords.longitude }); },
     (err) => {
-      setGpsBtn(gpsLabel());
-      alert(err && err.code === 1 ? "Location is blocked for this site. Allow it in your browser settings, or search for a place instead."
+      if(n !== pickSeq || !placesOpen()) return; setGpsBtn(gpsLabel());
+      placeNote(err && err.code === 1 ? "Location is blocked for this site. Allow it in your browser settings, or search for a place instead."
         : err && err.code === 3 ? "Your location is taking too long to find. Try again, or search for a place instead."
-        : "Your location isn't available right now. Try again, or search for a place instead.");
+        : "Your location isn't available right now. Try again, or search for a place instead.", true);
     },
     { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 }
   );
@@ -7146,7 +7214,7 @@ function initLocation(){
     return;
   }
   // No saved location yet — ask for it up front instead of silently defaulting.
-  $("app").style.minHeight = ''; $("app").innerHTML = '<div class="loading">Requesting your location…</div>';
+  $("app").style.minHeight = ''; $("app").innerHTML = '<div class="loading">Requesting your location…</div>'; hoistTabs();
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       const loc = { name: MYLOC, lat: pos.coords.latitude, lon: pos.coords.longitude };
@@ -7248,7 +7316,7 @@ function applyBigText(on){
 // ---------- One-time "New" bar after an update (2.5.19) ----------
 // Shown once per NEW_ID on each device, never to a first-time visitor (nobody with no saved place). Change NEW_ID only for a release with something people would not find on their own.
 (function(){
-  const NEW_ID = "2.8.0", NEW_KEY = "ag_newseen";
+  const NEW_ID = "2.8.5", NEW_KEY = "ag_newseen";
   const help = document.querySelector('#setPanel a.set-link[href*="github.com"]');
   const base = help ? (help.getAttribute("href") || "").replace(/#.*$/, "") : "";
   const wl = document.getElementById("whatsNewLink"); if(wl && base) wl.href = base + "#whats-new";
@@ -7262,9 +7330,9 @@ function applyBigText(on){
   }
   const app = document.getElementById("app"); if(!app || !app.parentNode || !base) return;
   const bar = document.createElement("div"); bar.className = "newbar"; bar.setAttribute("role", "status");
-  bar.innerHTML = '<span><b>New in 2.8: See the light at a glance</b> \uD83C\uDF05 A bar shows golden hour, best light and blue hour. Tap it for all the times. <a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new</a></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
+  bar.innerHTML = '<span><b>New: Help inside the app.</b> Scores, planning, alerts and backups, all explained.<span class="nb-l"><a href="#" data-help="1">Open Help \u203a</a><a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new \u203a</a></span></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
   bar.querySelector(".nb-x").addEventListener("click", () => { bar.remove(); try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
-  bar.querySelector("a").addEventListener("click", () => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
+  bar.querySelectorAll("a").forEach(a => a.addEventListener("click", e => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(x){} if(a.dataset.help){ e.preventDefault(); document.getElementById("helpFoot").click(); } setTimeout(() => bar.remove(), 0); }));
   app.parentNode.insertBefore(bar, app);
 })();
 // ---------- Back up & restore (2.5.22b): saved plans, things in the way, home place and settings, as a code or a file ----------
@@ -7426,6 +7494,7 @@ function applyBigText(on){
     try{ sessionStorage.setItem("ag_restored_msg", done); }catch(e){}
     setTimeout(() => location.reload(), 900);
   };
+  g("bkClear").addEventListener("click", () => { g("bkText").value = ""; say(""); g("bkText").focus(); });
   g("bkRestore").addEventListener("click", () => { const t = g("bkText").value.trim(); if(!t){ say("Paste a backup code first, or choose a backup file.", true); return; } run(t); });
   g("bkFile").addEventListener("change", () => { const f = g("bkFile").files && g("bkFile").files[0]; if(!f) return; if(f.size > 3000000){ say("That file is too big to be an AfterGlow backup.", true); return; } const r = new FileReader(); r.onload = () => run(String(r.result || "")); r.onerror = () => say("Couldn't read that file.", true); r.readAsText(f); });
 })();
@@ -7443,6 +7512,39 @@ function applyBigText(on){
     setTimeout(() => { if(d.parentNode) d.remove(); }, 30000);
   };
   if(document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+})();
+// ---------- Help inside the app (2.8.5) ----------
+(function(){
+  const bd = document.getElementById("helpBackdrop"), box = bd.querySelector(".modal"), g = id => document.getElementById(id);
+  let y = 0;
+  const show = () => { const b = g("helpBack"); if(b) b.remove(); bd.classList.add("open"); }, hide = () => { y = box.scrollTop; bd.classList.remove("open"); };
+  const fresh = () => { bd.querySelectorAll("details").forEach(d => { d.open = d.classList.contains("hp-bak"); }); show(); box.scrollTop = 0; g("helpTitle").focus({ preventScroll: true }); };
+  g("helpLink").addEventListener("click", e => { e.stopPropagation(); g("setPanel").hidden = true; g("setBtn").setAttribute("aria-expanded", "false"); fresh(); });
+  g("helpFoot").addEventListener("click", e => { e.preventDefault(); fresh(); });
+  g("closeHelpModal").addEventListener("click", hide);
+  bd.addEventListener("click", e => { if(e.target === bd) hide(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && bd.classList.contains("open") && document.querySelectorAll(".modal-backdrop.open").length === 1) hide(); }, true);   // a pop-up on top of Help closes first
+  // Leave Help for a place in the app; a bar at the bottom comes back to the same answer
+  const leave = go => {
+    const view = state.view, sy = window.scrollY; hide(); go();
+    const b = document.createElement("div"); b.id = "helpBack"; b.innerHTML = '<button type="button">\u2190 Back to Help</button><button type="button" aria-label="Close this">\u2715</button>';
+    b.firstChild.onclick = () => { const at = y; g("setPanel").hidden = true; if(placesOpen()) closePlaces(); if(state.view !== view){ state.view = view; render(); } window.scrollTo(0, sy); show(); box.scrollTop = at; };
+    b.lastChild.onclick = () => b.remove(); document.body.appendChild(b);
+  };
+  const tab = (v, fold) => {
+    if(placesOpen()) closePlaces(); if(state.plan) state.plan.full = false; if(state.view !== v){ state.view = v; render(); } window.scrollTo(0, 0);
+    if(fold) setTimeout(() => { const d = document.querySelector('#app details[data-fold="' + fold + '"]'); if(!d) return; d.open = true; setTimeout(() => window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.scrollY - 190), behavior: "instant" }), 60); }, 350);
+  };
+  bd.addEventListener("click", e => {
+    const b = e.target.closest(".hp-go"); if(!b) return; const to = b.dataset.to;
+    if(to === "backup") g("backupLink").click();
+    else if(to === "alerts") g("notifBtn").click();
+    else if(to === "scores"){ const r = document.querySelector(".score-row[data-score]"); openScoreSheet(r ? Number(r.dataset.score) : null); }
+    else if(to === "settings") leave(() => { window.scrollTo(0, 0); setTimeout(() => { if(g("setPanel").hidden) g("setBtn").click(); }, 0); });
+    else if(to === "places") leave(() => { window.scrollTo(0, 0); if(!placesOpen()) openPlaces(); });
+    else leave(() => tab(to, b.dataset.foldTo));
+  });
+  document.addEventListener("click", e => { const b = g("helpBack"); if(b && e.target.closest && e.target.closest(".view-tab")) b.remove(); }, true);   // moved on by yourself
 })();
 // ---------- Settings panel (2.5.14d): units, larger text and theme, using the same code as the old header buttons ----------
 (function(){
@@ -7474,7 +7576,7 @@ function applyBigText(on){
   const fold = on => { ts.hidden = !on; tl.setAttribute("aria-expanded", on ? "true" : "false"); };
   tl.addEventListener("click", () => fold(ts.hidden));
   panel.querySelectorAll("[data-times]").forEach(b => b.addEventListener("click", () => { const o = timesPrefs(); o[b.dataset.times] = +b.dataset.v; try{ localStorage.setItem(TIMES_KEY, JSON.stringify(o)); }catch(e){} timesApply(); sync(); }));
-  document.addEventListener("click", e => { const m = e.target.closest && e.target.closest("#tlMore"); if(!m) return; window.scrollTo(0, 0); fold(true); busy = true; open(true); setTimeout(() => { busy = false; }, 0); });
+  document.addEventListener("click", e => { const m = e.target.closest && e.target.closest("#tlMore"); if(!m) return; window.scrollTo(0, 0); fold(true); busy = true; open(true); panel.scrollTop = Math.max(0, tl.offsetTop - 6); setTimeout(() => { busy = false; }, 0); });
   document.addEventListener("click", () => { if(!busy && !panel.hidden) open(false); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden){ open(false); btn.focus(); } });
 })();
@@ -7553,17 +7655,67 @@ function applyBigText(on){
   });
 })();
 </script>
+<button type="button" class="to-top" id="fabAll" tabindex="-1">Expand all</button>
 <button type="button" class="to-top" id="toTop" aria-label="Back to the top" tabindex="-1">↑ Top</button>
 <script>
 // 2.8.2: the Top button
 (function () {
   var b = document.getElementById('toTop'), t = 0; if (!b) return;
   function pos() { return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
-  function tick() { t = 0; var on = pos() > 60; b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1; }
+  var isClose = false;
+  // 2.8.5: while the open place list fills the screen and its own Close link has scrolled away, this button closes the list
+  function listOpen() {
+    if (!placesOpen() || (placeOnPlan() && state.plan.full)) return false;
+    var f = document.getElementById('placePanel'), l = document.querySelector('#locBtn .loc-change'); if (!f || !l) return false;
+    var r = f.getBoundingClientRect(), k = l.getBoundingClientRect(); if (!r.height || r.bottom < 120) return false;
+    var h = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2); return !(h && (h === l || l.contains(h)));
+  }
+  function tick() { t = 0; var on = pos() > 60, c = false; try { c = on && listOpen(); } catch (e) {} b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1;
+    if (c !== isClose) { isClose = c; b.textContent = c ? '✕ Close' : '↑ Top'; b.setAttribute('aria-label', c ? 'Close the place list and go back to the top' : 'Back to the top'); } }
   function soon() { if (!t) t = requestAnimationFrame(tick); }
   window.addEventListener('scroll', soon, { passive: true }); ['resize', 'load', 'pageshow'].forEach(function (e) { window.addEventListener(e, soon); });
   setInterval(tick, 500);   // the page can get shorter without a scroll, as when a card closes
-  b.addEventListener('click', function () { var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; b.blur(); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
+  b.addEventListener('click', function () { var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; b.blur(); if (isClose) { closePlaces(); document.getElementById('locBtn').focus({ preventScroll: true }); tick(); } window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
+})();
+// 2.8.5: Expand all / Collapse all at the bottom left, across from Top, once the page's own link has scrolled away. It taps that link and keeps the card you were looking at in place.
+(function () {
+  var b = document.getElementById('fabAll'), t = 0; if (!b) return;
+  function pos() { return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
+  function link() { var l = document.querySelector('#app [data-foldall]'); return l && l.offsetParent !== null ? l : null; }
+  function items(l) { return l.dataset.foldall === 'today' ? [].slice.call(document.querySelectorAll('#app [data-hero="why"], #app [data-hero="times"], #app details[data-fold]')) : [].slice.call(document.querySelectorAll('#app details.plan-fold')); }
+  function cover() { var d = document.querySelector('.day-dock, .plan-dock'), r = d && d.getBoundingClientRect(); return r && r.top < 90 && r.bottom > 0 ? r.bottom : 0; }
+  function placeListUp() { return document.getElementById('toTop').textContent.indexOf('Close') >= 0; }
+  function tick() {
+    t = 0; var on = false;
+    try {
+      var l = pos() > 60 && !placeListUp() ? link() : null, it = l ? items(l) : [], c = cover();
+      on = it.length > 1 && l.getBoundingClientRect().bottom <= c + 2 && it[it.length - 1].getBoundingClientRect().bottom > c + 40;
+      if (on && b.textContent !== l.textContent) b.textContent = l.textContent;
+    } catch (e) {}
+    b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1;
+  }
+  function soon() { if (!t) t = requestAnimationFrame(tick); }
+  b.addEventListener('click', function () {
+    var l = link(); if (!l) return; var c = cover(), a = items(l).filter(function (x) { return x.getBoundingClientRect().bottom > c + 4; })[0], y = a ? a.getBoundingClientRect().top : 0;
+    l.click(); b.blur();
+    function hold() { if (!a || !a.isConnected) return; var r = a.getBoundingClientRect(), d = r.top - y; if (r.bottom - d < cover() + 40) d = r.top - cover() - 8; if (Math.abs(d) > 1) window.scrollTo(0, pos() + d); }   // a long open card that closed goes to the top of the view
+    hold(); requestAnimationFrame(function () { hold(); requestAnimationFrame(function () { hold(); tick(); }); });
+  });
+  window.addEventListener('scroll', soon, { passive: true }); ['resize', 'load', 'pageshow'].forEach(function (e) { window.addEventListener(e, soon); });
+  setInterval(tick, 500);
+})();
+// 2.8.5: every one-line text box, and the notes boxes, get an x at the right end while there is something in them. It is drawn in the box itself, so no layout changes. Search and paste boxes have their own button.
+(function () {
+  var SEL = 'input[type=text], input:not([type]), textarea', Z = 40;
+  function mark(root) { [].slice.call((root || document).querySelectorAll(SEL)).forEach(function (i) { if (i.classList.contains('xt') || i.readOnly || i.closest('.cx')) return; if (!i.placeholder) i.placeholder = ' '; i.classList.add('xt'); }); }
+  function onX(e) { var i = e.target; if (!i || !i.classList || !i.classList.contains('xt') || !i.value || i.disabled) return null; var r = i.getBoundingClientRect(); return e.clientX > r.right - Z && e.clientX <= r.right && (i.tagName !== 'TEXTAREA' || e.clientY < r.top + Z) ? i : null; }
+  mark(); new MutationObserver(function () { mark(); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) {
+    var i = onX(e); if (!i) return; e.preventDefault(); e.stopPropagation();
+    if (i.tagName === 'TEXTAREA' && i.value.trim().length > 12 && !confirm('Clear this text?')) return;
+    i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); if (i.isConnected) i.dispatchEvent(new Event('change', { bubbles: true })); if (i.isConnected) i.focus();
+  }, true);
+  document.addEventListener('mousemove', function (e) { var i = e.target; if (i && i.classList && i.classList.contains('xt')) i.style.cursor = onX(e) ? 'pointer' : ''; }, { passive: true });
 })();
 </script>
 </body>
