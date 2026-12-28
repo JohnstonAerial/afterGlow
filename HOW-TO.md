@@ -131,7 +131,7 @@ Tap the **three dots** at the top right, next to the bell. The menu has **Help**
 The rest of the menu:
 
 - **Back up & restore** keeps your saved plans, saved spots, things in the way, home place, units, text size, theme and your choices for Today safe. **Copy code** puts a backup code on your clipboard, **Save file** keeps a .json file (on a phone it opens the share sheet, so you can choose **Save to Files**, AirDrop or email), and on computers **Share…** sends the code. To restore, paste the code and tap **Restore from code**, or tap **Restore from file…**. Restoring adds plans and things in the way to what is already there and brings back your home place and settings. A banner reminds you to back up after you save or change a plan or a thing in the way; tap **Back up now**, or ✕ to dismiss it until the next change.
-- **Help** opens answers inside the app: the score, places, planning, alerts, backups and more. Most have a link that opens the right page, and **Back to Help** brings you back. **What's new** opens the list of recent changes, and **About this app** has the version, how the score works, and privacy.
+- **Help** opens answers inside the app: the score, places, planning, alerts, backups and more. Most have a link that opens the right page, and **Back to Help** brings you back. **What's new** is a short list of recent changes, newest first, and **About this app** has the version, how the score works, and privacy.
 
 Afterglow remembers your choices in that browser or installed app. Each one keeps its own settings, so if you use Afterglow in Safari and from your Home Screen, set them in both.
 

@@ -24,6 +24,9 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.8.8**
+- **What’s new opens in the app,** from the menu and from the New bar: a short list, newest first. Scoring unchanged.
+
 **2.8.7**
 - **About this app** now has **Guide only** and a list of where the information comes from, with links. Scoring unchanged.
 
