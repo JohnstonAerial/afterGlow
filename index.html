@@ -1,4 +1,4 @@
-<!-- Afterglow v2.8.5 -->
+<!-- Afterglow v2.8.6 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,12 +141,6 @@ timesApply();
   .tl-more{ display:none; width:100%; min-height:40px; padding:8px 0; background:none; border:0; font:inherit; font-size:13px; color: rgba(245,230,211,0.78); text-align:left; cursor:pointer; }
   .tl-more u{ text-underline-offset:2px; }
   html.t-no-gb .tl-more, html.t-no-best .tl-more, html.t-no-na .tl-more{ display:block; }
-  .set-sub{ padding: 0 0 4px 12px; border-bottom:1px solid var(--line); }
-  .set-sub[hidden]{ display:none; }
-  .set-sub .set-row{ border-bottom:0; padding: 8px 0; }
-  .set-sub .set-k{ font-size:14px; min-width:0; }
-  .set-sub .set-seg{ flex:none; }
-  #timesLink[aria-expanded="true"] span{ transform: rotate(90deg); }
   .tl-row.tap{ cursor:pointer; }
   .tl-row.tap .score-info{ width:16px; height:16px; line-height:15px; font-size:10px; margin-left:5px; vertical-align:1px; }
   .tier-note{ font-size:12px; color: var(--slate); margin:10px 0 2px; }
@@ -319,7 +313,6 @@ timesApply();
   .rate-send{ margin-top:10px; width:100%; padding:11px 0; border-radius:999px; border:1px solid var(--gold); background:transparent; color: var(--gold); font:600 14px system-ui,sans-serif; cursor:pointer; }
   .rate-send:disabled{ border-color: var(--line); color: var(--slate); cursor:default; }
   .rate-setlink{ background:none; border:0; padding:0; font:inherit; color: inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
-  .set-done{ display:block; width:100%; margin-top:12px; padding:12px 0; border-radius:12px; border:1px solid var(--gold); background:transparent; color: var(--gold); font:600 15px system-ui,sans-serif; cursor:pointer; }
   .set-cap{ font-size:12px; line-height:1.4; color: var(--slate); padding: 0 0 10px; }
   .rate-fine{ margin-top:8px; font-size:12px; line-height:1.4; color: var(--slate); }
   details.rc-card > summary{ list-style:none; cursor:pointer; position:relative; padding-right:26px; }
@@ -866,10 +859,19 @@ timesApply();
   .newbar a{ color:inherit; text-decoration:underline; white-space:nowrap; }
   .newbar .nb-l{ display:flex; flex-wrap:wrap; gap:0 22px; } .newbar .nb-l a{ display:inline-flex; align-items:center; min-height:40px; color:var(--gold); font-weight:600; text-decoration:none; }
   .newbar .nb-x{ margin-left:auto; flex:none; background:none; border:0; color:var(--slate); font-size:20px; line-height:1; padding:0 4px; cursor:pointer; }
-  .set-link{ display:flex; justify-content:space-between; align-items:center; padding: 12px 0; border-bottom:1px solid var(--line); color: var(--sand); text-decoration:none; font-size:15px; }
-  .set-link:last-child{ border-bottom:0; }
-  .set-link span{ color: var(--slate); }
-  button.set-link{ width:100%; background:none; border:0; border-bottom:1px solid var(--line); font-family:inherit; cursor:pointer; text-align:left; }   /* 2.5.22b */
+  /* 2.8.6: the menu, and Settings and About as pages in place of the forecast */
+  .set-panel.menu{ width:max-content; min-width:240px; padding:3px 18px; border-radius:18px; }
+  .mn-i{ display:flex; align-items:center; gap:15px; width:100%; min-height:52px; padding:4px 0; border:0; border-bottom:1px solid var(--line); background:none; color:var(--sand); font:inherit; font-size:16.5px; line-height:1.25; text-align:left; text-decoration:none; white-space:nowrap; cursor:pointer; }
+  .mn-i:last-child{ border-bottom:0; } .mn-i svg, .mn-i img{ flex:none; width:26px; height:26px; margin:0; } .mn-i:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; border-radius:8px; }
+  html.sp-on #app{ height:0; overflow:hidden; visibility:hidden; }   /* kept at its width, so the map is as it was on Back */
+  html.sp-on .newbar, html.sp-on .bk-banner, html.sp-on #placePanel, html.sp-on footer, html.sp-on #fabAll, html.sp-on #fabMore, html.sp-on #fabOth{ display:none !important; }
+  #setPage{ max-width:620px; margin:0 auto; padding:2px 0 40px; } .sp-back{ display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:0 14px 0 0; border:0; background:none; color:var(--gold); font:inherit; font-size:16px; cursor:pointer; } .sp-back span{ font-size:24px; line-height:1; margin-top:-4px; }
+  #setPage h2{ margin:4px 0 4px; font-family:inherit; font-size:25px; font-weight:700; color:var(--sand); outline:none; } #setPage h3{ margin:18px 4px 8px; font-size:14px; font-weight:600; color:var(--slate); scroll-margin-top:20px; } #spAbout details{ scroll-margin-top:12px; } #setPage .hp-c{ padding:0 16px; border-radius:16px; background:var(--panel); }
+  .sp-c{ padding:2px 16px; border:1px solid var(--line); border-radius:16px; background:var(--panel); } .sp-c + .sp-c{ margin-top:14px; } .sp-c .set-row{ min-height:58px; padding:8px 0; } .sp-c .set-row:last-child, .sp-c .set-row.nb{ border-bottom:0; } .sp-c .set-seg{ flex:none; } .sp-c .set-seg button{ min-height:38px; }
+  .sp-c .set-cap{ margin:-4px 0 0; padding:0 0 14px; font-size:13px; line-height:1.45; } .sp-c .set-cap + .set-row{ border-top:1px solid var(--line); }
+  .sp-ab{ margin-top:14px; padding:16px; } .sp-ab p{ margin:12px 0 0; font-size:15px; line-height:1.5; color:var(--slate); } .sp-top{ display:flex; align-items:center; gap:14px; color:var(--sand); font-size:18px; } .sp-top svg{ width:46px; height:46px; flex:none; } .sp-top span{ display:block; font-size:14px; color:var(--slate); }
+  @media (max-width:360px){ .sp-c{ padding-left:13px; padding-right:13px; } .sp-c .set-row{ gap:8px; } .sp-c .set-seg button{ padding:7px 8px; } }
+  @media print{ #setPage{ display:none; } }
   .bk-ta{ width:100%; min-height:84px; background:var(--card); border:1px solid var(--line); color:var(--sand); border-radius:12px; padding:9px 12px; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0 8px; resize:vertical; }
   .bk-row{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
   .bk-row button, .bk-file{ background:var(--card); border:1px solid var(--line); color:var(--sand); border-radius:12px; padding:9px 12px; font-size:14px; font-family:inherit; cursor:pointer; }
@@ -945,9 +947,7 @@ timesApply();
   html[data-theme="light"] .plan-date{ color-scheme: only light; }
   /* 2.8.0: at every size. Settings scrolls inside itself when the screen is short, with Done always in view */
   .set-panel{ max-height:calc(100vh - 126px); max-height:calc(100dvh - 126px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y:auto; overscroll-behavior:contain; }
-  .set-panel .set-done{ position:sticky; bottom:6px; margin-top:20px; background:var(--panel); z-index:1; box-shadow:0 0 0 8px var(--panel); }
-  .set-panel .set-done::before{ content:""; position:absolute; left:-8px; right:-8px; top:-34px; height:26px; background:linear-gradient(transparent, var(--panel)); pointer-events:none; }
-  /* 2.8.0: tablets and computers */
+  /* 2.8.0q: tablets and computers */
   @media (min-width:721px){
     /* the pinned day and time bars run the full width of the screen, as they do on a phone, instead of ending in mid-air */
     .wrap{ overflow-x:visible; } body{ overflow-x:clip; }
@@ -1025,6 +1025,10 @@ timesApply();
   html.map-full .to-top, html.pop-on .to-top, body:has(#restoredMsg) .to-top{ opacity:0; pointer-events:none; }
   #fabAll{ right:auto; left:calc(10px + env(safe-area-inset-left, 0px)); }
   .to-top{ box-sizing:border-box; min-width:9em; text-align:center; white-space:nowrap; }   /* 2.8.5: the two floating buttons match, and keep their size when the words change */
+  /* the small arrow beside Collapse all, when only some are open: it holds the other choice */
+  #fabAll.sp { min-width: 0; border-right: 0; border-radius: 999px 0 0 999px; }
+  #fabMore { right: auto; min-width: 42px; padding-left: 0; padding-right: 2px; border-left: 1px solid rgba(0,0,0,0.3); border-radius: 0 999px 999px 0; } #fabMore::after { content: ""; position: absolute; inset: -8px -6px -8px 0; }
+  #fabOth { right: auto; left: calc(10px + env(safe-area-inset-left, 0px)); padding-top: 11px; padding-bottom: 11px; transform: translateY(calc(-100% - 8px)); }
   @media print{ .to-top{ display:none; } }
 </style>
 <!-- Leaflet (free, keyless map tiles for the Plan tab's sun-direction view) is no longer loaded here: since 2.4.9m loadLeaflet() fetches it
@@ -1038,26 +1042,16 @@ timesApply();
     <div class="brand">After<em>glow</em><span class="tagline">Know the sky. Plan the light.</span></div>
     <div class="header-actions">
       <button id="notifBtn" title="Notifications" aria-label="Notifications">🔔</button>
-      <button id="setBtn" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.6" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.6" fill="currentColor" stroke="none"/></svg></button>
-      <div id="setPanel" class="set-panel" role="dialog" aria-label="Settings" hidden>
-        <!-- 2.8.5: Help first, in the same order as the checklist app's menu -->
-        <button type="button" class="set-link" id="helpLink" aria-haspopup="dialog">Help <span aria-hidden="true">›</span></button>
-        <a class="set-link" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener" aria-label="What’s new (opens the README in a new tab)">What’s new <span aria-hidden="true">›</span></a>
-        <button type="button" class="set-link" id="backupLink" aria-haspopup="dialog">Back up &amp; restore <span aria-hidden="true">›</span></button>
-        <div class="set-row"><span class="set-k">Units</span><div class="set-seg" role="group" aria-label="Units"><button type="button" data-unit="mi">mi</button><button type="button" data-unit="km">km</button></div></div>
-        <div class="set-row"><span class="set-k">Text size</span><div class="set-seg" role="group" aria-label="Text size"><button type="button" data-bigtext="0">Normal</button><button type="button" data-bigtext="1">Large</button></div></div>
-        <div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
-        <div class="set-row"><span class="set-k">Sky rating card</span><div class="set-seg" role="group" aria-label="Sky rating card"><button type="button" data-rate="show">Show</button><button type="button" data-rate="hide">Hide</button></div></div>
-        <div class="set-cap">Show or hide the How was the sky? card on Today, for every sunrise and sunset.</div>
-        <button type="button" class="set-link" id="timesLink" aria-expanded="false" aria-controls="timesSub">Times on Today <span aria-hidden="true">›</span></button>
-        <div class="set-sub" id="timesSub" hidden>
-          <div class="set-row"><span class="set-k">Golden and blue hour</span><div class="set-seg" role="group" aria-label="Golden and blue hour"><button type="button" data-times="gb" data-v="1">On</button><button type="button" data-times="gb" data-v="0">Off</button></div></div>
-          <div class="set-row"><span class="set-k">Best light</span><div class="set-seg" role="group" aria-label="Best light"><button type="button" data-times="best" data-v="1">On</button><button type="button" data-times="best" data-v="0">Off</button></div></div>
-          <div class="set-row"><span class="set-k">Nautical and astronomical</span><div class="set-seg" role="group" aria-label="Nautical and astronomical"><button type="button" data-times="na" data-v="1">On</button><button type="button" data-times="na" data-v="0">Off</button></div></div>
-          <div class="set-cap">For the All times list. Sunrise, sunset and the scored time always show; first and last light are the ends of blue hour.</div>
-        </div>
-        <a class="set-link" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)">☕ Buy me a coffee <span aria-hidden="true">›</span></a>
-        <button type="button" class="set-done" id="setDone">Done</button>
+      <button id="setBtn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel"><svg width="20" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19.5" cy="12" r="2.4"/></svg></button>
+      <!-- 2.8.6: a short menu, like the checklist app's; the switches moved to the Settings page (#setPage) -->
+      <div id="setPanel" class="set-panel menu" hidden>
+        <button type="button" class="mn-i" id="helpLink"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#F5B83D"></circle><path d="M8.6 9.3a3.5 3.5 0 1 1 5.2 3c-1 .6-1.6 1.2-1.6 2.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"></path><circle cx="12.2" cy="17.9" r="1.4" fill="#fff"></circle></svg><span>Help</span></button>
+        <a class="mn-i" id="whatsNewLink" href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l2.1 5.9L19 11l-5.9 2.1L11 19l-2.1-5.9L3 11l5.9-2.1z" fill="#F5B83D"></path><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#6db3f2"></path></svg><span>What’s new</span></a>
+        <button type="button" class="mn-i" id="backupLink"><svg class="wind-ico bak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h13.2l3.3 3.3V19.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 4 3.5z" fill="#334155"></path><rect x="7" y="3.5" width="9" height="5.6" rx=".8" fill="#d1d5db"></rect><rect x="12.8" y="4.6" width="2" height="3.4" rx=".4" fill="#4b5563"></rect><rect x="6.5" y="12.2" width="11" height="8.8" rx="1" fill="#f4f1ea"></rect><line x1="8.5" y1="15" x2="15.5" y2="15" stroke="#9ca3af" stroke-width="1.2" stroke-linecap="round"></line><line x1="8.5" y1="17.8" x2="13.5" y2="17.8" stroke="#9ca3af" stroke-width="1.2" stroke-linecap="round"></line></svg><span>Back up &amp; restore</span></button>
+        <button type="button" class="mn-i" id="settingsLink"><svg viewBox="0 0 24 24" fill="none" stroke="#5b7fd6" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><g fill="#E8B04A" stroke="none"><circle cx="15" cy="6" r="3"/><circle cx="9" cy="12" r="3"/><circle cx="17" cy="18" r="3"/></g></svg><span>Settings</span></button>
+        <a class="mn-i" id="feedLink" href="mailto:info@JohnstonAerial.com?subject=Afterglow%20feedback"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.2" fill="#fff" stroke="#394a63" stroke-width="2"></rect><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#2f80ed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Send feedback</span></a>
+        <a class="mn-i" id="coffeeLink" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"></path><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"></path><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg><span>Buy me a coffee</span></a>
+        <button type="button" class="mn-i" id="aboutLink"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="abClip"><rect width="100" height="68"/></clipPath></defs><rect x="3" y="3" width="94" height="94" rx="20" fill="#1B1F3B" stroke="#8b93b5" stroke-width="5"/><circle cx="50" cy="80" r="28" fill="#F2B84B" clip-path="url(#abClip)"/><circle cx="32" cy="32" r="13" fill="#F5E6D3"/><circle cx="38" cy="28" r="13" fill="#1B1F3B"/></svg><span>About this app</span></button>
       </div>
       <div class="hdr-legacy" hidden>
         <button id="unitBtn" title="Units" aria-label="Units">mi</button>
@@ -1085,6 +1079,35 @@ timesApply();
     <div id="locResults"></div>
     <button type="button" class="plan-btn plan-res" id="placeHome" hidden></button>
   </div>
+  <div id="setPage" hidden>
+    <button type="button" class="sp-back"><span aria-hidden="true">‹</span> Back</button>
+    <div id="spSet"><h2 tabindex="-1">Settings</h2>
+      <h3>Display</h3>
+      <div class="sp-c"><div class="set-row"><span class="set-k">Units</span><div class="set-seg" role="group" aria-label="Units"><button type="button" data-unit="mi">mi</button><button type="button" data-unit="km">km</button></div></div><div class="set-row"><span class="set-k">Text size</span><div class="set-seg" role="group" aria-label="Text size"><button type="button" data-bigtext="0">Normal</button><button type="button" data-bigtext="1">Large</button></div></div><div class="set-row"><span class="set-k">Theme</span><div class="set-seg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div></div>
+      <h3 id="spToday">On Today</h3>
+      <div class="sp-c"><div class="set-row nb"><span class="set-k">Sky rating card</span><div class="set-seg" role="group" aria-label="Sky rating card"><button type="button" data-rate="show">Show</button><button type="button" data-rate="hide">Hide</button></div></div><div class="set-cap">The How was the sky? card, for every sunrise and sunset.</div>
+        <div class="set-row"><span class="set-k">Golden and blue hour</span><div class="set-seg" role="group" aria-label="Golden and blue hour"><button type="button" data-times="gb" data-v="1">On</button><button type="button" data-times="gb" data-v="0">Off</button></div></div><div class="set-row"><span class="set-k">Best light</span><div class="set-seg" role="group" aria-label="Best light"><button type="button" data-times="best" data-v="1">On</button><button type="button" data-times="best" data-v="0">Off</button></div></div><div class="set-row nb"><span class="set-k">Nautical and astronomical</span><div class="set-seg" role="group" aria-label="Nautical and astronomical"><button type="button" data-times="na" data-v="1">On</button><button type="button" data-times="na" data-v="0">Off</button></div></div><div class="set-cap">For the All times list. Sunrise, sunset and the scored time always show; first and last light are the ends of blue hour.</div></div>
+    </div>
+    <div id="spAbout" hidden><h2 tabindex="-1">About this app</h2>
+      <div class="sp-c sp-ab"><div class="sp-top"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="abClip2"><rect width="100" height="68"/></clipPath></defs><rect x="3" y="3" width="94" height="94" rx="20" fill="#1B1F3B" stroke="#8b93b5" stroke-width="5"/><circle cx="50" cy="80" r="28" fill="#F2B84B" clip-path="url(#abClip2)"/><circle cx="32" cy="32" r="13" fill="#F5E6D3"/><circle cx="38" cy="28" r="13" fill="#1B1F3B"/></svg><div><b>Afterglow</b><span id="spVer"></span></div></div>
+        <p>A sunrise and sunset forecast and planning app for photographers and drone pilots. Made by Johnston Aerial. Free to use, no account, and open source.</p>
+        <p>Forecasts are a guide, so check the sky yourself. Weather comes from Open-Meteo, and Moon times from Astronomy Engine.</p></div>
+      <h3>Good to know</h3>
+      <div class="hp-c">
+        <details id="spScore"><summary>How the score works</summary>
+          <p>The score runs from 0 to 100. It says how much color the sky is likely to have, not whether the weather is nice.</p>
+          <ul><li><b>High cloud</b> helps most, because it catches the color. About 30 to 60% is the best range.</li><li><b>Mid and low cloud</b> mostly get in the way.</li><li><b>Toward the Sun:</b> the app also checks the cloud about 110 miles away, where the low Sun shines in from. It can be clear above you and still be blocked out there.</li><li><b>The last 3 hours:</b> on Today, airport reports and a satellite picture start to move the score as the time gets closer.</li></ul>
+          <p>For one sunrise or sunset, open <b>Sky breakdown</b> on <b>Today</b>, then <b>How this is scored</b>.</p>
+          <button type="button" class="hp-go" id="spTiers">See the five words ›</button></details>
+        <details id="spPriv"><summary>Privacy</summary>
+          <p>There is no account and there are no ads.</p>
+          <ul><li><b>Stays on your device:</b> your saved spots, plans, things in the way and settings.</li><li><b>Forecast:</b> your location goes to the weather services to get the forecast.</li><li><b>Search:</b> the words or ZIP code you type go to a place search service.</li><li><b>Map:</b> the map service sees roughly which area you are looking at.</li><li><b>Reality check:</b> a few points toward the Sun, rounded to about 1 km, are used to find airport reports. They are not stored.</li><li><b>Rating the sky:</b> nothing goes until you tap <b>Send my rating</b>. Then your rating, your note, what the app showed and your place, rounded to about 1 km, are stored. No name is sent.</li><li><b>Alerts:</b> if you turn them on, your location, your choices and your phone’s alert address are stored so alerts can be sent. They are removed when you turn alerts off.</li><li><b>Camera:</b> the picture stays on your screen. It is never saved or sent.</li><li><b>Visits:</b> the public website counts visits, with rough details like country and type of device. No cookies and no personal information.</li></ul>
+          </details>
+      </div>
+      <h3>More</h3>
+      <div class="sp-c hp-l"><a id="spChk" href="https://checklist.johnstonaerial.com/" target="_blank" rel="noopener">Drone Preflight Checklist, also free</a><a id="spSrc" href="https://github.com/JohnstonAerial/afterGlow" target="_blank" rel="noopener">Source code on GitHub</a></div>
+    </div>
+  </div>
   <div id="app"><div class="loading">Reading the sky…</div></div>
 
   <footer>
@@ -1092,11 +1115,11 @@ timesApply();
     <p>Forecasts are a guide, so check the sky yourself.<br><span class="nw">Forecasts via Open&#8209;Meteo</span><br><span class="nw">Moon times by Astronomy Engine</span></p>
     <div class="foot-links">
     <a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" id="helpFoot">How to use Afterglow</a>
-    <a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, scoring &amp; privacy</a>
+    <a href="#" id="aboutFoot">About, scoring &amp; privacy</a>
     <span class="foot-also">Also from Johnston Aerial:</span><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
     </div>
     <p><a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a <span style="white-space:nowrap">coffee<svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></span></a> if you enjoy using Afterglow.</p>
-    <span class="version">v2.8.5</span>
+    <span class="version">v2.8.6</span>
   </footer>
 </div>
 
@@ -1121,6 +1144,7 @@ timesApply();
       <details><summary>How do I check another place?</summary><p>Tap the place name at the top. Type a town, a ZIP code, a park or coordinates, or paste a full map link. On <b>Plan</b> it moves only the plan, so your forecast stays where it was.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
       <details><summary>How do I save a spot?</summary><p>Tap the place name, then <b>Save this spot</b>, or tap the star beside a recent place. You can keep ten. Tap the pencil to rename one. Once you have saved a spot, <b>Compare my spots</b> on <b>Today</b> ranks them for you.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
       <details><summary>Which day looks best?</summary><p><b>Outlook</b> lists the next 10 days of sunrises and sunsets with their scores. Tap one to open it. The last three days have a dashed outline because they are less certain.</p><button type="button" class="hp-go" data-to="outlook">Open Outlook ›</button></details>
+      <details><summary>Can I open or close all the cards at once?</summary><p>Yes, on <b>Today</b> and <b>Plan</b>. <b>Expand all</b> opens every card. When you have scrolled down and a card is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
     </div>
     <h4>Planning a shoot</h4><div class="hp-c">
       <details><summary>What is Plan for?</summary><p>It shows where the Sun and Moon will be from any spot, on any date, even years ahead. Drag the time slider and the lines on the map move. Tap the map to set where you will stand and what you want to shoot.</p><button type="button" class="hp-go" data-to="plan">Open Plan ›</button></details>
@@ -1134,10 +1158,10 @@ timesApply();
       <details><summary>How do I put it on my Home Screen?</summary><p>On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Install app</b> or <b>Add to Home screen</b>. On a Mac, use <b>Share</b>, then <b>Add to Dock</b> in Safari. The icon keeps its own copy of your plans and spots, so back up in the browser first and restore in the icon.</p></details>
       <details><summary>Why am I not getting alerts?</summary><p>Check four things. Afterglow was opened from its icon when you turned them on. You tapped <b>Save</b>. Your phone’s own settings allow notifications from Afterglow. And <b>Only if the forecast is</b> is not set so high that most days do not count. If you moved to a new place, open the bell and tap <b>Save</b> again.</p><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
       <details><summary>Does it work with no signal?</summary><p>Partly. The app opens, and Sun and Moon directions are worked out on your device. The forecast, the map and place search need a signal. Without one, <b>Today</b> shows the last forecast and says it is old.</p></details>
-      <details><summary>How do I change the units, text size or colors?</summary><p>Tap the sliders at the top right. You can pick miles or kilometers, larger text, light or dark, and which times show on <b>Today</b>.</p><button type="button" class="hp-go" data-to="settings">Open Settings ›</button></details>
-      <details><summary>Does the app keep my information?</summary><p>There is no account and there are no ads. Your plans, spots and settings stay on your device. To get the forecast, the app sends the location to the weather service. If you turn on alerts, your place and choices are stored so they can be sent, and removed when you turn them off. The public website counts visits, without cookies or personal information.</p></details>
+      <details><summary>How do I change the units, text size or colors?</summary><p>Tap the three dots at the top right, then <b>Settings</b>. You can pick miles or kilometers, larger text, light or dark, and which times show on <b>Today</b>.</p><button type="button" class="hp-go" data-to="settings">Open Settings ›</button></details>
+      <details><summary>Does the app keep my information?</summary><p>There is no account and there are no ads. Your plans, spots and settings stay on your device. To get the forecast, the app sends the location to the weather service. If you turn on alerts, your place and choices are stored so they can be sent, and removed when you turn them off. The public website counts visits, without cookies or personal information.</p><button type="button" class="hp-go" data-to="privacy">Read the privacy details ›</button></details>
     </div>
-    <h4>More</h4><div class="hp-c hp-l"><a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">Full guide on GitHub</a><a href="https://github.com/JohnstonAerial/afterGlow#readme" target="_blank" rel="noopener">About, scoring &amp; privacy</a></div>
+    <h4>More</h4><div class="hp-c hp-l"><a href="https://github.com/JohnstonAerial/afterGlow/blob/main/HOW-TO.md" target="_blank" rel="noopener">Full guide on GitHub</a></div>
     <div class="modal-actions"><button id="closeHelpModal">Close</button></div>
   </div>
 </div>
@@ -3607,8 +3631,13 @@ function rcCardHtml(rc, mode, minsLeft, fc, where, sat, fcHigh){
   const hiOk = fcHigh != null && isFinite(fcHigh), hiBad = !!(sat && hiOk && Math.abs(sat.high - fcHigh) >= 40), hiMore = hiBad && sat.high > fcHigh;
   if(hiOk) secs += `<div class="sb-h"><span>High cloud</span><small>catches the color</small></div><div class="rb">${row("Forecast", fcHigh)}${sat ? row("Satellite", sat.high, hiBad) : none("Satellite", "Unavailable right now")}</div>`;
   let hl, tip = "";
-  const sNear = satGap(satAt(0), Math.max(F.low || 0, F.mid || 0), near), sFar = beamSpot ? satGap(satAt(SUN_PATH_SAMPLE_KM), Math.max(F.bLow || 0, F.bMid || 0), far) : null;
+  let sNear = satGap(satAt(0), Math.max(F.low || 0, F.mid || 0), near), sFar = beamSpot ? satGap(satAt(SUN_PATH_SAMPLE_KM), Math.max(F.bLow || 0, F.bMid || 0), far) : null;
   const nb = near && near.bad, fb = far && far.bad;
+  // 2.8.6: the airports and the forecast both say cloudy and only the satellite says less, from above a thick high layer (27 Dec: 0% under 91% high cloud, three airports overcast at 1,600 to 2,600 ft).
+  // It probably can't see what is below, so the headline goes with the airports. Words only: the reading stays on the card and the score is not touched.
+  const satHi = km => { let b = null; if(sat) sat.pts.forEach(p => { if(b == null || Math.abs(p.km - km) < Math.abs(b.km - km)) b = p; }); return b ? b.high : 0; };
+  const under = (gap, j, km) => gap === "less" && !!j && !j.bad && j.agg >= 60 && satHi(km) >= 70;
+  const uNear = under(sNear, near, 0), uFar = under(sFar, far, SUN_PATH_SAMPLE_KM); if(uNear) sNear = null; if(uFar) sFar = null;
   const lmMore = (nb && near.dir === "more") || (fb && far.dir === "more") || sNear === "more" || sFar === "more";
   const lmDiff = nb || fb || sNear || sFar;
   if(hiMore && !lmMore){
@@ -3628,6 +3657,10 @@ function rcCardHtml(rc, mode, minsLeft, fc, where, sat, fcHigh){
     hl = `Satellite shows ${d} cloud${w} than forecast`;
     tip = (d === "more" ? "Cloud there can block or dim the light." : "The light may get through better than forecast.")
       + (!j ? "" : cantTell(j, sFar ? F.bMid : F.mid) ? " The airports there can't confirm it." : " The airports there agree with the forecast.");
+  }
+  else if(uNear || uFar){
+    hl = "Airports agree: cloud" + (uNear && uFar ? " overhead and " + toward : uFar ? " " + toward : " overhead");
+    tip = "The satellite shows less, but high cloud may be hiding what\u2019s below.";
   }
   else if(hiBad){ hl = `${hiMore ? "More" : "Less"} high cloud than forecast`; tip = "There may be less up there to catch color."; }
   else if(rc === null) hl = sat ? "Satellite agrees with the forecast" : "Airport reports unavailable right now";
@@ -3688,7 +3721,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.8.5";
+const RATE_VER = "2.8.6";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -3745,7 +3778,7 @@ function rateSlot(){
       $("rateOpen").addEventListener("click", () => { try{ localStorage.removeItem(RATE_MIN_KEY); }catch(e){} rateSlot(); });
       return;
     }
-    const fold = () => { const h = $("rateHide"); if(h) h.addEventListener("click", () => { try{ localStorage.setItem(RATE_MIN_KEY, key); }catch(e){} rateSlot(); }); const sl = $("rateSet"); if(sl) sl.addEventListener("click", e => { e.stopPropagation(); window.scrollTo(0, 0); const b = document.getElementById("setBtn"); if(b) b.click(); }); };
+    const fold = () => { const h = $("rateHide"); if(h) h.addEventListener("click", () => { try{ localStorage.setItem(RATE_MIN_KEY, key); }catch(e){} rateSlot(); }); const sl = $("rateSet"); if(sl) sl.addEventListener("click", e => { e.stopPropagation(); window.agSettings("spToday"); }); };
     if(isDone){
       el.innerHTML = `<div class="rate-card">${rateHead("Thanks")}<div class="rate-text">You rated ${lbl} <b>${done.band}</b>. It helps me check the score against real skies.</div><div class="rate-fine">${RATE_SET}</div></div>`;
       fold();
@@ -3898,10 +3931,12 @@ function foldAllSync(){
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-foldall]"); if(!b){ if(e.target.closest && e.target.closest("[data-hero]")) foldAllSync(); return; }
-  const a = foldAllSet(b.dataset.foldall), on = !a.every(foldIsOpen);
-  a.forEach(x => { if(foldIsOpen(x) === on) return; if(x.tagName === "DETAILS"){ x.open = on; return; } const k = x.dataset.heroBody; x.hidden = !on; (state.fold = state.fold || {})[k] = on; document.querySelectorAll('[data-hero="' + k + '"]').forEach(h => h.setAttribute("aria-expanded", on ? "true" : "false")); });
-  markNowRows(); foldAllSync();
+  foldAllDo(b.dataset.foldall, !foldAllSet(b.dataset.foldall).every(foldIsOpen));
 });
+function foldAllDo(kind, on){
+  foldAllSet(kind).forEach(x => { if(foldIsOpen(x) === on) return; if(x.tagName === "DETAILS"){ x.open = on; return; } const k = x.dataset.heroBody; x.hidden = !on; (state.fold = state.fold || {})[k] = on; document.querySelectorAll('[data-hero="' + k + '"]').forEach(h => h.setAttribute("aria-expanded", on ? "true" : "false")); });
+  markNowRows(); foldAllSync();
+}
 document.addEventListener("toggle", foldAllSync, true);
 new MutationObserver(foldAllSync).observe(document.getElementById("app"), { childList: true, subtree: true });
 setInterval(markNowRows, 30000);
@@ -7316,8 +7351,8 @@ function applyBigText(on){
 // ---------- One-time "New" bar after an update (2.5.19) ----------
 // Shown once per NEW_ID on each device, never to a first-time visitor (nobody with no saved place). Change NEW_ID only for a release with something people would not find on their own.
 (function(){
-  const NEW_ID = "2.8.5", NEW_KEY = "ag_newseen";
-  const help = document.querySelector('#setPanel a.set-link[href*="github.com"]');
+  const NEW_ID = "2.8.6", NEW_KEY = "ag_newseen";
+  const help = document.getElementById("whatsNewLink");
   const base = help ? (help.getAttribute("href") || "").replace(/#.*$/, "") : "";
   const wl = document.getElementById("whatsNewLink"); if(wl && base) wl.href = base + "#whats-new";
   let seen = null;
@@ -7330,7 +7365,7 @@ function applyBigText(on){
   }
   const app = document.getElementById("app"); if(!app || !app.parentNode || !base) return;
   const bar = document.createElement("div"); bar.className = "newbar"; bar.setAttribute("role", "status");
-  bar.innerHTML = '<span><b>New: Help inside the app.</b> Scores, planning, alerts and backups, all explained.<span class="nb-l"><a href="#" data-help="1">Open Help \u203a</a><a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new \u203a</a></span></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
+  bar.innerHTML = '<span><b>New: a menu at the top right.</b> Tap the three dots for Settings, Help and backups.<span class="nb-l"><a href="#" data-help="1">Open Help \u203a</a><a href="' + base + '#whats-new" target="_blank" rel="noopener">What\u2019s new \u203a</a></span></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
   bar.querySelector(".nb-x").addEventListener("click", () => { bar.remove(); try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   bar.querySelectorAll("a").forEach(a => a.addEventListener("click", e => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(x){} if(a.dataset.help){ e.preventDefault(); document.getElementById("helpFoot").click(); } setTimeout(() => bar.remove(), 0); }));
   app.parentNode.insertBefore(bar, app);
@@ -7526,9 +7561,10 @@ function applyBigText(on){
   document.addEventListener("keydown", e => { if(e.key === "Escape" && bd.classList.contains("open") && document.querySelectorAll(".modal-backdrop.open").length === 1) hide(); }, true);   // a pop-up on top of Help closes first
   // Leave Help for a place in the app; a bar at the bottom comes back to the same answer
   const leave = go => {
+    window.agSettingsClose();
     const view = state.view, sy = window.scrollY; hide(); go();
     const b = document.createElement("div"); b.id = "helpBack"; b.innerHTML = '<button type="button">\u2190 Back to Help</button><button type="button" aria-label="Close this">\u2715</button>';
-    b.firstChild.onclick = () => { const at = y; g("setPanel").hidden = true; if(placesOpen()) closePlaces(); if(state.view !== view){ state.view = view; render(); } window.scrollTo(0, sy); show(); box.scrollTop = at; };
+    b.firstChild.onclick = () => { const at = y; g("setPanel").hidden = true; window.agSettingsClose(); if(placesOpen()) closePlaces(); if(state.view !== view){ state.view = view; render(); } window.scrollTo(0, sy); show(); box.scrollTop = at; };
     b.lastChild.onclick = () => b.remove(); document.body.appendChild(b);
   };
   const tab = (v, fold) => {
@@ -7540,16 +7576,17 @@ function applyBigText(on){
     if(to === "backup") g("backupLink").click();
     else if(to === "alerts") g("notifBtn").click();
     else if(to === "scores"){ const r = document.querySelector(".score-row[data-score]"); openScoreSheet(r ? Number(r.dataset.score) : null); }
-    else if(to === "settings") leave(() => { window.scrollTo(0, 0); setTimeout(() => { if(g("setPanel").hidden) g("setBtn").click(); }, 0); });
+    else if(to === "settings") leave(() => window.agSettings());
+    else if(to === "privacy") leave(() => window.agAbout("spPriv"));
     else if(to === "places") leave(() => { window.scrollTo(0, 0); if(!placesOpen()) openPlaces(); });
     else leave(() => tab(to, b.dataset.foldTo));
   });
   document.addEventListener("click", e => { const b = g("helpBack"); if(b && e.target.closest && e.target.closest(".view-tab")) b.remove(); }, true);   // moved on by yourself
 })();
-// ---------- Settings panel (2.5.14d): units, larger text and theme, using the same code as the old header buttons ----------
+// ---------- Menu, Settings and About (2.8.6; a panel since 2.5.14d): units, larger text and theme, using the same code as the old header buttons ----------
 (function(){
-  const btn = document.getElementById("setBtn"), panel = document.getElementById("setPanel");
-  if(!btn || !panel) return;
+  const btn = document.getElementById("setBtn"), menu = document.getElementById("setPanel"), panel = document.getElementById("setPage");
+  if(!btn || !menu || !panel) return;
   const sync = () => {
     const u = agUnits();
     panel.querySelectorAll("[data-unit]").forEach(b => { const on = b.dataset.unit === u; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
@@ -7561,24 +7598,42 @@ function applyBigText(on){
     const th = document.documentElement.getAttribute("data-theme-pref") || "auto";
     panel.querySelectorAll("[data-th]").forEach(b => { const on = b.dataset.th === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
   };
-  const open = on => { panel.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); if(on) sync(); };
-  let busy = false;   // the panel stays open while it presses the old buttons for you
-  const press = el => { busy = true; try{ el.click(); }finally{ busy = false; } };
-  btn.addEventListener("click", e => { e.stopPropagation(); open(panel.hidden); });
-  const doneB = document.getElementById("setDone"); if(doneB) doneB.addEventListener("click", () => { open(false); btn.focus(); });   // 2.5.31
-  panel.addEventListener("click", e => e.stopPropagation());
+  const open = on => { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+  btn.addEventListener("click", e => { e.stopPropagation(); open(menu.hidden); });
+  menu.addEventListener("click", e => { e.stopPropagation(); if(e.target.closest("a")) setTimeout(() => open(false), 0); });
+  const press = el => el.click();
+  // The pages stand in for the forecast under the tabs. Back returns to the same spot; a tab or the place button leaves them too.
+  const root = document.documentElement; let y0 = 0;
+  const show = (which, part) => {
+    open(false); if(placesOpen()) closePlaces();
+    if(panel.hidden) y0 = window.scrollY;
+    document.getElementById("spSet").hidden = which !== "set"; document.getElementById("spAbout").hidden = which !== "about";
+    panel.hidden = false; root.classList.add("sp-on"); sync(); window.scrollTo(0, 0);
+    const h = part ? document.getElementById(part) : panel.querySelector("div:not([hidden]) > h2");
+    if(part) h.scrollIntoView({ block: "start", behavior: "instant" }); else h.focus({ preventScroll: true });
+  };
+  const close = back => { if(panel.hidden) return; panel.hidden = true; root.classList.remove("sp-on"); if(back) window.scrollTo(0, y0); };
+  window.agSettings = (part) => show("set", part); window.agSettingsClose = () => close(false);
+  document.getElementById("settingsLink").addEventListener("click", () => show("set"));
+  document.getElementById("aboutLink").addEventListener("click", () => window.agAbout());
+  panel.querySelector(".sp-back").addEventListener("click", () => { close(true); btn.focus({ preventScroll: true }); });
+  document.addEventListener("click", e => { if(!panel.hidden && e.target.closest && e.target.closest(".view-tab, #locBtn")){ close(false); window.scrollTo(0, 0); } }, true);
+  document.getElementById("spVer").textContent = "Version " + RATE_VER;
+  // 2.8.6: the feedback email starts with the version, and the device at the bottom, like the checklist app's
+  document.getElementById("feedLink").href = "mailto:info@JohnstonAerial.com?subject=" + encodeURIComponent("Afterglow feedback " + RATE_VER) + "&body=" + encodeURIComponent("What works, what is missing, or what is confusing:\n\n\n\n---\nApp version: " + RATE_VER + "\nDevice and browser: " + navigator.userAgent);
+  // 2.8.6: how the score works, and privacy, are read here instead of far down a page on GitHub
+  window.agAbout = part => { panel.querySelectorAll("#spAbout details").forEach(d => { d.open = d.id === part; }); show("about", part); };
+  document.getElementById("spTiers").addEventListener("click", () => openScoreSheet(null));
+  document.getElementById("aboutFoot").addEventListener("click", e => { e.preventDefault(); window.agAbout(); });
+  document.getElementById("spChk").href = CHECKLIST_BASE;
   panel.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { if(agUnits() !== b.dataset.unit) press(document.getElementById("unitBtn")); sync(); }));
   panel.querySelectorAll("[data-bigtext]").forEach(b => b.addEventListener("click", () => { const big = document.getElementById("textBtn").getAttribute("aria-pressed") === "true"; if(big !== (b.dataset.bigtext === "1")) press(document.getElementById("textBtn")); sync(); }));
   panel.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { try{ if(b.dataset.rate === "hide") localStorage.setItem(RATE_OFF_KEY, "1"); else localStorage.removeItem(RATE_OFF_KEY); }catch(e){} try{ rateSlot(); }catch(e){} sync(); }));
   panel.querySelectorAll("[data-th]").forEach(b => b.addEventListener("click", () => { const o = document.querySelector('.theme-opt[data-theme-pref="' + b.dataset.th + '"]'); if(o) press(o); sync(); }));
-  // 2.7.0a: Times on Today, folded until tapped
-  const tl = document.getElementById("timesLink"), ts = document.getElementById("timesSub");
-  const fold = on => { ts.hidden = !on; tl.setAttribute("aria-expanded", on ? "true" : "false"); };
-  tl.addEventListener("click", () => fold(ts.hidden));
   panel.querySelectorAll("[data-times]").forEach(b => b.addEventListener("click", () => { const o = timesPrefs(); o[b.dataset.times] = +b.dataset.v; try{ localStorage.setItem(TIMES_KEY, JSON.stringify(o)); }catch(e){} timesApply(); sync(); }));
-  document.addEventListener("click", e => { const m = e.target.closest && e.target.closest("#tlMore"); if(!m) return; window.scrollTo(0, 0); fold(true); busy = true; open(true); panel.scrollTop = Math.max(0, tl.offsetTop - 6); setTimeout(() => { busy = false; }, 0); });
-  document.addEventListener("click", () => { if(!busy && !panel.hidden) open(false); });
-  document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden){ open(false); btn.focus(); } });
+  document.addEventListener("click", e => { if(e.target.closest && e.target.closest("#tlMore")) show("set", "spToday"); });
+  document.addEventListener("click", () => { if(!menu.hidden) open(false); });
+  document.addEventListener("keydown", e => { if(e.key !== "Escape" || document.querySelector(".modal-backdrop.open")) return; if(!menu.hidden){ open(false); btn.focus(); } else if(!panel.hidden) close(true); });
 })();
 </script>
 <script>
@@ -7656,6 +7711,8 @@ function applyBigText(on){
 })();
 </script>
 <button type="button" class="to-top" id="fabAll" tabindex="-1">Expand all</button>
+<button type="button" class="to-top" id="fabMore" tabindex="-1" aria-label="More choices" aria-expanded="false" aria-controls="fabOth">▴</button>
+<button type="button" class="to-top" id="fabOth" tabindex="-1">Expand all</button>
 <button type="button" class="to-top" id="toTop" aria-label="Back to the top" tabindex="-1">↑ Top</button>
 <script>
 // 2.8.2: the Top button
@@ -7677,30 +7734,39 @@ function applyBigText(on){
   setInterval(tick, 500);   // the page can get shorter without a scroll, as when a card closes
   b.addEventListener('click', function () { var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; b.blur(); if (isClose) { closePlaces(); document.getElementById('locBtn').focus({ preventScroll: true }); tick(); } window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
 })();
-// 2.8.5: Expand all / Collapse all at the bottom left, across from Top, once the page's own link has scrolled away. It taps that link and keeps the card you were looking at in place.
+// 2.8.5: Expand all / Collapse all at the bottom left, across from Top, once the page's own link has scrolled away. It keeps the card you were looking at in place. 2.8.6: with any card open it says Collapse all, so one tap closes it, and a small arrow beside it holds Expand all.
 (function () {
-  var b = document.getElementById('fabAll'), t = 0; if (!b) return;
+  var b = document.getElementById('fabAll'), m = document.getElementById('fabMore'), o = document.getElementById('fabOth'), t = 0; if (!b) return;
+  function other(on) { o.classList.toggle('show', on); o.tabIndex = on ? 0 : -1; m.textContent = on ? '\u25BE' : '\u25B4'; m.setAttribute('aria-expanded', String(on)); }
   function pos() { return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
   function link() { var l = document.querySelector('#app [data-foldall]'); return l && l.offsetParent !== null ? l : null; }
   function items(l) { return l.dataset.foldall === 'today' ? [].slice.call(document.querySelectorAll('#app [data-hero="why"], #app [data-hero="times"], #app details[data-fold]')) : [].slice.call(document.querySelectorAll('#app details.plan-fold')); }
+  function anyOpen(l) { return foldAllSet(l.dataset.foldall).some(foldIsOpen); }
   function cover() { var d = document.querySelector('.day-dock, .plan-dock'), r = d && d.getBoundingClientRect(); return r && r.top < 90 && r.bottom > 0 ? r.bottom : 0; }
   function placeListUp() { return document.getElementById('toTop').textContent.indexOf('Close') >= 0; }
   function tick() {
-    t = 0; var on = false;
+    t = 0; var on = false, part = false;
     try {
-      var l = pos() > 60 && !placeListUp() ? link() : null, it = l ? items(l) : [], c = cover();
-      on = it.length > 1 && l.getBoundingClientRect().bottom <= c + 2 && it[it.length - 1].getBoundingClientRect().bottom > c + 40;
-      if (on && b.textContent !== l.textContent) b.textContent = l.textContent;
+      var l = pos() > 60 && !placeListUp() ? link() : null, it = l ? items(l) : [];
+      on = it.length > 1;   // 2.8.6: it comes and goes with Top, so it is there all the way up and all the way down
+      var w = l && anyOpen(l) ? 'Collapse all' : 'Expand all'; if (on && b.textContent !== w) b.textContent = w; part = on && anyOpen(l) && !foldAllSet(l.dataset.foldall).every(foldIsOpen);
     } catch (e) {}
     b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1;
+    b.classList.toggle('sp', part); m.classList.toggle('show', on && part); m.tabIndex = on && part ? 0 : -1; if (on && part) m.style.left = (b.offsetLeft + b.offsetWidth - 1) + 'px'; else if (o.classList.contains('show')) other(false);
   }
   function soon() { if (!t) t = requestAnimationFrame(tick); }
-  b.addEventListener('click', function () {
-    var l = link(); if (!l) return; var c = cover(), a = items(l).filter(function (x) { return x.getBoundingClientRect().bottom > c + 4; })[0], y = a ? a.getBoundingClientRect().top : 0;
-    l.click(); b.blur();
-    function hold() { if (!a || !a.isConnected) return; var r = a.getBoundingClientRect(), d = r.top - y; if (r.bottom - d < cover() + 40) d = r.top - cover() - 8; if (Math.abs(d) > 1) window.scrollTo(0, pos() + d); }   // a long open card that closed goes to the top of the view
+  function go(want) {
+    var l = link(); if (!l) return; var c = cover(), a = items(l).filter(function (x) { return x.getBoundingClientRect().bottom > c + 4; })[0], y = a ? a.getBoundingClientRect().top : 0, H = document.documentElement.scrollHeight, P = pos();
+    foldAllDo(l.dataset.foldall, want); other(false); b.blur(); o.blur();
+    function hold() { if (!a) { window.scrollTo(0, Math.max(0, P + document.documentElement.scrollHeight - H)); return; } if (!a.isConnected) return;   /* the cards are all above the screen: what you are looking at stays put */ var r = a.getBoundingClientRect(), d = r.top - y; if (r.bottom - d < cover() + 40) d = r.top - cover() - 8; if (Math.abs(d) > 1) window.scrollTo(0, pos() + d); }   // a long open card that closed goes to the top of the view
     hold(); requestAnimationFrame(function () { hold(); requestAnimationFrame(function () { hold(); tick(); }); });
-  });
+  }
+  b.addEventListener('click', function () { var l = link(); if (l) go(!anyOpen(l)); });
+  m.addEventListener('click', function () { other(!o.classList.contains('show')); });
+  o.addEventListener('click', function () { go(true); });
+  document.addEventListener('pointerdown', function (e) { if (o.classList.contains('show') && e.target !== o && e.target !== m) other(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.classList.contains('show')) { other(false); m.focus(); } });
+  window.addEventListener('scroll', function () { if (o.classList.contains('show')) other(false); }, { passive: true });
   window.addEventListener('scroll', soon, { passive: true }); ['resize', 'load', 'pageshow'].forEach(function (e) { window.addEventListener(e, soon); });
   setInterval(tick, 500);
 })();
