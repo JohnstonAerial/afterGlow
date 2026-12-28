@@ -24,6 +24,9 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.8.7**
+- **About this app** now has **Guide only** and a list of where the information comes from, with links. Scoring unchanged.
+
 **2.8.6**
 - **A menu at the top right.** Three dots replace the sliders. They open **Help**, **What’s new**, **Back up & restore**, **Settings**, **Send feedback**, **Buy me a coffee** and **About this app**.
 - **Settings is a page of its own,** with units, text size, theme, the rating card and the times on Today all in view. Your choices carry over.
