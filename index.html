@@ -7664,7 +7664,7 @@ function applyBigText(on){
 // ---------- One-time "New" bar after an update (2.5.19) ----------
 // Shown once per NEW_ID on each device, never to a first-time visitor (nobody with no saved place). Change NEW_ID only for a release with something people would not find on their own.
 (function(){
-  const NEW_ID = "2.8.6", NEW_KEY = "ag_newseen";
+  const NEW_ID = "2.8.9-dark", NEW_KEY = "ag_newseen";
   let seen = null;
   try{ seen = localStorage.getItem(NEW_KEY); }catch(e){ return; }
   if(seen === NEW_ID) return;
@@ -7675,7 +7675,7 @@ function applyBigText(on){
   }
   const app = document.getElementById("app"); if(!app || !app.parentNode) return;
   const bar = document.createElement("div"); bar.className = "newbar"; bar.setAttribute("role", "status");
-  bar.innerHTML = '<span><b>New: a menu at the top right.</b> Tap the three dots for Settings, Help and backups.<span class="nb-l"><a href="#" data-help="1">Open Help \u203a</a><a href="#" data-news="1">What\u2019s new \u203a</a></span></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
+  bar.innerHTML = '<span><b>New: a Dark sky card on Today.</b> See when it\u2019s fully dark with no Moon. Settings, Help and backups are under the three dots at the top right.<span class="nb-l"><a href="#" data-help="1">Open Help \u203a</a><a href="#" data-news="1">What\u2019s new \u203a</a></span></span><button type="button" class="nb-x" aria-label="Dismiss">\u00d7</button>';
   bar.querySelector(".nb-x").addEventListener("click", () => { bar.remove(); try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(e){} });
   bar.querySelectorAll("a").forEach(a => a.addEventListener("click", e => { try{ localStorage.setItem(NEW_KEY, NEW_ID); }catch(x){} e.preventDefault(); if(a.dataset.help) document.getElementById("helpFoot").click(); else window.agNews(); setTimeout(() => bar.remove(), 0); }));
   app.parentNode.insertBefore(bar, app);
