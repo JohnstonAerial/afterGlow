@@ -24,6 +24,14 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.8.9**
+- **Dark sky.** A card on Today shows when it is fully dark with no Moon, cloud by the hour for that night, and when the Milky Way core is up and which way to look. Separate from the score; scoring unchanged.
+- **Cloud timelapse & Moon.** Times are listed **By day** and **By moonlight**; a time that has passed drops off; **Moon up too** shows when the Moon is in the sky by day.
+- **New plan.** On Plan, **New plan** above the map clears the last one and walks you through two taps. It asks first if the plan on screen is not saved.
+- **Notes stay with your plan.** Notes have their own box, a saved plan keeps them, and you can leave them off the printed shoot card.
+- **Restore can match your backup.** It asks whether to keep or remove plans, spots and things in the way that are not in the backup.
+- **Also:** the place is named under the date; **Compare my spots** sits under Sky breakdown; **View from your spot** draws the Moon down to the horizon; Help is rewritten in places.
+
 **2.8.8**
 - **What’s new opens in the app,** from the menu and from the New bar: a short list, newest first. Scoring unchanged.
 - **Fixed in 2.8.8.1:** the browser tab shows the right icon.

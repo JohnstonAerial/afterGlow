@@ -1,4 +1,4 @@
-<!-- Afterglow v2.8.8.1 -->
+<!-- Afterglow v2.8.9 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -376,6 +376,7 @@ timesApply();
   html.bigt .lt-bar .lt-b{ font-size:0.66rem !important; letter-spacing:-.01em; } @media (max-width:340px){ .lt-b{ color:transparent; } }   /* rem: not enlarged again, so "Blue" stays clear of the gold outline */
   .lt-best{ position:absolute; top:-3px; bottom:-3px; border:2px solid var(--gold); border-radius:6px; box-shadow:0 0 0 1px rgba(10,11,22,.55); }
   .lt-tick{ position:absolute; top:-4px; bottom:0; width:2px; margin-left:-1px; background:#fff; }
+  .bw{ display:inline-block; }
   .lt-now{ position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#fff; border:3px solid #14172c; box-sizing:border-box; }
   .lt-ends{ display:flex; justify-content:space-between; margin-top:6px; font-size:12.5px; color: rgba(245,230,211,0.8); font-variant-numeric: tabular-nums; }
   .hero .time-list{ margin:0 0 4px; }
@@ -406,7 +407,7 @@ timesApply();
   .today-fold .card{ border:1px solid var(--line); background: var(--card); border-radius:14px; padding:14px 16px; }
   .today-fold .card + .card{ border-top:1px solid var(--line); border-radius:14px; }
   .today-fold .fold-body{ padding:0 0 12px; }
-  .today-fold[data-fold="sky"] .fold-body, .today-fold[data-fold="spots"] .fold-body, .today-fold[data-fold="moon"] .fold-body{ padding:0 14px 12px; }   /* 2.8.0: text no longer runs to the border */
+  .today-fold[data-fold="sky"] .fold-body, .today-fold[data-fold="spots"] .fold-body, .today-fold[data-fold="moon"] .fold-body, .today-fold[data-fold="dark"] .fold-body{ padding:0 14px 12px; }   /* 2.8.0a: text no longer runs to the border */
   .fold-close{ display:block; margin:6px auto 10px; background:none; border:0; color: var(--slate); font: inherit; font-size:13px; padding:8px 14px; cursor:pointer; text-decoration:underline; }
   .fold-close:hover{ color: var(--gold); }
   .today-fold > summary .nw{ white-space:nowrap; }
@@ -416,6 +417,19 @@ timesApply();
   .today-fold > summary::after{ position:absolute; right:16px; top:50%; margin-top:-0.6em; line-height:1.2; }
   .today-fold > summary .sub{ margin:0; text-align:left; white-space:normal; }
   /* 2.5.10a: the Moon & timelapse header keeps emoji and title together on the left and puts the summary on its own line (a long summary no longer pushes the title across the card on a wide window) */
+  /* 2.8.9: Dark sky tonight */
+  .dk-h{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 12px; font-size:15.5px; font-weight:600; color:var(--sand); } .dk-h b{ color:var(--gold); font-weight:600; font-variant-numeric:tabular-nums; }
+  .dk-s{ margin:2px 0 13px; font-size:13.5px; line-height:1.4; color:var(--slate); }
+  .dk-bar{ position:relative; height:28px; border-radius:7px; background:#0a0d22; } .dk-bar > *{ position:absolute; top:0; bottom:0; box-sizing:border-box; }
+  .dk-bar i{ display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:600; font-style:normal; color:#e9edff; white-space:nowrap; overflow:hidden; }
+  .dk-tw{ border-radius:7px 0 0 7px; background:linear-gradient(90deg,#d08a45,#5672c4 38%,#0a0d22); } .dk-bar .dk-am{ border-radius:0 7px 7px 0; background:linear-gradient(270deg,#d08a45,#5672c4 38%,#0a0d22); } .dk-mo{ background:#4a5070; }
+  .dk-bar u{ top:auto; bottom:3px; height:4px; border-radius:2px; background:#b99cf5; } .dk-bar s{ top:-3px; bottom:-3px; border:2px solid var(--gold); border-radius:7px; }
+  .dk-bar.on{ margin-top:27px; } .dk-bar .dk-now{ top:50%; bottom:auto; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#fff; border:3px solid #14172c; } .dk-bar .dk-now.moon{ width:12px; height:12px; margin:-6px 0 0 -6px; border:0; box-shadow:0 0 6px 2px rgba(255,255,255,.9), 0 0 16px 6px rgba(200,214,255,.6); }
+  .dk-bar .dk-now.line{ top:-4px; bottom:0; width:2px; height:auto; margin:0 0 0 -1px; border-radius:0; border:0; } .dk-bar .dk-now.line span{ bottom:calc(100% - 1px); } .dk-bar em[hidden]{ display:none; } .dk-bar em span{ position:absolute; left:50%; bottom:calc(100% + 11px); font-size:12.5px; font-weight:400; font-style:normal; line-height:1.2; color:var(--sand); }
+  .dk-e{ display:flex; justify-content:space-between; gap:10px; margin-top:7px; font-size:12.5px; color:var(--slate); font-variant-numeric:tabular-nums; } .dk-ch{ margin-top:12px; } .dk-k{ margin-top:4px; font-size:12.5px; color:#b99cf5; } html[data-theme="light"] .dk-k{ color:#6b46c1; }
+  .dk-c{ position:relative; height:32px; margin:4px 0 12px; border-bottom:1px solid var(--line); } .dk-c i{ position:absolute; top:0; bottom:0; padding:0 1px; box-sizing:border-box; display:flex; align-items:flex-end; } .dk-c b{ flex:1; border-radius:2px 2px 0 0; background:#8f9bc4; }
+  .dk-r{ display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-top:1px solid var(--line); font-size:14px; color:var(--sand); } .dk-c + .dk-r{ border-top:0; padding-top:0; } .dk-r span{ flex:none; } .dk-r b{ font-weight:600; text-align:right; font-variant-numeric:tabular-nums; } .dk-r small{ display:block; margin-top:2px; font-size:12.5px; font-weight:400; color:var(--slate); }
+  .dk-n{ padding-top:10px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.45; color:var(--slate); }
   .today-fold.moonfold > summary{ justify-content:flex-start; }
   .today-fold.moonfold > summary .sub{ flex-basis:100%; }
   .ag-head, .ag-row{ display:grid; grid-template-columns:54px minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:stretch; }
@@ -711,6 +725,7 @@ timesApply();
   .hp-c summary::after, .hp-l a::after{ content:""; flex:none; width:8px; height:8px; margin:-4px 3px 0 auto; border:solid var(--slate); border-width:0 2px 2px 0; transform:rotate(45deg); } .hp-l a::after{ margin-top:0; transform:rotate(-45deg); }
   .hp-c details[open] > summary, .hp-bak > summary{ font-weight:700; } .hp-c details[open] > summary::after, .hp-bak[open] > summary::after{ margin-top:4px; transform:rotate(225deg); }
   .hp-c p, .hp-c li{ margin:0; font-size:14px; line-height:1.5; color:var(--slate); } .hp-c p{ padding:0 0 13px; } .hp-c p b, .hp-c li b{ color:var(--sand); font-weight:600; }
+  .sc-notes{ display:flex; align-items:center; gap:9px; margin:0 0 10px; min-height:32px; font-size:14px; color:var(--sand); cursor:pointer; } .sc-notes input{ width:19px; height:19px; flex:none; margin:0; accent-color:var(--gold); }
   .hp-c ul{ margin:0; padding:0 0 6px 18px; } .hp-c li{ margin:0 0 8px; } .hp-bak{ border-color:var(--gold); } .hp-bak > summary{ font-size:16px; }
   .hp-go{ display:block; min-height:44px; margin:-7px 0 5px; padding:0; border:0; background:none; color:var(--gold); font-family:inherit; font-size:14.5px; font-weight:600; text-align:left; cursor:pointer; }
   #helpBack{ position:fixed; z-index:1105; left:50%; transform:translateX(-50%); bottom:calc(84px + env(safe-area-inset-bottom, 0px)); display:flex; width:max-content; max-width:calc(100vw - 20px); border:1.5px solid var(--gold); border-radius:14px; background:var(--panel); box-shadow:0 4px 16px rgba(0,0,0,.35); overflow:hidden; }
@@ -723,6 +738,13 @@ timesApply();
   /* 2.8.5: the x in every other text box */
   :root { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%233a3f63'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%23f5e6d3' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); } html[data-theme="light"] { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23d5d3d0'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%232a2a35' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); }
   .xt:not(:placeholder-shown):not(:disabled) { padding-right: 38px !important; background-image: var(--xi) !important; background-repeat: no-repeat !important; background-size: 20px 20px !important; background-position: right 11px center !important; }
+  .ra{ position:fixed; inset:0; z-index:9990; display:flex; align-items:flex-start; justify-content:center; padding:5vh 12px 24px; overflow-y:auto; -webkit-overflow-scrolling:touch; background:rgba(0,0,0,.6); }
+  .ra-box{ width:100%; max-width:420px; box-sizing:border-box; padding:20px 18px 12px; border:1px solid var(--ring2); border-radius:18px; background:var(--panel); color:var(--sand); box-shadow:0 8px 30px rgba(0,0,0,.4); }
+  .ra-box h2{ margin:0 0 8px; font-size:20px; } .ra-box p{ margin:0 0 12px; font-size:15px; line-height:1.45; color:var(--slate); } .ra-box p.ra-b{ margin-bottom:8px; font-weight:600; color:var(--sand); }
+  .ra-box ul{ margin:0 0 14px; padding:8px 12px 8px 30px; max-height:26vh; overflow-y:auto; border:1px solid var(--ring2); border-radius:12px; font-size:15px; line-height:1.6; }
+  .ra-x{ display:block; width:100%; box-sizing:border-box; min-height:48px; margin:8px 0 0; padding:9px 14px; border:1px solid var(--ring); border-radius:12px; background:none; color:var(--sand); font:inherit; text-align:center; cursor:pointer; }
+  .ra-x b{ display:block; font-size:16px; font-weight:600; } .ra-x small{ display:block; margin-top:1px; font-size:13.5px; color:var(--slate); } .ra-x.bad b{ color:#ef7a63; } .ra-x.no{ border:0; min-height:44px; }
+  html[data-theme="light"] .ra-x.bad b{ color:#b3361f; }
   textarea.xt:not(:placeholder-shown):not(:disabled) { background-position: right 11px top 11px !important; }
   /* 2.8.5: an x inside a search box, only while something is typed */
   .cx{ position:relative; display:flex; flex:1 1 auto; min-width:0; }
@@ -775,7 +797,7 @@ timesApply();
   .dock-top .plan-seg-b{ margin-left:auto; }
   .plan-dock .plan-range{ margin:0; height:34px; }
   .plan-dock .plan-ticks{ margin-top:-2px; }
-  .plan-subjname{ margin:0 0 10px; }
+  .plan-subjname{ margin:0 0 10px; scroll-margin-top:200px; } #planSubjName{ margin-top:2px; }
   .ob-types{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
   .ob-type{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border:1px solid var(--line); border-radius:12px; background:transparent; color:var(--slate); font:inherit; font-size:12.5px; cursor:pointer; }
   .ob-type.on{ border-color:var(--gold); color:var(--cream, inherit); font-weight:700; background:var(--panel2, rgba(240,178,75,.1)); }
@@ -786,6 +808,12 @@ timesApply();
   .plan-saved-x{ flex:0 0 auto; background:transparent; border:1px solid var(--line); color:var(--slate); border-radius:12px; padding:0 12px; font-family:inherit; font-size:13px; cursor:pointer; }
   .plan-name-lbl{ display:block; font-size:12.5px; color: var(--slate); margin: 6px 0 4px; }
   .plan-tap-row{ margin: 0 0 8px; }
+  .np-b{ margin-left:auto; min-height:40px; padding:0 0 0 8px; border:0; background:none; color:var(--gold); font:inherit; font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer; }
+  .np-steps{ position:relative; margin:0 0 10px; padding:12px 44px 12px 14px; border:1px solid var(--ring2); border-radius:14px; background:var(--card); color:var(--sand); font-size:14.5px; line-height:1.5; }
+  .np-x{ position:absolute; top:2px; right:2px; width:44px; height:44px; padding:0; border:0; background:none; color:var(--slate); font:inherit; font-size:15px; cursor:pointer; }
+  .np-use{ display:block; min-height:40px; margin:4px 0 -6px; padding:0; border:0; background:none; color:var(--gold); font:inherit; font-weight:600; text-align:left; cursor:pointer; }
+  html[data-theme="light"] .np-b, html[data-theme="light"] .np-use{ color:#8a5a00; }
+  .ra-box .ra-n{ color:var(--sand); }
   .hdr-top{ flex-wrap: wrap; row-gap: 8px; }
   .header-actions{ flex: 1 1 300px; gap: 6px; }
   #notifBtn, #textBtn{ padding-left: 9px; padding-right: 9px; }
@@ -798,6 +826,11 @@ timesApply();
   .day-dock{ position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1100; margin: 0 -20px 14px; padding: 8px 20px 9px; background: rgb(20,23,44); border: solid var(--line); border-width: 1px 0; box-shadow: 0 2px 16px rgba(0,0,0,0.4); }
   .day-dock .dd-top{ display:flex; align-items:center; gap:8px; }
   .day-dock .dd-date{ flex:1; min-width:0; text-align:center; background:none; border:0; color: var(--sand); font:inherit; font-size:16px; font-weight:600; padding:6px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:default; }
+  /* 2.8.9: the place under the date, so it stays in view while scrolling (2.8.9: the name up to its first comma). Tapping it opens the place list. */
+  .day-dock .dd-mid{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:stretch; }
+  .day-dock .dd-mid .dd-date{ flex:none; padding:1px 4px 0; line-height:1.25; }
+  .day-dock .dd-place{ display:flex; justify-content:center; align-items:center; gap:4px; min-width:0; min-height:22px; padding:1px 4px 2px; background:none; border:0; font:inherit; font-size:13px; font-weight:500; color:var(--gold); cursor:pointer; }
+  .day-dock .dd-place #barPlaceName{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .day-dock .dd-date .wd-l{ display:none; }
   @media (min-width: 600px){ .day-dock .dd-date .wd-s{ display:none; } .day-dock .dd-date .wd-l{ display:inline; } }
   .day-dock .dd-date.home{ cursor:pointer; }
@@ -1089,7 +1122,7 @@ timesApply();
         <div class="set-row"><span class="set-k">Golden and blue hour</span><div class="set-seg" role="group" aria-label="Golden and blue hour"><button type="button" data-times="gb" data-v="1">On</button><button type="button" data-times="gb" data-v="0">Off</button></div></div><div class="set-row"><span class="set-k">Best light</span><div class="set-seg" role="group" aria-label="Best light"><button type="button" data-times="best" data-v="1">On</button><button type="button" data-times="best" data-v="0">Off</button></div></div><div class="set-row nb"><span class="set-k">Nautical and astronomical</span><div class="set-seg" role="group" aria-label="Nautical and astronomical"><button type="button" data-times="na" data-v="1">On</button><button type="button" data-times="na" data-v="0">Off</button></div></div><div class="set-cap">For the All times list. Sunrise, sunset and the scored time always show; first and last light are the ends of blue hour.</div></div>
     </div>
     <div id="spNew" hidden><h2 tabindex="-1">What’s new in 2.8</h2>
-      <div class="sp-c sp-new"><div><b>A menu at the top right</b><p>The three dots have Help, Back up &amp; restore, Settings and more. Settings has a page of its own, and your choices carried over.</p></div><div><b>How the score works, and privacy</b><p>Both are on About this app, in plain words, with a list of where the information comes from.</p></div><div><b>Collapse all from anywhere</b><p>When you scroll down with a card open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.</p></div><div><b>A clearer Reality check</b><p>If airports see cloud toward the sunset and high cloud hides it from the satellite, the headline now says the airports agree with the forecast.</p></div><div><b>Help inside the app</b><p>Short answers about the score, places, planning, alerts and backups. Most have a link that opens the right page.</p></div><div><b>Point your phone is easier to follow</b><p>A bigger arrow, and a glow that grows as you turn toward the Sun or Moon. Pick the sunrise or sunset, the Sun now or the Moon now.</p></div><div><b>Now, Rise and Set in the camera view</b><p>Tap Sun or Moon to jump to now, the next rise or the next set.</p></div><div><b>Saved spots on Today and Plan</b><p>Both share one list, with room for ten. Tap the star beside a recent place to save it, then compare your spots on Today.</p></div><div><b>Street addresses in search</b><p>Results show the house number, street and town.</p></div><div><b>The light bar on Today</b><p>See golden hour, best light and last light at a glance. A dot shows where you are while it is happening.</p></div><div><b>Simpler Sky breakdown</b><p>Bars show how much cloud is overhead and how much is toward the sunrise or sunset.</p></div><div><b>Best day on Outlook</b><p>A Best tag marks the top one of the next 7 days, and a Flat or Fair day says why.</p></div><div><b>Fixed</b><p>In the camera view, the arrow pointed the wrong way when the Sun or Moon was behind you. Today stays on the sunrise until morning golden hour is over.</p></div></div>
+      <div class="sp-c sp-new"><div><b>Notes stay with your plan</b><p>Notes now have their own box under Calendar &amp; shoot card, and a saved plan keeps them. You can also leave them off the printed shoot card.</p></div><div><b>Dark sky</b><p>A card on Today shows when it is fully dark with no Moon, the cloud forecast for those hours, and when the Milky Way is up and where to look. It shows the night that starts on the day you pick, so Sunrise and Sunset don’t change it.</p></div><div><b>Your place stays in view</b><p>The bar with the date now names the place under it. Tap the name to change places.</p></div><div><b>Cloud timelapse, clearer</b><p>The card is now Cloud timelapse &amp; Moon, with times By day and By moonlight. A time that has passed drops off. When the Moon is up during the By day time, it says so.</p></div><div><b>New plan</b><p>On Plan, New plan above the map clears the last one and walks you through two taps: where you will stand, then what you want to shoot. It asks first if the plan on screen is not saved.</p></div><div><b>Restore can match your backup</b><p>If this device has plans or spots that are not in the backup, restoring now asks whether to keep them or remove them.</p></div><div><b>A menu at the top right</b><p>The three dots have Help, Back up &amp; restore, Settings and more. Settings has a page of its own, and your choices carried over.</p></div><div><b>How the score works, and privacy</b><p>Both are on About this app, in plain words, with a list of where the information comes from.</p></div><div><b>Collapse all from anywhere</b><p>When you scroll down with a card open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.</p></div><div><b>A clearer Reality check</b><p>If airports see cloud toward the sunset and high cloud hides it from the satellite, the headline now says the airports agree with the forecast.</p></div><div><b>Help inside the app</b><p>Short answers about the score, places, planning, alerts and backups. Most have a link that opens the right page.</p></div><div><b>Point your phone is easier to follow</b><p>A bigger arrow, and a glow that grows as you turn toward the Sun or Moon. Pick the sunrise or sunset, the Sun now or the Moon now.</p></div><div><b>Now, Rise and Set in the camera view</b><p>Tap Sun or Moon to jump to now, the next rise or the next set.</p></div><div><b>Saved spots on Today and Plan</b><p>Both share one list, with room for ten. Tap the star beside a recent place to save it, then compare your spots on Today.</p></div><div><b>Street addresses in search</b><p>Results show the house number, street and town.</p></div><div><b>The light bar on Today</b><p>See golden hour, best light and last light at a glance. A dot shows where you are while it is happening.</p></div><div><b>Simpler Sky breakdown</b><p>Bars show how much cloud is overhead and how much is toward the sunrise or sunset.</p></div><div><b>Best day on Outlook</b><p>A Best tag marks the top one of the next 7 days, and a Flat or Fair day says why.</p></div><div><b>Fixed</b><p>In the camera view, the arrow pointed the wrong way when the Sun or Moon was behind you. Today stays on the sunrise until morning golden hour is over.</p></div></div>
       <div class="sp-c hp-l"><a href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener">Earlier versions on GitHub</a></div>
     </div>
     <div id="spAbout" hidden><h2 tabindex="-1">About this app</h2>
@@ -1125,7 +1158,7 @@ timesApply();
     <span class="foot-also">Also from Johnston Aerial:</span><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
     </div>
     <p><a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a <span style="white-space:nowrap">coffee<svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></span></a> if you enjoy using Afterglow.</p>
-    <span class="version">v2.8.8.1</span>
+    <span class="version">v2.8.9</span>
   </footer>
 </div>
 
@@ -1133,17 +1166,18 @@ timesApply();
 <div class="modal-backdrop" id="helpBackdrop">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <h3 id="helpTitle" tabindex="-1">Help</h3>
-    <details class="hp-c hp-bak" open><summary>💾 Back up your setup</summary><p>Everything you set up lives only on this device. If it is lost, or the browser is cleared, a backup is the only way to get it back.</p><ul>
-      <li><b>Back up whenever you save or change</b> a plan, a spot or a thing in the way.</li>
-      <li><b>Each browser and each Home Screen icon keeps its own copy.</b> They do not share with each other or with your other devices.</li>
-      <li><b>To match your devices,</b> save a file on one, send it to the other and restore it there. Restoring adds the plans and spots to what is already there, and brings back your home place and settings. Alerts are not included, so turn those on again on each device.</li>
-      <li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul>
+    <details class="hp-c hp-bak" open><summary>💾 Back up your setup</summary><p>Everything you set up is saved only on this device, in the browser or installed app where you set it up. A backup is also how you <b>move your setup to another browser, app or device</b>. If the device is lost, or that browser or app is cleared or removed, a backup is the only way to get it back.</p><ul>
+      <li><b>Back up whenever you save or change</b> a plan, a spot, a thing in the way or a setting.</li>
+      <li><b>Each browser and each Home Screen app keeps its own copy.</b> They do not share with each other or with your other devices.</li>
+      <li><b>To move or match your setup:</b> tap <b>Save file</b> or <b>Copy code</b>, then restore it on the other browser, app or device.<br><br><b>Restoring</b> adds the backup’s plans, spots and things in the way, and brings your home place and settings. If something there is not in the backup, you choose: <b>Keep them too</b>, or <b>Match the backup</b> to remove it.<br><br><b>Alerts are not included.</b> Turn them on again there.</li>
+      <li><b>Keep a copy somewhere else too,</b> the file or the code, like iCloud Drive, Google Drive or an email to yourself.</li></ul>
       <button type="button" class="hp-go" data-to="backup">Open Back up &amp; restore ›</button></details>
     <h4>The score</h4><div class="hp-c">
       <details><summary>What do the scores mean?</summary><p>The score runs from 0 to 100, with a word for each part: <b>Flat</b>, <b>Fair</b>, <b>Good</b>, <b>Great</b> and <b>Epic</b>. It is about how much color the sky is likely to have, not whether the weather is nice. A clear blue evening often scores Fair, because there are no clouds to light up.</p><button type="button" class="hp-go" data-to="scores">See the five words ›</button></details>
       <details><summary>Why did the score change?</summary><p>A new forecast came in, or the sky is close enough to check. In the last 3 hours, airport reports and satellite pictures move the score toward what is really out there. Look again closer to the time.</p></details>
       <details><summary>What is the Reality check?</summary><p>In the last 3 hours before sunrise or sunset it compares the forecast with airport reports and a satellite picture along the sun’s path. Tap the card on <b>Today</b> to see where they disagree.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
       <details><summary>What are golden hour, blue hour and best light?</summary><p>Golden hour is the warm, low light around sunrise and sunset. Blue hour is the short cool time just outside it. Best light is when the color usually peaks: about 15 to 20 minutes after sunset, or before sunrise. On <b>Today</b>, tap the light bar for all the times, then the small <b>i</b> beside one to read more.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
+      <details><summary>What is Dark sky?</summary><p>It shows when the sky gets fully dark, how long that lasts with no Moon, and the cloud forecast for those hours. It also says when the bright middle of the Milky Way is up and which way to look. It is separate from the score.</p><p><b>Which night does it show?</b> The one that starts on the day you pick, from that sunset to the next sunrise. The Sunrise and Sunset buttons don’t change it. After midnight, today’s card stays on the night you are in until dawn, and is named for that evening, such as Monday night.</p><p>On the bar, a thin line marks now. It turns into a glowing Moon once the Moon is up. The cloud bars below show the forecast cloud, hour by hour, from sunset to sunrise, not what was observed.</p><button type="button" class="hp-go" data-to="today" data-fold-to="dark">Open Dark sky ›</button></details>
       <details><summary>What happens when I rate the sky?</summary><p>After the glow, <b>Today</b> asks how it looked. Your rating is sent with your note, what the app showed and your place rounded to about 1 km. No name, and nothing goes until you tap <b>Send my rating</b>. It helps check the score against real skies. You can hide the card in <b>Settings</b>.</p><button type="button" class="hp-go" data-to="settings">Open Settings ›</button></details>
     </div>
     <h4>Places and days</h4><div class="hp-c">
@@ -1155,14 +1189,15 @@ timesApply();
     <h4>Planning a shoot</h4><div class="hp-c">
       <details><summary>What is Plan for?</summary><p>It shows where the Sun and Moon will be from any spot, on any date, even years ahead. Drag the time slider and the lines on the map move. Tap the map to set where you will stand and what you want to shoot.</p><button type="button" class="hp-go" data-to="plan">Open Plan ›</button></details>
       <details><summary>Can it show trees or buildings in my way?</summary><p>Yes. Set how high you will be, on the ground or on a drone, then add trees, buildings or hills. They are drawn in the picture at their real size.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="view">Open Height &amp; things in the way ›</button></details>
-      <details><summary>How do I save or share a plan?</summary><p>Under <b>My plans</b>, type a name and tap <b>Save this plan</b>. To send one, use <b>Copy link</b> or <b>Share</b>. The link opens the same plan for the other person. Your notes are not in it.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="plans">Open My plans ›</button></details>
-      <details><summary>How do I print a shoot card?</summary><p>Open <b>Calendar &amp; shoot card</b> and tap <b>Print or save as PDF</b>. You get one page with the times, the compass and a code to scan. You can add the shoot to your calendar there too.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="tools">Open Calendar &amp; shoot card ›</button></details>
-      <details><summary>How do I find the Sun or Moon with my phone?</summary><p>Tap <b>Point your phone</b> on <b>Today</b> or <b>Plan</b>. Hold the phone like a compass and follow the arrow. It glows brighter as you get closer. The buttons at the top pick the sunrise or sunset, the Sun now or the Moon now. If the Moon isn’t up yet, the arrow points to where it rises. <b>Open camera view</b> shows the path over your camera picture. Tap <b>Sun</b> or <b>Moon</b> there to jump to now, the next rise or the next set. It aims for the place picked in the app, not where you are standing. Nearby is fine, but if you have been looking at somewhere far away, go back to <b>My location</b> first.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
+      <details><summary>How do I start a new plan?</summary><p>On <b>Plan</b>, tap <b>New plan</b> above the map. It shows once you have a subject. If the plan on screen is not saved, it asks first. Then tap the map where you will stand, and tap what you want to shoot. Your saved plans stay as they are.</p></details>
+      <details><summary>How do I save, move or share a plan?</summary><p>Under <b>My plans</b>, type a name and tap <b>Save this plan</b>. It keeps your notes too: type them in <b>Notes</b> under <b>Calendar &amp; shoot card</b>.</p><p>To send a plan, use <b>Copy link</b> or <b>Share</b>, or send the <b>shoot card</b>. Its QR code opens the same plan. Your notes are not in the link or the QR code, but the printed card shows them unless you untick <b>Include my notes on the card</b>.</p><p><b>To move a plan</b> to another browser, app or device: open it and tap <b>Copy link</b>. On the other one, paste it under <b>My plans</b>, tap <b>Open this link</b>, then <b>Save this plan</b>. Notes don’t come with it.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="plans">Open My plans ›</button></details>
+      <details><summary>How do I print a shoot card?</summary><p>Open <b>Calendar &amp; shoot card</b> and tap <b>Print or save as PDF</b>. You get one page with the times, two diagrams (a compass with the sunrise, sunset and Moon directions, and the view at sunrise or sunset) and a <b>QR code that opens this plan</b>. Untick <b>Include my notes on the card</b> to leave your notes off. You can add the shoot to your calendar there too.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="tools">Open Calendar &amp; shoot card ›</button></details>
+      <details><summary>How do I find the Sun or Moon with my phone?</summary><p>Tap <b>Point your phone</b> on <b>Today</b> or <b>Plan</b>. Hold the phone like a compass and follow the arrow. It glows brighter as you get closer. The buttons at the top pick the sunrise or sunset, the Sun now or the Moon now. If the Sun or Moon isn’t up, its button shows the next <b>rise</b> and its time, and the arrow points to where it rises. <b>Open camera view</b> shows the path over your camera picture. Tap <b>Sun</b> or <b>Moon</b> there to jump to now, the next rise or the next set. It aims for the place picked in the app, not where you are standing. Nearby is fine, but if you have been looking at somewhere far away, go back to <b>My location</b> first.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
     </div>
     <h4>Alerts and your phone</h4><div class="hp-c">
-      <details><summary>How do I get alerts?</summary><p><b>Afterglow has to be on your Home Screen first.</b> Alerts do not work from a browser page. Add it, open it from its icon, tap the bell, pick your alerts and tap <b>Save</b>. Your phone then asks for permission: allow it. You can ask for only Good skies or better.</p><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
-      <details><summary>How do I put it on my Home Screen?</summary><p>On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Install app</b> or <b>Add to Home screen</b>. On a Mac, use <b>Share</b>, then <b>Add to Dock</b> in Safari. The icon keeps its own copy of your plans and spots, so back up in the browser first and restore in the icon.</p></details>
-      <details><summary>Why am I not getting alerts?</summary><p>Check four things. Afterglow was opened from its icon when you turned them on. You tapped <b>Save</b>. Your phone’s own settings allow notifications from Afterglow. And <b>Only if the forecast is</b> is not set so high that most days do not count. If you moved to a new place, open the bell and tap <b>Save</b> again.</p><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
+      <details><summary>How do I get alerts?</summary><p><b>Add Afterglow to your Home Screen or Dock first</b>, because alerts don’t work in a browser tab. Open it from that icon and tap the <b>bell</b>.</p><ul><li><b>What:</b> sunrise, sunset, morning golden hour, evening golden hour</li><li><b>Which skies</b> (sunrise and sunset only): Any sky, Good or better, Great or better, or Epic only</li><li><b>How far ahead:</b> 15, 30, 60 or 90 minutes</li></ul><p>Tap <b>Save</b> and allow notifications. If you change location, open the bell and <b>Save</b> again to move your alerts.</p><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
+      <details><summary>How do I put it on my Home Screen?</summary><p>On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Install app</b> or <b>Add to Home screen</b>. On a Mac, use <b>Share</b>, then <b>Add to Dock</b> in Safari. The Home Screen app keeps its own copy of your plans and spots, separate from Safari. So back up in Safari first, then restore in the app.</p></details>
+      <details><summary>Why am I not getting alerts?</summary><p>Check these:</p><ul><li>You turned alerts on in the <b>Home Screen or Dock app</b>, not a browser tab.</li><li>You tapped <b>Save</b>.</li><li>Your device’s settings allow notifications from Afterglow.</li><li><b>Only if the forecast is</b> isn’t set so high that most days don’t count.</li><li>If you changed location, open the bell and tap <b>Save</b> again.</li></ul><button type="button" class="hp-go" data-to="alerts">Open the alerts ›</button></details>
       <details><summary>Does it work with no signal?</summary><p>Partly. The app opens, and Sun and Moon directions are worked out on your device. The forecast, the map and place search need a signal. Without one, <b>Today</b> shows the last forecast and says it is old.</p></details>
       <details><summary>How do I change the units, text size or colors?</summary><p>Tap the three dots at the top right, then <b>Settings</b>. You can pick miles or kilometers, larger text, light or dark, and which times show on <b>Today</b>.</p><button type="button" class="hp-go" data-to="settings">Open Settings ›</button></details>
       <details><summary>Does the app keep my information?</summary><p>There is no account and there are no ads. Your plans, spots and settings stay on your device. To get the forecast, the app sends the location to the weather service. If you turn on alerts, your place and choices are stored so they can be sent, and removed when you turn them off. The public website counts visits, without cookies or personal information.</p><button type="button" class="hp-go" data-to="privacy">Read the privacy details ›</button></details>
@@ -1180,7 +1215,7 @@ timesApply();
     <div class="bk-msg" id="bkMsgA" role="status"></div>
     <div class="tier-note" id="bkHint" style="margin-top:2px"></div>
     <div class="bk-h">Restore</div>
-    <div class="tier-note" style="margin-top:2px">Paste a backup code, or restore from a backup file. Restoring adds your saved plans, saved spots and things in the way to what is already here, and brings back your home place, units, text size, theme and sky rating card setting.</div>
+    <div class="tier-note" style="margin-top:2px">Paste a backup code, or restore from a backup file. Restoring adds your saved plans, saved spots and things in the way to what is already here. If something here is not in the backup, you choose whether to keep it. It also brings back your home place, units, text size, theme and sky rating card setting.</div>
     <span class="cx cx-bk"><textarea class="bk-ta" id="bkText" placeholder="Paste backup code here" aria-label="Backup code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><button type="button" class="cx-b" id="bkClear" aria-label="Clear the code"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
     <div class="bk-row"><button type="button" id="bkRestore">Restore from code</button><label class="bk-file">Restore from file…<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
     <div class="bk-msg" id="bkMsg" role="status"></div>
@@ -3185,6 +3220,27 @@ function scanTimelapseOne(win, hourly, real, fromMs, keep){
   return { win, points, bestRun, avgCloud, trimmed };
 }
 
+// 2.8.9: is the Moon in the sky during the By day window? Then it can be framed with the clouds. A thin sliver (under 15% lit) is left out:
+// it is hard to see in daylight. Returns null, or when it is up during the window and which way to look.
+function timelapseMoonToo(points, wins, lat, lon, fromMs){
+  const one = points.length === 1;
+  const a = Math.max(points[0].ms - (one ? 18e5 : 0), fromMs || 0), b = points[points.length - 1].ms + (one ? 18e5 : 0);
+  for(const w of wins.slice().sort((x, y) => x.start - y.start)){
+    const s = w.start.getTime(), e = w.end.getTime(), x = Math.max(a, s), y = Math.min(b, e);
+    if(y - x < 12e5) continue;   // under 20 minutes together: not worth a line
+    const mid = new Date((x + y) / 2), ph = moonPhaseInfo(mid);
+    if(ph.illumPct < 15) return null;
+    return { emoji: ph.emoji, from: s > a ? s : null, to: moonHorizontal(w.end, lat, lon).alt > MOON_UP_ALT + 1 ? null : e,
+             dir: y - x <= 4 * 36e5 ? ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"][Math.round(moonHorizontal(mid, lat, lon).az / 45) % 8] : "" };
+  }
+  return null;
+}
+function timelapseMoonLine(m){
+  if(!m) return "";
+  const t = ms => fmtZ(new Date(ms), state.tz);
+  const when = m.from && m.to ? ", from " + t(m.from) + " to " + t(m.to) : m.from ? ", from " + t(m.from) : m.to ? ", until " + t(m.to) : "";
+  return m.emoji + " Moon up too" + when + (m.dir ? ", in the " + m.dir : "");
+}
 function scanTimelapseWindow(dayStart, lat, lon, hourly, toReal, sunriseIso, sunsetIso){
   // toReal (optional): turns the place's wall-clock moments (dayStart, the hourly times) into real ones. Without it they are used as they are.
   const real = toReal || (x => x);
@@ -3198,6 +3254,7 @@ function scanTimelapseWindow(dayStart, lat, lon, hourly, toReal, sunriseIso, sun
   const live = scans.filter(x => x.points.length), rank = x => x.bestRun ? 1000 + x.bestRun.avg : x.points.length;
   const moon = live.length ? live.reduce((a, b) => rank(b) > rank(a) ? b : a) : scans.find(x => !x.daylightOnly && x.over) || scans[0] || null;
   if(sun) sun.isSun = true;
+  if(sun && sun.bestRun && sun.bestRun.avg >= 45) sun.moonToo = timelapseMoonToo(sun.bestRun.points, moonWins, lat, lon, fromMs);
   return { sun, moon, toReal: real, windAvailable: Array.isArray(hourly.wind_speed_700hPa) };
 }
 
@@ -3239,13 +3296,14 @@ function timelapseSharedTip(items, windAvailable){
 // It only adds a note: the window times themselves still come from the forecast.
 function timelapseLiveCheck(result, eventIso, mode){
   try{
-    const sun = result && result.sun; if(!sun || !sun.points || !sun.points.length) return null;
+    // 2.8.9: it speaks only for the By day window, and only when that window is within the next three hours
+    const sun = result && result.sun; if(!sun || !sun.bestRun || !(sun.bestRun.avg >= 45) || timelapseSunsetOnly(sun)) return null;
     const o = liveObsFor(eventIso, mode); if(!o) return null;
     const h = o.high, lm = o.lm;
     if(h == null && lm == null) return null;
     const obs = Math.round(100 * (1 - (1 - (h == null ? 0 : h) / 100) * (1 - (lm == null ? 0 : lm) / 100)));
     const now = Date.now();
-    const pts = sun.points.filter(p => { const t = (result.toReal ? result.toReal(p.time) : p.time).getTime(); return t >= now - 3600000 && t <= now + 3 * 3600000; });
+    const pts = sun.bestRun.points.filter(p => { const t = (result.toReal ? result.toReal(p.time) : p.time).getTime(); return t >= now - 3600000 && t <= now + 3 * 3600000; });
     if(!pts.length) return null;
     const fc = Math.round(pts.reduce((a, p) => a + p.cloud, 0) / pts.length);
     const diff = obs - fc;
@@ -3285,20 +3343,25 @@ function timelapseRow(title, r, emptyMsg, gold, sub){
 function timelapseCardHTML(result){
   const head = `<div class="tm-h"><span>Cloud timelapse</span></div>`;
   const noData = !result || ((!result.sun || !result.sun.points.length) && (!result.moon || !result.moon.points.length));
-  if(noData) return head + `<div class="tm-note">${result && ((result.sun && result.sun.over) || (result.moon && result.moon.over)) ? "Both windows have passed for today." : "No forecast hours to score for this day."}</div>`;
+  // 2.8.9: a window that has passed drops off the card. Both passed: one line that says where to look next.
+  const passed = r => !!(r && r.over && !(r.points && r.points.length)), PASSED = "Both windows have passed for today. Tap \u203a to see tomorrow.";
+  if(noData) return head + `<div class="tm-note">${result && (passed(result.sun) || passed(result.moon)) ? PASSED : "No forecast hours to score for this day."}</div>`;
   const good = r => !!(r && r.bestRun && r.bestRun.avg >= 45), hasWin = good(result.sun) || good(result.moon);
-  // Gold on the better window only.
-  const goldMoon = good(result.moon) && (!good(result.sun) || result.moon.bestRun.avg > result.sun.bestRun.avg), goldSun = good(result.sun) && !goldMoon;
+  // Gold on the better rating; both when they read the same, so two "Great" rows don't look different.
+  const rank = r => good(r) && !timelapseSunsetOnly(r) ? timelapseLabel(Math.round(r.bestRun.avg)) : null;
+  const same = !!rank(result.sun) && rank(result.sun) === rank(result.moon);
+  const goldMoon = good(result.moon) && (same || !good(result.sun) || result.moon.bestRun.avg > result.sun.bestRun.avg), goldSun = good(result.sun) && (same || !goldMoon);
   const win = r => good(r) ? fmt(r.bestRun.points[0].time) + "|" + fmt(r.bestRun.points[r.bestRun.points.length - 1].time) : null;
   const ks = timelapseNoWindowKind(result.sun), km = timelapseNoWindowKind(result.moon);
   let body;
-  if(ks && ks === km) body = `<div class="tm-note">${timelapseNoWindowMsg(ks, (result.sun && result.sun.trimmed) || (result.moon && result.moon.trimmed))}</div>`;
-  else if(win(result.sun) && win(result.sun) === win(result.moon)) body = timelapseRow("Daytime and Moon", result.sun, "", true);
-  else body = timelapseRow("Daytime", result.sun, "No daylight forecast hours.", goldSun) + timelapseRow("Moon", result.moon, "The Moon isn't up during forecast hours today.", goldMoon);
-  const tip = hasWin ? timelapseSharedTip([["Daytime clouds", result.sun], ["Moon", result.moon]].filter(x => good(x[1]) && !timelapseSunsetOnly(x[1])).map(x => ({ label: x[0], run: x[1].bestRun })), result.windAvailable) : "";
+  if(passed(result.sun) && passed(result.moon)) body = `<div class="tm-note">${PASSED}</div>`;
+  else if(ks && ks === km) body = `<div class="tm-note">${timelapseNoWindowMsg(ks, (result.sun && result.sun.trimmed) || (result.moon && result.moon.trimmed))}</div>`;
+  else if(win(result.sun) && win(result.sun) === win(result.moon)) body = timelapseRow("By day and by moonlight", result.sun, "", true);
+  else body = (passed(result.sun) ? "" : timelapseRow("By day", result.sun, "No daylight forecast hours.", goldSun, timelapseMoonLine(result.sun && result.sun.moonToo))) + (passed(result.moon) ? "" : timelapseRow("By moonlight", result.moon, "The Moon isn't up during forecast hours today.", goldMoon));
+  const tip = hasWin ? timelapseSharedTip([["By day", result.sun], ["By moonlight", result.moon]].filter(x => good(x[1]) && !timelapseSunsetOnly(x[1])).map(x => ({ label: x[0], run: x[1].bestRun })), result.windAvailable) : "";
   return head + body + (tip ? `<div class="tm-note">${tip}</div>` : "")
     + (hasWin && !result.windAvailable ? `<div class="tm-note">High-altitude wind is unavailable right now, so this uses cloud cover alone and is rougher than usual.</div>` : "")
-    + (result.liveMsg ? `<div class="tm-note"><b style="color:var(--sand);font-weight:600">Live check:</b>${result.liveMsg.slice(11)}</div>` : "");
+    + (result.liveMsg ? `<div class="tm-note"><b style="color:var(--sand);font-weight:600">By day live check:</b>${result.liveMsg.slice(11)}</div>` : "");
 }
 
 // A "Collapse" link at the bottom of the longer folds, so you don't have to scroll back up to the header to close one.
@@ -3312,7 +3375,7 @@ document.addEventListener("click", e => {
 });
 function uiFold(key, title, inner, cls){
   state.fold = state.fold || {};
-  return `<details class="plan-fold today-fold${cls ? " " + cls : ""}" data-fold="${key}"${state.fold[key] ? " open" : ""}><summary>${title}</summary><div class="fold-body">${inner}${(key === "sky" || key === "moon") ? FOLD_CLOSE : ""}</div></details>`;
+  return `<details class="plan-fold today-fold${cls ? " " + cls : ""}" data-fold="${key}"${state.fold[key] ? " open" : ""}><summary>${title}</summary><div class="fold-body">${inner}${(key === "sky" || key === "moon" || key === "dark") ? FOLD_CLOSE : ""}</div></details>`;
 }
 // 2.5.14b: redraw while keeping your place. The text in the top panel changes length from day to day, so a plain pixel scroll position (or even "the section I was in") can land on the wrong spot.
 // Take a reading line about a third of the way down the screen below the pinned bar and find the section sitting on it: the score, the description, the times list, the direction/wind/daylight tiles, or an open Sky breakdown / Moon section.
@@ -3438,6 +3501,7 @@ function syncLocLabel(){
   const onPlan = state.view === "plan" && state.plan && state.plan.loc;
   const fc = $("footChk");
   if(fc) fc.href = checklistLink(null);
+  const bp = $("barPlaceName"); if(bp){ const n = (state.loc && state.loc.name) || "Choose location"; bp.textContent = n.split(",")[0].trim() || n; $("barPlace").setAttribute("aria-label", "Change location, now " + n); }
   if(onPlan){ ln.textContent = ""; const sm = document.createElement("small"); sm.className = "loc-from"; sm.textContent = "Planning from"; ln.appendChild(sm); ln.appendChild(document.createTextNode(state.plan.loc.name)); }
   else ln.textContent = (state.loc && state.loc.name) || "Choose location";
   if(lb){ lb.setAttribute("aria-label", onPlan ? "Change or save planning place" : "Change or save location"); const c = lb.querySelector(".loc-change"), op = placesOpen(); if(c) c.textContent = op ? "Close ▴" : "Change or save ▾"; lb.setAttribute("aria-expanded", String(!!op)); if(op) lb.setAttribute("aria-label", "Close the place list"); }
@@ -3727,7 +3791,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.8.8.1";
+const RATE_VER = "2.8.9";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -3871,6 +3935,164 @@ function rcTick(){
   if(document.hidden || !state.rcArgs || !document.getElementById("rcSlot")) return;
   rcSlot(...state.rcArgs, true);
 }
+// ---------- Dark sky tonight (2.8.9): when it is fully dark, how much of that has no Moon, cloud by the hour, and the Milky Way core ----------
+// Worked out on the device from the Sun, the Moon and the forecast's cloud cover. Separate from the sunrise and sunset score.
+const DK_CORE = { ra: 17.7611, dec: -29.008, min: 10 };   // the bright middle of the Milky Way; "up" means at least 10 degrees high
+function dkUtc(iso, tz){   // a forecast time ("2026-12-27T17:09", the place's own clock) as a real instant
+  if(!planZoneOk(tz)) return new Date(iso).getTime();
+  const m = /^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(iso); if(!m) return NaN;
+  const g = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]), t = g - tzOffsetMs(tz, g);
+  return g - tzOffsetMs(tz, t);
+}
+function dkCore(t, obs){ return Astronomy.Horizon(new Date(t), obs, DK_CORE.ra, DK_CORE.dec, "normal"); }
+function dkSunAt(dir, from, obs, alt){ const r = Astronomy.SearchAltitude(Astronomy.Body.Sun, obs, dir, new Date(from), 1.1, alt); return r ? r.date.getTime() : null; }
+const dkBack = {};   // next time the core is up in the dark, by place and week (a search, so kept)
+function dkCoreBack(from, obs, lat, lon, tz){
+  const k = lat.toFixed(1) + "," + lon.toFixed(1) + "," + Math.floor(from / 6048e5); if(k in dkBack) return dkBack[k];
+  let out = "";
+  for(let i = 1; i <= 220; i += 3){
+    const a = dkSunAt(-1, from + i * 864e5, obs, -18), b = a && dkSunAt(1, a, obs, -18); if(!b) continue;
+    if(dkCore(b, obs).altitude < DK_CORE.min && dkCore(a, obs).altitude < DK_CORE.min) continue;
+    const o = planZoneOk(tz) ? { timeZone: tz } : {}, d = new Date(b), day = +d.toLocaleDateString("en-US", { ...o, day: "numeric" });
+    out = (day <= 10 ? "early " : day <= 20 ? "mid-" : "late ") + d.toLocaleDateString("en-US", { ...o, month: "long" }); break;
+  }
+  return dkBack[k] = out;
+}
+const DK_PREV = {};   // yesterday's cloud hours, by place and day
+function dkPrev(loc, day){
+  const k = loc.lat.toFixed(3) + "," + loc.lon.toFixed(3) + "," + day, e = DK_PREV[k] || (DK_PREV[k] = { at:0 });
+  if(!e.h && Date.now() - e.at > 3e5){
+    e.at = Date.now();
+    const q = new URLSearchParams({ latitude: loc.lat, longitude: loc.lon, hourly: "cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high", timezone: "auto", past_days: 1, forecast_days: 1 });
+    fetchWithTimeout("https://api.open-meteo.com/v1/forecast?" + q, 8000).then(r => r.ok ? r.json() : null).then(d => { if(d && d.hourly){ e.h = d.hourly; darkTick(); } }).catch(() => {});
+  }
+  return e.h || null;
+}
+function darkNight(now, next){
+  const { daily, hourly, loc, tz, activeDay } = state; if(!window.Astronomy || loc.lat == null) return null;
+  const obs = moonObserver(loc.lat, loc.lon), U = iso => dkUtc(iso, tz);
+  // 2.8.9: the day picked means the night that starts that evening, whether Sunrise or Sunset is on. The one exception: today before dawn,
+  // while last night is still under way, shows that night.
+  const n = !next && activeDay === 0 && U(daily.sunrise[0]) > now ? -1 : activeDay;
+  if(!daily.sunrise[n + 1]) return null;
+  const up = U(daily.sunrise[n + 1]); let dn = n >= 0 ? U(daily.sunset[n]) : NaN;
+  if(n < 0){ const r = Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, -1, new Date(up - 864e5), 1); dn = r ? r.date.getTime() : NaN; }
+  if(!(up > dn) || up - dn > 23 * 36e5) return null;   // no real night here (midnight sun or polar night)
+  const N = { dn, up, n, tz, tonight: n === 0 ? now >= U(daily.sunrise[0]) || n === activeDay : n < 0 };
+  const d0 = dkSunAt(-1, dn, obs, -18), d1 = d0 && d0 < up ? dkSunAt(1, d0, obs, -18) : null;
+  N.dark = d1 && d1 <= up ? [d0, d1] : null;
+  if(n < 0 && now > (N.dark ? N.dark[1] : up - 72e5)) return darkNight(now, true);
+  // the Moon's ups and downs through the night
+  const Mo = Astronomy.Body.Moon, ev = [];
+  [1, -1].forEach(dir => { const r = Astronomy.SearchRiseSet(Mo, obs, dir, new Date(dn), 1); if(r && r.date.getTime() < up) ev.push([r.date.getTime(), dir]); }); ev.sort((a, b) => a[0] - b[0]);
+  let on = ev.length ? ev[0][1] < 0 : moonHorizontal(new Date((dn + up) / 2), loc.lat, loc.lon).alt > MOON_UP_ALT, at = dn; N.moon = []; N.ev = ev;
+  ev.concat([[up, 0]]).forEach(([t]) => { if(on) N.moon.push([at, t]); at = t; on = !on; });
+  // 2.8.9: how much is lit is for one named moment, so it agrees with the Moon card: right now once the night is under way (unless the Moon has yet to rise), else at the coming moonrise, or at sunset if it is already up.
+  const rise = ev.find(q => q[1] > 0 && q[0] > now), upAt = t => N.moon.some(([a, b]) => t >= a && t < b), live = now >= dn && now <= up, soon = rise && !upAt(live ? now : dn);
+  N.lit = moonPhaseInfo(new Date(soon ? rise[0] : live || (N.tonight && !N.moon.length) ? now : dn)).illumPct;
+  N.litWhen = soon ? " by then" : live ? " now" : N.moon.length ? " at sunset" : "";
+  if(N.dark){
+    let free = [N.dark.slice()];
+    N.moon.forEach(([a, b]) => { free = free.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(q => q[1] > q[0])); });
+    const top = free.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))[0]; N.best = top && top[1] - top[0] >= 20 * 6e4 ? top : null;
+    let a = null, b = null, hi = null;
+    for(let t = N.dark[0]; t <= N.dark[1]; t += 3e5){ const c = dkCore(t, obs); if(c.altitude >= DK_CORE.min){ if(a == null) a = t; b = t; if(!hi || c.altitude > hi.alt) hi = { t, alt: c.altitude, az: c.azimuth }; } }
+    if(a != null && b - a >= 15 * 6e4) N.core = { a, b, hi };
+  }
+  if(!N.core) N.coreNote = 90 - Math.abs(loc.lat - DK_CORE.dec) < DK_CORE.min ? "It stays too low at this place" : (b => b ? "Back in " + b : "")(dkCoreBack(up, obs, loc.lat, loc.lon, tz));
+  // cloud by the hour (all heights together)
+  N.cloud = [];
+  const take = H => H.time.forEach((iso, i) => {
+    let c = H.cloud_cover && H.cloud_cover[i]; if(c == null){ const l = [H.cloud_cover_low, H.cloud_cover_mid, H.cloud_cover_high].map(x => x && x[i]).filter(x => x != null); c = l.length ? Math.max(...l) : null; }
+    if(c == null) return; const t = U(iso); if(t > dn - 18e5 && t < up + 18e5 && !N.cloud.some(x => x.t === t)) N.cloud.push({ t, c });
+  });
+  take(hourly);
+  // 2.8.9: the forecast starts at midnight today, so after midnight the evening hours of the night under way come from a small request of their own.
+  if(n < 0 && !(N.cloud.length && N.cloud[0].t - dn < 54e5)){ const H = dkPrev(loc, daily.time[0]); if(H){ take(H); N.cloud.sort((a, b) => a.t - b.t); } }
+  return N;
+}
+// 2.8.9: words on a time bar slide out of the way of the white dot (now) and the sunrise or sunset line. No room left: the word goes until there is.
+function barWords(bar){
+  const w = bar.getBoundingClientRect().width; if(!w) return;
+  const no = [...bar.querySelectorAll(".lt-now:not([hidden]), .dk-now:not([hidden]), .lt-tick, .lt-best")].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - 4, r.right + 4]);
+  bar.querySelectorAll(".bw").forEach(b => {
+    b.style.transform = ""; b.style.visibility = "";
+    const r = b.getBoundingClientRect(), g = b.parentNode.getBoundingClientRect(), wd = r.width; if(!wd) return;
+    let free = [[g.left + Math.min(4, Math.max(0, r.left - g.left)), g.right - Math.min(4, Math.max(0, g.right - r.right))]];
+    no.forEach(([x, y]) => { free = free.flatMap(([m, n]) => y <= m || x >= n ? [[m, n]] : [[m, x], [y, n]]); });
+    const to = free.filter(([m, n]) => n - m >= wd - .5).map(([m, n]) => Math.max(m, Math.min(n - wd, r.left)) - r.left).sort((m, n) => Math.abs(m) - Math.abs(n))[0];
+    if(to == null) b.style.visibility = "hidden"; else if(Math.abs(to) > .5) b.style.transform = "translateX(" + to.toFixed(1) + "px)";
+  });
+}
+const barsNow = () => document.querySelectorAll(".lt-bar, .dk-bar").forEach(barWords);
+addEventListener("resize", barsNow); document.addEventListener("toggle", barsNow, true); if(document.fonts && document.fonts.ready) document.fonts.ready.then(barsNow);
+// The mark for the time right now, while this night is under way. 2.8.9: a glowing dot while the Moon is up, a plain line while it is not,
+// so the dot is never read as a Moon that is not there.
+function dkTick(){
+  document.querySelectorAll(".dk-bar[data-dn]").forEach(b => {
+    const a = +b.dataset.dn, z = +b.dataset.up, x = (Date.now() - a) / (z - a), e = b.querySelector("em"), on = x >= 0 && x <= 1;
+    const moon = (b.dataset.moon || "").split(",").some(r => { const [m, n] = r.split("-"); return Date.now() >= +m && Date.now() < +n; });
+    e.hidden = !on; b.classList.toggle("on", on); e.classList.toggle("moon", moon); e.classList.toggle("line", !moon); if(!on) return barWords(b);
+    e.style.left = (x * 100).toFixed(2) + "%"; e.firstChild.style.transform = "translateX(" + (x < .05 ? -15 : x > .95 ? -85 : -50) + "%)"; barWords(b);
+  });
+}
+const dkWord = c => c <= 12 ? "Clear" : c <= 35 ? "Mostly clear" : c <= 65 ? "Partly cloudy" : c <= 87 ? "Mostly cloudy" : "Cloudy";
+function darkSkyHtml(){
+  let N; try{ N = darkNight(Date.now()); }catch(e){ return ""; }
+  if(!N) return "";
+  const T = t => fmtZ(new Date(t), N.tz), TM = t => { const h = localHM(new Date(t), N.tz); return h.h === 0 && h.m === 0 ? "midnight" : T(t); }, RG = (a, b) => tRange(T(a), T(b)), nw = x => `<span class="nw">${x}</span>`, P = t => Math.max(0, Math.min(100, (t - N.dn) / (N.up - N.dn) * 100)), box = (a, b) => `left:${P(a).toFixed(2)}%;width:${(P(b) - P(a)).toFixed(2)}%`;
+  const avg = (a, b) => { const l = N.cloud.filter(x => x.t >= a - 18e5 && x.t <= b + 18e5); return l.length ? l.reduce((q, x) => q + x.c, 0) / l.length : null; };
+  const span = N.best || N.dark || [N.dn, N.up], over = N.best && N.tonight && Date.now() > N.best[1] && N.dark && Date.now() < N.dark[1], a0 = avg(...span), c = a0, word = c == null ? "" : dkWord(c), bad = c != null && c > 65;
+  const full = N.lit >= 98 ? "Full Moon" : N.lit <= 2 ? "New Moon" : N.lit + "% lit" + N.litWhen;
+  // one plain line under the heading
+  let say = "";
+  if(c != null){
+    const hrs = N.cloud.filter(x => x.t >= span[0] - 18e5 && x.t <= span[1] + 18e5), runs = []; let r = null;
+    hrs.forEach(x => { if(x.c <= 30){ if(!r) runs.push(r = [x.t, x.t]); r[1] = x.t; } else r = null; });
+    const top = runs.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))[0];
+    if(hrs.every(x => x.c <= 30)) say = (hrs.every(x => x.c <= 15) ? "Clear" : "Mostly clear") + " sky expected the whole time.";
+    else if(top && top[1] - top[0] >= 72e5) say = "Clearest " + (top[0] <= span[0] ? "until about " + TM(top[1]) : top[1] >= span[1] ? "after about " + TM(top[0]) : "from about " + RG(top[0], top[1])) + ".";
+    else say = bad ? "Cloud will likely hide most of it." : "Some cloud, about " + Math.round(c / 5) * 5 + "% of the sky.";
+  }
+  if(over) say = "That stretch is over, and the Moon is up now.";
+  const len = N.best ? (N.best[1] - N.best[0]) / 6e4 : 0, half = Math.round(len / 30) / 2, dur = len < 55 ? Math.round(len / 5) * 5 + " min" : "About " + (half % 1 ? Math.floor(half) + "\u00bd" : half) + (half === 1 ? " hour" : " hours");
+  const head = !N.dark ? "Never fully dark" : N.best ? dur + ", no Moon" : "Moon up while it is dark";
+  if(!N.dark) say = "The Sun stays just below the horizon, so some glow lasts all night."; else if(!N.best) say = (N.lit >= 40 ? "Its light will hide the faint stars. " : "It is only " + N.lit + "% lit, so it won\u2019t wash out much. ") + say;
+  const sum = [N.dark ? (N.best ? "No Moon " + RG(...N.best) : "Moon up, " + full) : "Never fully dark"];
+  if(bad) sum.unshift(word); else if(word) sum.push(word);
+  if(N.core && N.best && !bad && Math.min(N.core.b, N.best[1]) - Math.max(N.core.a, N.best[0]) >= 18e5) sum.push("Milky Way up");   // up in the dark with no Moon
+  const seg = (a, b, cls, txt) => `<i class="${cls}" style="${box(a, b)}">${txt && P(b) - P(a) > (txt.length > 5 ? 30 : 15) ? `<span class="bw">${txt}</span>` : ""}</i>`;
+  let bar = "";
+  if(N.dark){
+    bar = seg(N.dn, N.dark[0], "dk-tw", "") + seg(N.dark[1], N.up, "dk-tw dk-am", "");
+    N.moon.forEach(([a, b]) => { const x = Math.max(a, N.dark[0]), y = Math.min(b, N.dark[1]); if(y > x) bar += seg(x, y, "dk-mo", "Moon is up"); });
+    if(N.best) bar += seg(...N.best, "", "Dark"); if(N.core) bar += `<u style="${box(N.core.a, N.core.b)}"></u>`; if(N.best) bar += `<s style="${box(...N.best)}"></s>`;
+    bar = `<div class="dk-bar" data-dn="${N.dn}" data-up="${N.up}" data-moon="${N.moon.map(([a, b]) => Math.round(a) + "-" + Math.round(b)).join(",")}" aria-hidden="true">${bar}<em class="dk-now" hidden><span>Now</span></em></div><div class="dk-e"><span>Sunset ${T(N.dn)}</span><span>Sunrise ${T(N.up)}</span></div>${N.core ? '<div class="dk-k">Purple: Milky Way core is up</div>' : ""}`;
+  }
+  const all = avg(N.dn, N.up), cl = N.cloud.length > 3 && N.cloud[0].t - N.dn < 54e5 ? `<div class="dk-e dk-ch"><span>Cloud, hour by hour</span><span>${dkWord(all)}</span></div><div class="dk-c" aria-hidden="true">${N.cloud.map(x => { const a = Math.max(N.dn, x.t - 18e5), b = Math.min(N.up, x.t + 18e5); return b > a ? `<i style="${box(a, b)}"><b style="height:${Math.max(5, Math.round(x.c))}%"></b></i>` : ""; }).join("")}</div>` : "";
+  const mv = N.ev.length ? N.ev.map(([t, d], i) => (d > 0 ? (i ? "rises " : "Rises ") : (i ? "sets " : "Sets ")) + T(t)).join(", ") : N.moon.length ? "Up all night" : "Down all night";
+  const DIR = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"], h = N.core && N.core.hi;
+  const row = (k, v, sm) => `<div class="dk-r"><span>${k}</span><b>${v}${sm ? `<small>${sm}</small>` : ""}</b></div>`;
+  const hid = N.core && N.best && (N.core.b <= N.best[0] || N.core.a >= N.best[1]) || (N.core && !N.best);
+  const body = `<div class="dk-h"><span>${head}</span>${N.best ? `<b>${nw(RG(...N.best))}</b>` : ""}</div><div class="dk-s">${say}</div>${bar}${cl}
+    ${N.dark ? row("Fully dark", RG(...N.dark)) : ""}${row("Moon", mv, full)}${N.dark ? row("Milky Way core", N.core ? "Up " + RG(N.core.a, N.core.b) : "Not up", h ? (h.alt > 75 ? "Almost overhead at " + T(h.t) : "Look " + DIR[Math.round(h.az / 45) % 8] + " at " + T(h.t) + ", " + Math.round(h.alt) + "\u00b0\u00a0up") + (hid ? ". The Moon is up then." : "") : N.coreNote) : ""}
+    <div class="dk-n">Town lights make a big difference, and the app can\u2019t see them.</div>`;
+  const o = planZoneOk(N.tz) ? { timeZone: N.tz } : {}, day = new Date(N.dn).toLocaleDateString("en-US", { ...o, weekday: "long" });
+  // after midnight the night under way began yesterday, so it goes by that evening's name: the date bar already shows the new day
+  const past = N.dn < Date.now() && new Date(N.dn).toLocaleDateString("en-US", o) !== new Date().toLocaleDateString("en-US", o);
+  return uiFold("dark", `<span>\u{1F30C} Dark sky ${N.tonight && !past ? "tonight" : day + " night"}</span> <span class="sub">${sum.map(nw).join(" \u00b7 ")}</span>`, body, "moonfold darkfold");
+}
+// 2.8.9: the Dark sky card keeps up with the clock too (once a minute and when the app is reopened): only its words and body change, so it stays open or closed.
+function darkTick(){
+  if(document.hidden || !state.daily) return;
+  const f = document.querySelector('details[data-fold="dark"]'); if(!f) return;
+  const html = darkSkyHtml(); if(!html) return;
+  const t = document.createElement("template"); t.innerHTML = html; const n = t.content.firstElementChild;
+  const a = f.querySelectorAll("summary > span"), b = n.querySelectorAll("summary > span");
+  b.forEach((x, i) => { if(a[i] && a[i].innerHTML !== x.innerHTML) a[i].innerHTML = x.innerHTML; });
+  const fb = f.querySelector(".fold-body"), close = fb.querySelector(".fold-close"), nb = n.querySelector(".fold-body"), nc = nb.querySelector(".fold-close"); if(nc) nc.remove();
+  [...fb.childNodes].forEach(x => { if(x !== close) x.remove(); }); fb.prepend(...nb.childNodes); dkTick();
+}
 // 2.5.7b: the Moon card (lit percentage, "Right now" position) is redrawn when the app is reopened and once a minute, for today only.
 function moonTick(){
   if(document.hidden || !state.daily || state.activeDay !== 0) return;
@@ -3893,7 +4115,7 @@ function markNowRows(){
     rs.forEach(r => { if(t >= +r.dataset.ws && t < +r.dataset.we && getComputedStyle(r).display !== "none" && (!win || rank(r) > rank(win))) win = r; });
     rs.forEach(r => { if(r.classList.contains("now") !== (r === win)) r.classList.toggle("now", r === win); });
   });
-  document.querySelectorAll(".lt").forEach(ltTick);
+  document.querySelectorAll(".lt").forEach(ltTick); dkTick();
 }
 function ltTick(el){
   const d = el.dataset, n = k => +d[k], t = Date.now(), eve = d.m === "evening", hasB = d.b0 != null, M = 60000;
@@ -3916,6 +4138,7 @@ function ltTick(el){
   const head = el.querySelector(".lt-head"), dot = el.querySelector(".lt-now");
   if(head.dataset.h !== html){ head.dataset.h = html; head.innerHTML = html; head.classList.toggle("on", gold); }
   if(dot.hidden === on) dot.hidden = !on;
+  setTimeout(() => barWords(el.querySelector(".lt-bar")), 0);
   if(on){ const l = ((t - n("t0")) / (n("t1") - n("t0")) * 100).toFixed(1) + "%"; if(dot.style.left !== l) dot.style.left = l; }
 }
 // 2.8.0: "Why" and "All times" on the main card; the choice is kept while the page is open.
@@ -3948,7 +4171,7 @@ new MutationObserver(foldAllSync).observe(document.getElementById("app"), { chil
 setInterval(markNowRows, 30000);
 new MutationObserver(markNowRows).observe(document.getElementById("app"), { childList: true, subtree: true });
 setInterval(rcTick, 60000);
-setInterval(moonTick, 60000);
+setInterval(() => { moonTick(); darkTick(); }, 60000);
 setInterval(() => { try{ if(state.planTick) state.planTick(); }catch(e){} }, 20000);
 // 2.5.7c: reopening the app after more than 15 minutes does what the Refresh button does (forecast, score, text, Moon card, "Updated" time).
 // Not on the Plan tab (the person may be mid-edit); at most one try every 2 minutes; the page keeps its scroll position.
@@ -3965,7 +4188,7 @@ function autoRefreshIfOld(){
     return true;
   }catch(e){ state.autoRefreshing = false; return false; }
 }
-document.addEventListener("visibilitychange", () => { if(!document.hidden){ if(!autoRefreshIfOld()){ rcTick(); moonTick(); } try{ if(state.planTick) state.planTick(); }catch(e){} } });
+document.addEventListener("visibilitychange", () => { if(!document.hidden){ if(!autoRefreshIfOld()){ rcTick(); moonTick(); darkTick(); } try{ if(state.planTick) state.planTick(); }catch(e){} } });
 window.addEventListener("pageshow", e => { if(e.persisted) autoRefreshIfOld(); });
 function renderToday(app, tabsHtml){
   state.fold = state.fold || {};
@@ -4032,7 +4255,7 @@ function renderToday(app, tabsHtml){
     const lastDay = Math.min(9, daily.time.length - 1);
     const nx = pickInitialView(daily, state.loc.lat, state.loc.lon, state.tz), away = nx.activeDay !== activeDay || nx.mode !== mode;
     const nxLbl = `Go to the next ${nx.mode === "evening" ? "sunset" : "sunrise"}`;
-    html += `<div class="day-dock"><div class="dd-top"><button class="day-step" id="barPrev" aria-label="Previous day"${activeDay <= 0 ? " disabled" : ""}>‹</button><button class="dd-date${away ? " home" : ""}" id="barDate">${dLbl}</button>${away ? `<button class="dd-now" id="barNow" aria-label="${nxLbl}" title="${nxLbl}">Now</button>` : ""}<button class="day-step" id="barNext" aria-label="Next day"${activeDay >= lastDay ? " disabled" : ""}>›</button></div>
+    html += `<div class="day-dock"><div class="dd-top"><button class="day-step" id="barPrev" aria-label="Previous day"${activeDay <= 0 ? " disabled" : ""}>‹</button><div class="dd-mid"><button class="dd-date${away ? " home" : ""}" id="barDate">${dLbl}</button><button class="dd-place" id="barPlace"><span aria-hidden="true">📍</span><span id="barPlaceName"></span></button></div>${away ? `<button class="dd-now" id="barNow" aria-label="${nxLbl}" title="${nxLbl}">Now</button>` : ""}<button class="day-step" id="barNext" aria-label="Next day"${activeDay >= lastDay ? " disabled" : ""}>›</button></div>
     <div class="toggle-row">
       <button class="toggle-btn ${mode==='morning'?'active':''}" data-mode="morning">Sunrise</button>
       <button class="toggle-btn ${mode==='evening'?'active':''}" data-mode="evening">Sunset</button>
@@ -4096,7 +4319,7 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
         let line = "";
         if(hasLine){
           const x = t => Math.max(0, Math.min(100, (t - t0) / (t1 - t0) * 100)), pc = v => v.toFixed(2) + "%", cx = x(cut), evn = evening ? "Sunset" : "Sunrise", ex = x(ev);
-          const seg = (cls, a, b, txt, st) => `<span class="lt-seg ${cls}" style="left:${pc(a)};width:calc(${pc(b - a)} - 1px);${st || ""}">${txt}</span>`;
+          const seg = (cls, a, b, txt, st) => `<span class="lt-seg ${cls}" style="left:${pc(a)};width:calc(${pc(b - a)} - 1px);${st || ""}">${txt ? `<span class="bw">${txt}</span>` : ""}</span>`;
           const G = evening ? [0, cx] : [cx, 100], B = evening ? [cx, 100] : [0, cx], blueTxt = B[1] - B[0] >= 13 ? "Blue" : "";
           const say = `${evening ? "" : "First light " + fmt(blueStart) + ". Blue hour to " + fmt(blueEnd) + ". "}Golden hour ${tRange(fmt(goldenStart), fmt(goldenEnd))}. ${evn} ${fmtTime(eventIso)}. ${best ? "Best light " + tRange(fmt(new Date(best[0])), fmt(new Date(best[1]))) + ". " : ""}${evening ? "Blue hour to last light at " + fmt(blueEnd) + ". " : ""}Show all times`;
           line = `<div class="lt" data-anchor="times" data-m="${mode}" data-t0="${t0 + off}" data-t1="${t1 + off}" data-cut="${cut + off}" data-ev="${ev + off}"${best ? ` data-b0="${best[0] + off}" data-b1="${best[1] + off}"` : ""} data-rest="${best ? "Best light|" + tRange(fmt(new Date(best[0])), fmt(new Date(best[1]))) : "Scored for|" + fmt(new Date(ev + (evening ? 1 : -1) * PEAK_OFFSET_MIN*min))}" data-end="${fmt(new Date(t1))}">
@@ -4151,28 +4374,32 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
     </div>`;
   const skyExtra = (s.hazeFromVis ? ` · <span class="nw">Vis ${fmtVis(s.vis)}</span>` : "") + (s.precip >= 20 ? ` · <span class="nw">Rain ${Math.round(s.precip)}%</span>` : "");
   html += uiFold("sky", `<span>☁️ Sky breakdown (forecast)</span> <span class="sub"><span class="nw">High ${Math.round(sF.high)}%</span> · <span class="nw">Mid ${Math.round(sF.mid)}%</span> · <span class="nw">Low ${Math.round(sF.low)}%</span>${skyExtra}</span>`, skyInner);
+  html += spotsFoldHtml();   // 2.8.9: with the sunrise and sunset cards, ahead of the Moon and night ones
 
   const moon = computeMoonInfoPlace(parseLocalDate(daily.time[activeDay]), loc.lat, loc.lon, sunrise, sunset);
   const timelapse = scanTimelapseWindow(parseLocalDate(daily.time[activeDay]), loc.lat, loc.lon, hourly, frameR, sunrise, sunset);
   timelapse.liveMsg = timelapseLiveCheck(timelapse, eventIso, mode);
   let tlSum = "";
-  { const pick = [timelapse.sun, timelapse.moon].filter(r => r && r.bestRun && r.bestRun.avg >= 45).sort((a, b) => b.bestRun.avg - a.bestRun.avg)[0];
-    if(pick){ const bp = pick.bestRun.points; tlSum = ` · <span class="nw">${timelapseSunsetOnly(pick) ? "Daytime clouds only at sunset" : (pick === timelapse.moon ? "Moon cloud" : "Daytime clouds") + " " + timelapseLabel(Math.round(pick.bestRun.avg)) + ", " + (bp.length === 1 ? "~" : "") + fmt(bp[0].time)}</span>`;
-      // 2.5.9c: when the daytime window is the one shown, say how the Moon's own cloud looks so the two aren't read as one thing.
-      if(pick !== timelapse.moon && timelapse.moon && timelapse.moon.points.length && !(timelapse.moon.bestRun && timelapse.moon.bestRun.avg >= 45)){
+  { const picks = [timelapse.sun, timelapse.moon].filter(r => r && r.bestRun && r.bestRun.avg >= 45);
+    if(picks.length){
+      // 2.8.9: every good window is named, By day then By moonlight, as the rows are.
+      const hr = t => fmt(t).replace(/:00(?=[\s\u00a0\u202f]*[ap]\.?\s?m)/i, "");
+      tlSum = picks.map(r => { const bp = r.bestRun.points; return ` · <span class="nw">${timelapseSunsetOnly(r) ? "By day: only at sunset" : (r === timelapse.moon ? "By moonlight" : "By day") + ": " + timelapseLabel(Math.round(r.bestRun.avg)) + ", " + (bp.length === 1 ? "~" : "") + hr(bp[0].time)}</span>`; }).join("");
+      // 2.5.9c: when only the daytime window is good, say how the Moon's own cloud looks so the two aren't read as one thing.
+      if(picks.length === 1 && picks[0] !== timelapse.moon && timelapse.moon && timelapse.moon.points.length){
         const mk = timelapseNoWindowKind(timelapse.moon);
         const mw = mk === "clear" ? "clear sky" : mk === "solid" ? "mostly cloud-covered" : mk === "patchy" ? "patchy cloud" : "no good cloud window";
-        tlSum += ` · <span class="nw">Moon: ${mw}</span>`; } }
+        tlSum += ` · <span class="nw">By moonlight: ${mw}</span>`; } }
     else if((timelapse.sun && timelapse.sun.points.length) || (timelapse.moon && timelapse.moon.points.length)){
       // 2.4.9f: say why there is no window ("clear sky", "solid cloud", "patchy cloud"), or just "no good window" when daytime and Moon differ.
       const ks = [timelapseNoWindowKind(timelapse.sun), timelapseNoWindowKind(timelapse.moon)].filter(Boolean);
       const k = ks.length && ks.every(x => x === ks[0]) ? ks[0] : null;
-      const why = k === "clear" ? "clear sky, nothing to move" : k === "solid" ? "solid cloud, nothing to move" : k === "patchy" ? "patchy cloud, little movement" : "no good window";
+      const why = k === "clear" ? "clear sky, no clouds to film" : k === "solid" ? "solid cloud, little to see moving" : k === "patchy" ? "patchy cloud, little movement" : "no good window";
       tlSum = ` · <span class="nw">Timelapse: ${why}</span>`; } }
   if(state.windPending) tlSum = ` · <span class="nw">Timelapse: checking wind…</span>`;
-  html += uiFold("moon", `<span>🎞 Timelapse &amp; <span id="moonEmoji">${moon.emoji}</span> Moon</span> <span class="sub"><span id="moonPh">${moon.phaseName}</span> · <span class="nw" id="moonPct">${moon.illumPct}% lit</span>${tlSum}</span>`, `${timelapseCardHTML(timelapse)}<div id="moonSlot">${moonCardHTML(moon)}</div>${moonMoreHTML(moon)}`, "moonfold");
+  html += uiFold("moon", `<span>🎞 Cloud timelapse &amp; <span id="moonEmoji">${moon.emoji}</span> Moon</span> <span class="sub"><span id="moonPh">${moon.phaseName}</span> · <span class="nw" id="moonPct">${moon.illumPct}% lit</span>${tlSum}</span>`, `${timelapseCardHTML(timelapse)}<div id="moonSlot">${moonCardHTML(moon)}</div>${moonMoreHTML(moon)}`, "moonfold");
+  html += darkSkyHtml();   // 2.8.9
 
-  html += spotsFoldHtml();
   html += checklistBtnHtml(state.loc, "todayChk");
   app.innerHTML = html; hoistTabs();
   spotsFill();
@@ -4192,6 +4419,7 @@ const bestItem = bestLight ? `<div class="hero-time-item"><div class="k">Best li
   };
   [["barPrev", -1], ["barNext", 1]].forEach(([id, d]) => { const b = $(id); if(b) b.addEventListener("click", () => stepDay(d)); });
   ["barDate", "barNow"].forEach(id => { const b = $(id); if(b) b.addEventListener("click", goHome); });
+  { const b = $("barPlace"); if(b) b.addEventListener("click", () => { window.scrollTo(0, 0); if(!placesOpen()) openPlaces(); }); }
   bindFolds();
   const staleBtn = $("staleRetry");
   if(staleBtn) staleBtn.addEventListener("click", () => boot(state.loc, true));
@@ -4447,6 +4675,49 @@ function planLink(p){
 const PLANS_KEY = "afterglow_plans";
 function loadPlans(){ try{ const a = JSON.parse(localStorage.getItem(PLANS_KEY)); return Array.isArray(a) ? a.filter(x => x && x.id && x.name && x.link) : []; }catch(e){ return []; } }
 function savePlans(a){ try{ localStorage.setItem(PLANS_KEY, JSON.stringify(a.slice(0, 40))); return true; }catch(e){ return false; } }
+function planAutoName(p){ const sub = p.subject && p.subject.name && p.subject.name !== "Subject" ? p.subject.name : ""; return (sub || p.loc.name) + " · " + planDayLabel(p.date); }
+// 2.8.9: New plan. Asks first when the plan on screen is not among the saved ones. The time of day is left out of that check: dragging the bar to look around is not a change worth a question.
+const PLAN_STEPS_KEY = "ag_plansteps";
+function planStepsSeen(){ try{ return localStorage.getItem(PLAN_STEPS_KEY) === "1"; }catch(e){ return true; } }
+function planStepsDone(){ try{ localStorage.setItem(PLAN_STEPS_KEY, "1"); }catch(e){} }
+function planSig(p, l){ try{ const q = new URL(l, location.href).searchParams; let d = q.get("d") || ""; if(d < planToday(p.loc.tz)) d = planToday(p.loc.tz); return ["lat", "lon", "sl", "so", "sn", "sk", "vm", "al"].map(k => q.get(k) || "").join("|") + "|" + d; }catch(e){ return ""; } }
+function planIsSaved(p){ const me = planSig(p, planLink(p)); return loadPlans().some(x => planSig(p, x.link) === me); }
+// 2.8.9: notes are kept with the saved plan, on this device only (never in the link). p.savedId is the entry last saved or opened; it counts only while the screen still shows that plan.
+function planEntry(p){ if(!p.savedId) return null; const x = loadPlans().find(y => y.id === p.savedId); return x && planSig(p, x.link) === planSig(p, planLink(p)) ? x : null; }
+function planKeepNotes(p){ if(!planEntry(p)) return; const list = loadPlans(), x = list.find(y => y.id === p.savedId); x.notes = String(p.calNotes || "").slice(0, 600); savePlans(list); }
+function planNotesWhere(p){ const x = planEntry(p); return "Used on the shoot card and in calendar events. " + (x && (x.notes || "") === (p.calNotes || "") ? "Kept with your saved plan." : "Save this plan under My plans to keep them."); }
+function newPlan(p){
+  state.plan = { loc: p.loc, homeLoc: p.homeLoc, view: p.view, fold: p.fold, unit: p.unit, finder: p.finder, date: null, subject: null, tap: "you", steps: 1, searching: false, results: [], msg: "" };
+  saveUi(); render(); window.scrollTo({ top: 0, behavior: "instant" });
+}
+function askNewPlan(p){
+  const saved = planIsSaved(p), nt = (p.calNotes || "").trim(), loose = !!nt && !loadPlans().some(x => (x.notes || "").trim() === nt), notes = loose || !!(p.calTitle || "").trim();
+  if(saved && !notes){ newPlan(p); return; }
+  const E = (t, c, v) => { const e = document.createElement(t); if(c) e.className = c; if(v != null) e.textContent = v; return e; }, back = document.activeElement;
+  const ov = E("div", "ra"), bx = E("div", "ra-box"); ov.id = "npAsk"; bx.setAttribute("role", "dialog"); bx.setAttribute("aria-modal", "true"); bx.setAttribute("aria-labelledby", "npT");
+  const h = E("h2", null, "Start a new plan?"); h.id = "npT"; bx.append(h);
+  if(!saved){ const q = E("p", null, "The plan on screen is not saved: "), sn = p.subject && p.subject.name && p.subject.name !== "Subject" ? p.subject.name : ""; q.append(E("b", "ra-n", sn || "your subject")); q.append(" from " + (p.loc.name === "Dropped pin" ? "your pin on the map" : p.loc.name) + ", " + planDayLabel(p.date) + "."); bx.append(q); }
+  bx.append(E("p", null, "Starting new clears the subject, your height, your notes and the event title, and goes back to today. Your saved plans are not touched." + (loose ? " These notes are not in a saved plan yet." : "") + ((p.calTitle || "").trim() ? " The event title is not kept in a saved plan." : "")));
+  const msg = E("p", "ra-b"); msg.hidden = true; msg.setAttribute("role", "alert"); bx.append(msg);
+  const shut = () => { ov.remove(); document.removeEventListener("keydown", key, true); };
+  const B = (t, sub, c, f) => { const b = E("button", "ra-x " + c); b.type = "button"; b.append(E("b", null, t)); if(sub) b.append(E("small", null, sub)); b.onclick = f; bx.append(b); return b; };
+  let first;
+  if(!saved) first = B("Save it, then start new", "Adds it to My plans", "", () => {
+    const list = loadPlans(), base = planAutoName(p).slice(0, 50), has = n => list.some(x => x.name.toLowerCase() === n.toLowerCase()); let name = base, k = 2; while(has(name)) name = base + " (" + (k++) + ")";
+    list.unshift({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, link: planLink(p), place: p.loc.name, date: p.date, ts: Date.now(), notes: String(p.calNotes || "").slice(0, 600) });
+    if(list.length > 40){ msg.textContent = "You have 40 saved plans, which is the most it keeps. Delete one in My plans first."; msg.hidden = false; return; }
+    if(!savePlans(list)){ msg.textContent = "Couldn't save in this browser (storage is full or blocked)."; msg.hidden = false; return; }
+    shut(); newPlan(p);
+  });
+  const go = B(saved ? "Start new" : "Start new without saving", "", "bad", () => { shut(); newPlan(p); });
+  const cancel = () => { shut(); try{ if(back && back.focus) back.focus({ preventScroll: true }); }catch(e){} }, last = B("Cancel", "", "no", cancel); first = first || go;
+  function key(e){
+    if(e.key === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); cancel(); return; }
+    if(e.key !== "Tab") return; const a = document.activeElement; e.stopImmediatePropagation();
+    if(e.shiftKey && (a === first || !ov.contains(a))){ e.preventDefault(); last.focus(); } else if(!e.shiftKey && (a === last || !ov.contains(a))){ e.preventDefault(); first.focus(); }
+  }
+  ov.append(bx); ov.addEventListener("click", e => { e.stopPropagation(); if(e.target === ov) cancel(); }); document.addEventListener("keydown", key, true); document.body.append(ov); first.focus({ preventScroll: true });
+}
 function planFromLink(search){
   try{
     const q = new URLSearchParams(search != null ? search : location.search);
@@ -4646,7 +4917,7 @@ function planPrintHtml(p, pl, qr){
   }
   const sk = [["evening", "Sunset"], ["morning", "Sunrise"]].map(([m, n]) => { const t = planSkyLine(p, sun, m); return t ? n + " " + t : ""; }).filter(Boolean);
   const sky = `<h2>Sky outlook</h2><div class="pr-note" style="font-size:12px;">${sk.length ? esc(sk.join(" · ")) + ". A snapshot of the forecast on " + esc(planDayLabel(new Date().toISOString().slice(0, 10))) + "; it can change." : "This date is outside the forecast window, so there is no sky score. Directions and times above are still exact."}</div>`;
-  const nt = (p.calNotes || "").trim().slice(0, 600), longNote = nt.length > 200;
+  const nt = (p.cardNoNotes ? "" : p.calNotes || "").trim().slice(0, 600), longNote = nt.length > 200;
   const notes = !nt ? "" : longNote ? `<div class="pr-note" style="margin-top:8px;">My notes continue on page 2.</div><div style="break-before:page;page-break-before:always;"><h2 style="margin-top:0">My notes · ${esc(planEventTitle(p))}</h2><div class="pr-box" style="font-size:13px;line-height:1.5;">${esc(nt)}</div></div>` : `<h2>My notes</h2><div class="pr-box">${esc(nt)}</div>`;
   const title = planEventTitle(p);
   let hzBlock = "";
@@ -4655,6 +4926,7 @@ function planPrintHtml(p, pl, qr){
     if(ev){
       const S0 = bodyHorizontal(Astronomy.Body.Sun, ev, p.loc.lat, p.loc.lon), M0 = bodyHorizontal(Astronomy.Body.Moon, ev, p.loc.lat, p.loc.lon);
       const hzo = planHorizonInner(p, pl, tz, ev, S0, M0, sun);
+      if(hzo && hzo.svg) hzo.svg = hzo.svg.replace(/<g><rect[^>]*\/><text[^>]*>Drop a Subject pin to center this view<\/text><\/g>/, "");   // that hint is for the screen, not the card
       if(hzo && hzo.svg) hzBlock = `<h2>View at ${em === "morning" ? "sunrise" : "sunset"} · ${esc(String(hzo.label).toLowerCase())}</h2><div style="max-width:340px;">${hzo.svg.replace(/hzSky/g, "hzSkyP")}</div><div class="pr-note">Flat horizon, with what you entered in the way. Sun and Moon at ${ft(ev)}.</div>`;
     }
   }catch(e){ console.error("Print horizon failed:", e); }
@@ -4909,7 +5181,7 @@ function saveUi(){
   try{
     const o = { view: state.view };
     const p = state.plan;
-    if(p && p.loc) o.plan = { loc: p.loc, date: p.date || null, subject: p.subject || null, min: p.min == null ? null : p.min, minSet: !!p.minSet, tap: p.tap, finder: p.finder, calMode: p.calMode, cal: p.cal || null, calTitle: p.calTitle || "", calNotes: p.calNotes || "", vmode: p.vmode, alt: p.alt, unit: p.unit };
+    if(p && p.loc) o.plan = { loc: p.loc, date: p.date || null, subject: p.subject || null, min: p.min == null ? null : p.min, minSet: !!p.minSet, tap: p.tap, finder: p.finder, calMode: p.calMode, cal: p.cal || null, calTitle: p.calTitle || "", calNotes: p.calNotes || "", savedId: p.savedId || null, cardNoNotes: !!p.cardNoNotes, vmode: p.vmode, alt: p.alt, unit: p.unit, steps: p.steps };
     localStorage.setItem(UI_KEY, JSON.stringify(o));
   }catch(e){}
 }
@@ -4925,7 +5197,7 @@ function restoreUi(){
       try{ if(q.unit === "m" && !localStorage.getItem(UNITS_KEY)) setUnits("km"); }catch(e){}
       const stale = q.date && q.date < planToday(q.loc.tz);
       state.plan = { loc: q.loc, date: stale ? null : (q.date || null), subject: q.subject && isFinite(q.subject.lat) ? q.subject : null,
-        min: q.min, minKey: q.loc.lat.toFixed(3) + "," + q.loc.lon.toFixed(3), minSet: stale ? false : !!q.minSet, tap: q.tap, finder: q.finder, calMode: q.calMode, cal: q.cal || null, calTitle: q.calTitle || "", calNotes: q.calNotes || "", vmode: q.vmode, alt: q.alt, unit: q.unit, searching: false, results: [], msg: "" };
+        min: q.min, minKey: q.loc.lat.toFixed(3) + "," + q.loc.lon.toFixed(3), minSet: stale ? false : !!q.minSet, tap: q.tap, finder: q.finder, calMode: q.calMode, cal: q.cal || null, calTitle: q.calTitle || "", cardNoNotes: !!q.cardNoNotes, calNotes: q.calNotes || "", savedId: q.savedId || null, vmode: q.vmode, alt: q.alt, unit: q.unit, steps: q.steps, searching: false, results: [], msg: "" };
     }
   }catch(e){}
 }
@@ -5062,6 +5334,25 @@ function fmtRangeZ(a, b, tz){
   const sx = x.slice(-2), sy = y.slice(-2);
   return (sx === sy && /^[AP]M$/i.test(sx) ? x.slice(0, -3).trim() : x) + " – " + y;
 }
+// 2.8.9: the line for the Moon in View from your spot: one whole pass, rise to set, so it always starts and ends on the horizon (it used to start at midnight,
+// part way up the sky). It is the pass under way at the time on the bar, or the next one when the Moon is down.
+function planMoonPass(t, la, lo){
+  const STEP = 10 * 60000, at = ms => ({ t: new Date(ms), ...bodyHorizontal(Astronomy.Body.Moon, new Date(ms), la, lo) });
+  const edge = (a, b) => { const f = a.alt / (a.alt - b.alt), turn = ((b.az - a.az + 540) % 360) - 180; return { t: a.t, alt: 0, az: (a.az + turn * f + 360) % 360 }; };
+  let now = at(+t);
+  for(let i = 0; i < 160 && now.alt < 0; i++){ const nx = at(+now.t + STEP); if(nx.alt >= 0){ now = nx; break; } now = nx; }
+  if(now.alt < 0) return [];
+  const pts = [now];
+  [-STEP, STEP].forEach(d => {
+    let cur = now;
+    for(let i = 0; i < 160; i++){
+      const nx = at(+cur.t + d), end = nx.alt < 0 ? edge(cur, nx) : nx;
+      d < 0 ? pts.unshift(end) : pts.push(end);
+      if(nx.alt < 0) break; cur = nx;
+    }
+  });
+  return pts;
+}
 // ---- View from your spot: a flat-horizon picture of the Sun and Moon, facing the Subject (or the nearer of sunrise/sunset).
 function planHorizonInner(p, pl, tz, t, S, M, sun){
   const esc = x => String(x).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
@@ -5093,7 +5384,7 @@ function planHorizonInner(p, pl, tz, t, S, M, sun){
     return d ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>` : "";
   };
   let out = `<svg class="hz-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Flat horizon facing ${compassDir(face)}. ${S.alt >= 0 ? "The Sun is " + Math.round(S.alt) + " degrees up." : "The Sun is below the horizon."} ${M.alt >= 0 ? "The Moon is " + Math.round(M.alt) + " degrees up." : "The Moon is below the horizon."}">${grad}<rect width="${W}" height="${H}" fill="url(#hzSky)"/>`;
-  out += path(pl.sunPts, "rgba(255,225,160,.6)", 1.6, "4 4") + path(pl.moonPts, "rgba(200,215,255,.55)", 1.6, "2 5");
+  out += path(pl.sunPts, "rgba(255,225,160,.6)", 1.6, "4 4") + path(planMoonPass(t, la, lo), "rgba(200,215,255,.55)", 1.6, "2 5");
   if(hasSub) out += `<line x1="${W / 2}" y1="26" x2="${W / 2}" y2="${HY}" stroke="rgba(255,243,220,.3)" stroke-dasharray="3 4"/>`;
   const tags = [], taken = { L: [], R: [], T: [] };
   // Stack the Sun and Moon tags at least 24 apart. With a Subject pin its name sits at y 142, so keep tags above it (max 116) and stack upward when there's no room below.
@@ -5117,7 +5408,7 @@ function planHorizonInner(p, pl, tz, t, S, M, sun){
       }
     } else {
       const side = !inWin ? (dd < 0 ? "L" : "R") : "T";
-      const txt = (side === "L" ? "← " : side === "R" ? "" : "↑ ") + name + " · " + (!inWin ? Math.round(Math.abs(dd)) + "° · " : "") + Math.round(h.alt) + "° up" + (side === "R" ? " →" : "");
+      const txt = (side === "L" ? "← " : side === "R" ? "" : "↑ ") + name + " · " + (!inWin ? Math.round(Math.abs(dd)) + "° to the " + (side === "L" ? "left" : "right") + " · " : "") + Math.round(h.alt) + "° up" + (side === "R" ? " →" : "");
       const w = txt.length * 6.3 + 18, yy = side === "T" ? place("T", 14) : place(side, Math.max(16, Math.min(150, y)));
       const x = side === "L" ? 6 : side === "R" ? W - 6 - w : Math.max(6, Math.min(W - 6 - w, xOf(h.az) - w / 2));
       tags.push(`<g><rect x="${x.toFixed(1)}" y="${(yy - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11" fill="rgba(10,13,24,.82)"/><text x="${(x + 8).toFixed(1)}" y="${(yy + 4).toFixed(1)}" font-size="10.5" font-family="system-ui,-apple-system,sans-serif" fill="${col}">${esc(txt)}</text></g>`);
@@ -5238,6 +5529,9 @@ function renderPlan(app, tabsHtml){
   }
   const p = state.plan;
   if(!p.date || p.date < planToday(p.loc.tz)) p.date = planToday(p.loc.tz); // Plan looks ahead: no days in the past
+  // 2.8.9: a new plan walks through two steps. New plan starts it; so does the first visit with no subject and no saved plans.
+  if(p.subject) p.steps = 0;
+  else if(p.steps == null){ p.steps = !planStepsSeen() && !loadPlans().length ? 1 : 0; if(p.steps) p.tap = "you"; }
   if(!p.tap) p.tap = "subject";
   if(!p.finder) p.finder = "sun";
   const esc = t => String(t).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
@@ -5262,9 +5556,11 @@ function renderPlan(app, tabsHtml){
   const sameAsSaved = Math.abs(state.loc.lat - p.loc.lat) < 0.02 && Math.abs(state.loc.lon - p.loc.lon) < 0.02;
   html += "<!--DOCK-->";   // 2.5.21g: the date and time bar goes first, right under the tabs, and sticks to the top
   if(p.msg) html += `<div class="plan-msg">${esc(p.msg)}</div>`;
-  html += `<div class="plan-seg plan-tap-row" role="group" aria-label="What a map tap places"><span class="plan-seg-l">Tap places:</span><button class="plan-seg-b ${p.tap === "subject" ? "on" : ""}" data-tap="subject">Subject</button><button class="plan-seg-b ${p.tap === "you" ? "on" : ""}" data-tap="you">Your spot</button></div>`;
-  if(p.subject){ const nv = (p.subject.name && p.subject.name !== "Subject") ? p.subject.name : ""; html += `<input class="plan-name plan-subjname" id="planSubjName" value="${esc(nv)}" maxlength="40" placeholder="Name this spot (optional), e.g. Water tower" aria-label="Name this spot (optional)">`; html += `<div class="plan-row plan-subjname"><span style="font-size:13px;flex:0 0 auto;">Looks like</span><select class="plan-name" id="planSubjType" aria-label="What the subject looks like in the picture" style="margin:0;">${SUBJ_TYPES.map(q => `<option value="${q[0]}"${(p.subject.type || "marker") === q[0] ? " selected" : ""}>${q[1]}</option>`).join("")}</select></div>`; }
-  html += `<div class="map-wrap${p.full ? " full" : ""}"><div id="sunMap"></div><button type="button" class="map-center-btn" id="planCenter" title="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}" aria-label="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}">⌖</button><button type="button" class="map-center-btn map-full-btn" id="planFull" title="${p.full ? 'Close full screen' : 'Full screen map'}" aria-label="${p.full ? 'Close full screen map' : 'Open full screen map'}">${p.full ? '<span aria-hidden="true">✕</span>Close' : '⤢'}</button><button type="button" class="map-center-btn map-north-btn" id="planNorth" title="North up" aria-label="North up"><svg id="planNorthSvg" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L15 12 L11 10.5 L7 12 Z" fill="#e8553a"/><path d="M11 20 L15 12 L11 10.5 L7 12 Z" fill="currentColor" opacity="0.55"/></svg></button><button type="button" class="map-center-btn map-sunrise-btn" id="planSunriseUp" title="Sunrise up" aria-label="Sunrise up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9 L12 3 M9.6 5.4 L12 3 L14.4 5.4" stroke="#F2B84B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="#F2B84B"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="map-center-btn map-sunset-btn" id="planSunsetUp" title="Sunset up" aria-label="Sunset up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L12 9 M9.6 6.6 L12 9 L14.4 6.6" stroke="#FF6B35" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="#FF6B35"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="map-center-btn map-info-btn" id="planInfo" title="How the map works" aria-label="How the map works" aria-expanded="false">i</button>${planInfoCard()}<button type="button" class="map-center-btn map-layers-btn" id="planLayers" title="Map style" aria-label="Map style" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 8.5 L12 14 L2 8.5 Z" fill="currentColor" opacity="0.85"/><path d="M2 12.5 L12 18 L22 12.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M2 16.5 L12 22 L22 16.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" opacity="0.6"/></svg></button><div class="map-style-menu" id="planStyleMenu" hidden role="group" aria-label="Map style"><button type="button" data-st="street">Street</button><button type="button" data-st="sat">Satellite</button><button type="button" data-st="topo">Topo</button></div><!--FSPANEL-->${p.subject ? "" : '<div class="map-pinhint">Tap to drop a pin on what you want to shoot</div>'}</div>`;
+  if(p.steps) html += `<div class="np-steps" role="status"><button type="button" class="np-x" id="npX" aria-label="Close these steps">✕</button><b>New plan, step ${p.steps} of 2.</b> ` + (p.steps === 1 ? `Tap the map where you will stand, or tap <b>Change or save</b> above to search.<button type="button" class="np-use" id="npUse">Use ${p.loc.name === "Dropped pin" ? "the spot on the map" : esc(p.loc.name)}</button>` : "Now tap what you want to shoot. Zoom out if it is far away.") + `</div>`;
+  html += `<div class="plan-seg plan-tap-row" role="group" aria-label="What a map tap places"><span class="plan-seg-l">Tap places:</span><button class="plan-seg-b ${p.tap === "subject" ? "on" : ""}" data-tap="subject">Subject</button><button class="plan-seg-b ${p.tap === "you" ? "on" : ""}" data-tap="you">Your spot</button>${p.subject ? '<button type="button" class="np-b" id="npBtn">New plan</button>' : ""}</div>`;
+  html += `<div class="map-wrap${p.full ? " full" : ""}"><div id="sunMap"></div><button type="button" class="map-center-btn" id="planCenter" title="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}" aria-label="${p.loc.name === 'Dropped pin' ? 'Back to ' + esc((p.homeLoc || state.loc).name) : 'Center on place'}">⌖</button><button type="button" class="map-center-btn map-full-btn" id="planFull" title="${p.full ? 'Close full screen' : 'Full screen map'}" aria-label="${p.full ? 'Close full screen map' : 'Open full screen map'}">${p.full ? '<span aria-hidden="true">✕</span>Close' : '⤢'}</button><button type="button" class="map-center-btn map-north-btn" id="planNorth" title="North up" aria-label="North up"><svg id="planNorthSvg" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L15 12 L11 10.5 L7 12 Z" fill="#e8553a"/><path d="M11 20 L15 12 L11 10.5 L7 12 Z" fill="currentColor" opacity="0.55"/></svg></button><button type="button" class="map-center-btn map-sunrise-btn" id="planSunriseUp" title="Sunrise up" aria-label="Sunrise up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9 L12 3 M9.6 5.4 L12 3 L14.4 5.4" stroke="#F2B84B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="#F2B84B"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="map-center-btn map-sunset-btn" id="planSunsetUp" title="Sunset up" aria-label="Sunset up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L12 9 M9.6 6.6 L12 9 L14.4 6.6" stroke="#FF6B35" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18 A7 7 0 0 1 19 18 Z" fill="#FF6B35"/><path d="M3 20.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="map-center-btn map-info-btn" id="planInfo" title="How the map works" aria-label="How the map works" aria-expanded="false">i</button>${planInfoCard()}<button type="button" class="map-center-btn map-layers-btn" id="planLayers" title="Map style" aria-label="Map style" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 8.5 L12 14 L2 8.5 Z" fill="currentColor" opacity="0.85"/><path d="M2 12.5 L12 18 L22 12.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M2 16.5 L12 22 L22 16.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" opacity="0.6"/></svg></button><div class="map-style-menu" id="planStyleMenu" hidden role="group" aria-label="Map style"><button type="button" data-st="street">Street</button><button type="button" data-st="sat">Satellite</button><button type="button" data-st="topo">Topo</button></div><!--FSPANEL-->${p.subject ? "" : '<div class="map-pinhint">' + (p.tap === "you" ? "Tap where you will stand" : "Tap to drop a pin on what you want to shoot") + '</div>'}</div>`;
+  // 2.8.9: the subject's name and shape sit under the map. Above it they could open behind the date and time bar, and they pushed the map down.
+  if(p.subject){ const nv = (p.subject.name && p.subject.name !== "Subject") ? p.subject.name : ""; html += `<input class="plan-name plan-subjname" id="planSubjName" value="${esc(nv)}" maxlength="40" placeholder="Name the subject (optional), e.g. Water tower" aria-label="Name the subject (optional)">`; html += `<div class="plan-row plan-subjname"><span style="font-size:13px;flex:0 0 auto;">Looks like</span><select class="plan-name" id="planSubjType" aria-label="What the subject looks like in the picture" style="margin:0;">${SUBJ_TYPES.map(q => `<option value="${q[0]}"${(p.subject.type || "marker") === q[0] ? " selected" : ""}>${q[1]}</option>`).join("")}</select></div>`; }
 
   const dayMin = Math.max(60, Math.round((pl.t1 - pl.t0) / 60000));
   const plKey = p.loc.lat.toFixed(3) + "," + p.loc.lon.toFixed(3);
@@ -5327,8 +5623,9 @@ function renderPlan(app, tabsHtml){
   html += checklistBtnHtml(p.loc, "planChk");
   cap("chk", i0);
   i0 = html.length;
-  // 2.8.0: everything about links (copy, share, open) lives in My plans; this card is for the shoot itself
-  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Shoot card</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="planPrint">🖨 Print or save as PDF</button></div>${planMore("sharehow", "About the shoot card", `<div class="note">The <b>shoot card</b> is one page to print or save as a PDF: compass, light times, subject, drone height and what's in the way. It also has a <b>QR code</b>. Scan it with a phone's camera to open this plan, or share the card so others can open it too.</div>`)}</div>`;
+  // 2.8.0y: everything about links (copy, share, open) lives in My plans; this card is for the shoot itself
+  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Notes</div><textarea class="plan-name" id="planCalNotes" rows="3" maxlength="600" placeholder="Your notes (optional): gear, who is coming, a reminder" aria-label="Your notes" style="resize:vertical;">${esc(p.calNotes || "")}</textarea><div class="note" id="planNotesWhere">${esc(planNotesWhere(p))}</div></div>`;
+  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Shoot card</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="planPrint">🖨 Print or save as PDF</button></div><label class="sc-notes"><input type="checkbox" id="planCardNotes"${p.cardNoNotes ? "" : " checked"}> Include my notes on the card</label>${planMore("sharehow", "About the shoot card", `<div class="note">The <b>shoot card</b> is one page to print or save as a PDF: compass, light times, subject, drone height and what's in the way. It also has a <b>QR code</b>. Scan it with a phone's camera to open this plan, or share the card so others can open it too. Untick <b>Include my notes on the card</b> to leave your notes off.</div>`)}</div>`;
   cap("share", i0);
   i0 = html.length;
   if(!p.calMode) p.calMode = "evening";
@@ -5342,7 +5639,7 @@ function renderPlan(app, tabsHtml){
       ? `<div class="cal-row"><select class="plan-name cal-sel" id="calOffH" aria-label="Hours">${hrOpts}</select><select class="plan-name cal-sel" id="calOffM" aria-label="Minutes">${mnOpts}</select><select class="plan-name cal-sel" id="calDir" aria-label="Before or after"><option value="before"${cc.dir === "before" ? " selected" : ""}>before</option><option value="after"${cc.dir === "after" ? " selected" : ""}>after</option></select></div><div class="cal-row"><select class="plan-name cal-sel" id="calAnchor" aria-label="Light event">${CAL_ANCHORS.map(selA).join("")}</select></div>`
       : `<input type="time" class="plan-name" id="calClock" value="${esc(cc.clock)}" aria-label="Start time" style="margin-bottom:8px;">`}<div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b" id="calUseBar" data-bar="${barClock}">⏱ Use the time on the bar</button></div><div class="label" style="margin:6px 0;">Length</div><div class="plan-seg" style="margin-bottom:8px;">${lenChip(60)}${lenChip(120)}${lenChip(180)}<button class="plan-seg-b ${cc.lenKind === "sunset" ? "on" : ""}" data-callen="sunset">Until sunset</button></div><div class="cal-row"><span class="cal-t">Or type:</span><input type="number" class="plan-name cal-num" id="calLenH" min="0" max="12" value="${Math.floor(cc.lenMin / 60)}" aria-label="Hours long"><span class="cal-t">hr</span><input type="number" class="plan-name cal-num" id="calLenM" min="0" max="59" value="${cc.lenMin % 60}" aria-label="Minutes long"><span class="cal-t">min</span></div>` : "";
   const calWords = p.calMode === "custom" ? planCustomText(pl, p, tz) : "an hour before golden hour through " + (p.calMode === "morning" ? "the end of golden hour." : "sunset.");
-  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Add to calendar</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b ${p.calMode === "evening" ? "on" : ""}" data-cal="evening">Sunset shoot</button><button class="plan-seg-b ${p.calMode === "morning" ? "on" : ""}" data-cal="morning">Sunrise shoot</button><button class="plan-seg-b ${p.calMode === "custom" ? "on" : ""}" data-cal="custom">Custom</button></div><input class="plan-name" id="planCalTitle" value="${esc(p.calTitle || "")}" maxlength="80" placeholder="${esc(planEventTitle({ loc: p.loc, subject: p.subject }))}" aria-label="Event title">${customUi}<textarea class="plan-name" id="planCalNotes" rows="3" maxlength="600" placeholder="Your notes (optional): gear, who is coming, a reminder" aria-label="Your notes" style="resize:vertical;">${esc(p.calNotes || "")}</textarea>${cw && !cw.bad ? `<div class="note" style="margin-bottom:8px">${planDayLabel(p.date)}, ${tRange(fmtZ(cw.start, tz), fmtZ(cw.end, tz), " to ")}: ${calWords}</div><div class="plan-seg" style="margin:0;"><button class="plan-seg-b" id="planIcs">📅 Add to calendar</button><button class="plan-seg-b" id="planGcal">Google Calendar</button></div>` : cw && cw.bad ? `<div class="note">That ends before it starts. Try a longer length or an earlier start.</div>` : `<div class="note">${p.calMode === "custom" ? "That light event doesn't happen on this date here (the Moon doesn't always rise or set each day), so there's no window to add." : "The Sun doesn't " + (p.calMode === "morning" ? "rise" : "set") + " on this date here, so there's no window to add."}</div>`}</div>`;
+  html += `<div class="card" style="margin-bottom:12px;"><div class="label">Add to calendar</div><div class="plan-seg" style="margin-bottom:8px;"><button class="plan-seg-b ${p.calMode === "evening" ? "on" : ""}" data-cal="evening">Sunset shoot</button><button class="plan-seg-b ${p.calMode === "morning" ? "on" : ""}" data-cal="morning">Sunrise shoot</button><button class="plan-seg-b ${p.calMode === "custom" ? "on" : ""}" data-cal="custom">Custom</button></div><input class="plan-name" id="planCalTitle" value="${esc(p.calTitle || "")}" maxlength="80" placeholder="${esc(planEventTitle({ loc: p.loc, subject: p.subject }))}" aria-label="Event title">${customUi}${cw && !cw.bad ? `<div class="note" style="margin-bottom:8px">${planDayLabel(p.date)}, ${tRange(fmtZ(cw.start, tz), fmtZ(cw.end, tz), " to ")}: ${calWords}</div><div class="plan-seg" style="margin:0;"><button class="plan-seg-b" id="planIcs">📅 Add to calendar</button><button class="plan-seg-b" id="planGcal">Google Calendar</button></div>` : cw && cw.bad ? `<div class="note">That ends before it starts. Try a longer length or an earlier start.</div>` : `<div class="note">${p.calMode === "custom" ? "That light event doesn't happen on this date here (the Moon doesn't always rise or set each day), so there's no window to add." : "The Sun doesn't " + (p.calMode === "morning" ? "rise" : "set") + " on this date here, so there's no window to add."}</div>`}</div>`;
   cap("cal", i0);
   i0 = html.length;
 
@@ -5393,7 +5690,7 @@ function renderPlan(app, tabsHtml){
     ${p.shareMsg ? `<div class="note" style="margin-bottom:8px;color:var(--gold)">${esc(p.shareMsg)}</div>` : ""}
     <span class="cx cx-pl"><input class="plan-name" id="planLoadLink" placeholder="Or paste a plan link here" aria-label="Paste a plan link" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="cx-b" id="planLinkClear" aria-label="Clear the link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
     <div class="plan-seg"><button class="plan-seg-b" id="planLoadBtn">Open this link</button></div></div>
-    ${planMore("planshow", "What gets saved and shared", `<div class="note" style="margin-bottom:6px">A link opens the place${p.subject ? ', the subject pin' : ''} and date you see now, in Afterglow on any phone, tablet or computer. Nothing is stored on a server.</div><div class="note">The place, date, time, Subject, height and things in the way. It stays in this browser, so you can open it again later. Other browsers and devices keep their own list; to move plans, use a plan link or Settings, Back up &amp; restore.</div>`)}`;
+    ${planMore("planshow", "What gets saved and shared", `<div class="note" style="margin-bottom:6px">A link opens the place${p.subject ? ', the subject pin' : ''} and date you see now, in Afterglow on any phone, tablet or computer. Nothing is stored on a server.</div><div class="note">The place, date, time, Subject, height, things in the way and your notes. It stays in this browser, so you can open it again later. Other browsers and devices keep their own list; to move plans, use a plan link or Settings, Back up &amp; restore.</div>`)}`;
   html += foldBody("plans", "My plans<span class=\"sub\">" + (myPlans.length ? myPlans.length + " saved" : "save, open, share") + "</span>", plansInner, !!p.plansMsg || !!p.shareMsg);
   html += foldBody("tools", "Calendar &amp; shoot card", (parts.share || "") + (parts.cal || ""), false);
   html += `<div class="map-note" style="margin-top:4px;">Times and directions are calculated for a flat horizon, so hills and buildings change what you see. No sky forecast past about ten days. Forecasts shift, so check again closer to the day.${esc(tzNote)}</div>` + (parts.chk || "");
@@ -5453,8 +5750,9 @@ function renderPlan(app, tabsHtml){
         if(pn) sunMapInstance.panBy([0, Math.round(pn.offsetHeight / 2)], { animate: false });
       }
       sunMapInstance.on("click", (ev) => {
-        if(p.tap === "you"){ if(p.loc.name !== "Dropped pin") p.homeLoc = p.loc; p.loc = { name: "Dropped pin", lat: ev.latlng.lat, lon: ev.latlng.lng, tz: p.loc.tz }; p.scan = null; }
+        if(p.tap === "you"){ if(p.loc.name !== "Dropped pin") p.homeLoc = p.loc; p.loc = { name: "Dropped pin", lat: ev.latlng.lat, lon: ev.latlng.lng, tz: p.loc.tz }; p.scan = null; if(p.steps === 1){ p.steps = 2; p.tap = "subject"; } }
         else p.subject = { name: (p.subject && p.subject.name) || "Subject", type: p.subject && p.subject.type, lat: ev.latlng.lat, lon: ev.latlng.lng };
+        if(p.subject && p.steps){ p.steps = 0; planStepsDone(); }
         render();
       });
       // 2.5.30: map styles: Street (OpenStreetMap), Satellite (USGS National Map imagery, US coverage) and Topo (OpenTopoMap). The choice is remembered on this device.
@@ -5788,10 +6086,13 @@ function renderPlan(app, tabsHtml){
     if(sunMapInstance) planFitMap(sunMapInstance, lat, lon, p, true);
   });
 
-  document.querySelectorAll(".plan-seg-b[data-tap]").forEach(b => b.addEventListener("click", () => { p.tap = b.dataset.tap; render(); }));
+  document.querySelectorAll(".plan-seg-b[data-tap]").forEach(b => b.addEventListener("click", () => { p.tap = b.dataset.tap; if(p.steps) p.steps = p.tap === "you" ? 1 : 2; render(); }));
+  if($("npBtn")) $("npBtn").addEventListener("click", () => askNewPlan(p));
+  if($("npX")) $("npX").addEventListener("click", () => { p.steps = 0; p.tap = "subject"; planStepsDone(); render(); });
+  if($("npUse")) $("npUse").addEventListener("click", () => { p.steps = 2; p.tap = "subject"; render(); });
   document.querySelectorAll(".plan-seg-b[data-finder]").forEach(b => b.addEventListener("click", () => { p.finder = b.dataset.finder; render(); }));
   const stSel = $("planSubjType"); if(stSel) stSel.addEventListener("change", () => { if(p.subject){ p.subject.type = stSel.value; saveUi(); render(); } });
-  const openPlanLink = (link, label) => {
+  const openPlanLink = (link, label, saved) => {
     let q = ""; try{ q = new URL(link, location.href).search; }catch(e){}
     const np = q ? planFromLink(q) : null;
     if(!np){ p.plansMsg = "That doesn't look like an Afterglow plan link."; render(); return; }
@@ -5800,29 +6101,33 @@ function renderPlan(app, tabsHtml){
     if(np.date && np.date < planToday(np.loc.tz)){ np.date = null; np.linkMin = null; note += " That date has passed, so it opened on today."; }
     np.fold = p.fold; np.plansMsg = "Opened " + (label || (np.subject && np.subject.name && np.subject.name !== "Subject" ? np.subject.name + ", " : "") + np.loc.name) + "." + note + (label ? "" : " Tap Save this plan to keep it in this browser.");
     np.plansNew = !label;
+    if(saved){ np.savedId = saved.id; np.calNotes = saved.notes || ""; }
     state.plan = np; saveUi(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const psv = $("planSaveBtn");
   if(psv) psv.addEventListener("click", () => {
     const nameIn = $("planSaveName"), typed = nameIn ? nameIn.value.trim().slice(0, 50) : "";
-    const sub = p.subject && p.subject.name && p.subject.name !== "Subject" ? p.subject.name : "";
-    const name = typed || ((sub || p.loc.name) + " · " + planDayLabel(p.date));
+    const name = typed || planAutoName(p);
     const list = loadPlans(), same = list.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
-    const entry = { id: same >= 0 ? list[same].id : "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, link: planLink(p), place: p.loc.name, date: p.date, ts: Date.now() };
+    const entry = { id: same >= 0 ? list[same].id : "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, link: planLink(p), place: p.loc.name, date: p.date, ts: Date.now(), notes: String(p.calNotes || "").slice(0, 600) };
+    p.savedId = entry.id;
     if(same >= 0) list.splice(same, 1);
     list.unshift(entry);
     p.plansNew = false;
     p.plansMsg = savePlans(list) ? (same >= 0 ? "Updated “" + name + "”." : "Saved “" + name + "”.") : "Couldn't save in this browser (storage is full or blocked).";
     render();
   });
-  document.querySelectorAll("[data-plan-load]").forEach(b => b.addEventListener("click", () => { const x = loadPlans().find(y => y.id === b.dataset.planLoad); if(x) openPlanLink(x.link, x.name); }));
+  document.querySelectorAll("[data-plan-load]").forEach(b => b.addEventListener("click", () => { const x = loadPlans().find(y => y.id === b.dataset.planLoad); if(x) openPlanLink(x.link, x.name, x); }));
   document.querySelectorAll("[data-plan-del]").forEach(b => b.addEventListener("click", () => {
     if(p.plansDel !== b.dataset.planDel){ p.plansDel = b.dataset.planDel; render(); return; }
-    const list = loadPlans().filter(y => y.id !== b.dataset.planDel); savePlans(list); p.plansDel = null; p.plansMsg = "Deleted."; render();
+    const gone = loadPlans().find(y => y.id === b.dataset.planDel), list = loadPlans().filter(y => y.id !== b.dataset.planDel); savePlans(list);
+    // 2.8.9: the deleted plan's notes leave the screen with it; notes typed for something else stay
+    if(gone && p.savedId === gone.id){ if((p.calNotes || "") === (gone.notes || "")) p.calNotes = ""; p.savedId = null; saveUi(); } p.plansDel = null; p.plansMsg = "Deleted."; render();
   }));
   const plx = $("planLinkClear"); if(plx) plx.addEventListener("click", () => { const q = $("planLoadLink"); q.value = ""; q.focus(); });
   const plb = $("planLoadBtn"); if(plb) plb.addEventListener("click", () => { const v = ($("planLoadLink").value || "").trim(); if(!v){ p.plansMsg = "Paste a plan link first."; render(); return; } openPlanLink(v, ""); });
   const sn = $("planSubjName");
+  if(sn) sn.addEventListener("focus", () => setTimeout(() => { const d = document.querySelector(".plan-dock"), c = d ? d.getBoundingClientRect().bottom : 0, t = sn.getBoundingClientRect().top; if(sn.isConnected && t < c + 8) window.scrollBy(0, t - c - 14); }, 400));   // the phone's own scroll to a field can leave it behind the bar
   if(sn) sn.addEventListener("change", () => { p.subject.name = sn.value.trim().slice(0, 40) || "Subject"; render(); });
   const doShare = async (mode) => {
     const url = planLink(p);
@@ -5870,7 +6175,9 @@ function renderPlan(app, tabsHtml){
   document.querySelectorAll("[data-delobs]").forEach(b => b.addEventListener("click", () => { const list = loadObst(p.loc); list.splice(+b.dataset.delobs, 1); saveObst(p.loc, list); render(); }));
   const ct = $("planCalTitle"), cn = $("planCalNotes");
   if(ct) ct.addEventListener("input", () => { p.calTitle = ct.value; saveUi(); });
-  if(cn) cn.addEventListener("input", () => { p.calNotes = cn.value; saveUi(); });
+  if(cn) cn.addEventListener("input", () => { p.calNotes = cn.value; saveUi(); planKeepNotes(p); const nw = $("planNotesWhere"); if(nw) nw.textContent = planNotesWhere(p); });
+  const nb = $("planCardNotes");
+  if(nb) nb.addEventListener("change", () => { p.cardNoNotes = !nb.checked; saveUi(); });
   const pb = $("planPrint");
   if(pb) pb.addEventListener("click", async () => {
     pb.textContent = "Preparing…";
@@ -5900,7 +6207,7 @@ function renderPlan(app, tabsHtml){
   // 2.5.21f: the invisible date input fills only the date text and is clipped to it, so it opens the picker on a tap there and never covers the arrows (a 1px input with showPicker would not open on iPhone)
 }
 
-function planSetPlace(loc){ const p = state.plan; if(!p) return; addRecent(loc); p.calTitle = ""; p.calNotes = ""; p.loc = loc; p.subject = null; p.view = null; p.scan = null; p.msg = ""; p.date = p.date || planToday(loc.tz); render(); }
+function planSetPlace(loc){ const p = state.plan; if(!p) return; addRecent(loc); p.calTitle = ""; p.calNotes = ""; p.loc = loc; p.subject = null; p.view = null; p.scan = null; p.msg = ""; if(p.steps === 1){ p.steps = 2; p.tap = "subject"; } p.date = p.date || planToday(loc.tz); render(); }
 
 function var2color(val, ref, sweetOrMax, inverse){
   // returns a hex for the bar fill
@@ -7487,11 +7794,12 @@ function applyBigText(on){
   const restore = o => {
     let np = 0, no = 0, ns = 0, hp = 0, ho = 0, hs = 0, full = 0;   // new ones, ones already here, and spots that did not fit
     const plans = loadPlans(), have = new Set(plans.map(x => x.link));
+    const noteOf = x => String((x && x.notes) || "").slice(0, 600);
     (Array.isArray(o.plans) ? o.plans : []).slice(0, 60).forEach(x => {
       if(!x || typeof x.link !== "string" || typeof x.name !== "string" || !/[?&]view=plan(&|$)/.test(x.link) || x.link.length > 6000) return;
-      if(have.has(x.link)){ hp++; return; }
+      if(have.has(x.link)){ hp++; const y = plans.find(z => z.link === x.link); if(y && !y.notes && noteOf(x)) y.notes = noteOf(x); return; }
       const clean = t => String(t || "").replace(/[<>]/g, "").slice(0, 80);
-      plans.push({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: clean(x.name) || "Plan", link: x.link, place: clean(x.place), date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") ? x.date : null, ts: +x.ts || Date.now() });
+      plans.push({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: clean(x.name) || "Plan", link: x.link, place: clean(x.place), date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") ? x.date : null, ts: +x.ts || Date.now(), notes: noteOf(x) });
       have.add(x.link); np++;
     });
     savePlans(plans);
@@ -7521,12 +7829,51 @@ function applyBigText(on){
     }catch(e){}
     return { np, no, ns, hp, ho, hs, full, loc: okLoc(o.loc) };
   };
+  // 2.8.9: what is on this device but not in the backup (plans, spots, things in the way). A kind the backup file does not hold at all is left alone.
+  const obSig = z => [z.type, Math.round(z.a1), Math.round(z.a2), Math.round(z.d), Math.round(z.h)].join(",");
+  const extras = o => {
+    const x = { plans: [], spots: [], obst: [] };
+    if(Array.isArray(o.plans)){ const L = new Set(o.plans.filter(Boolean).map(y => y.link)); x.plans = loadPlans().filter(y => !L.has(y.link)); }
+    if(Array.isArray(o.spots)){ const S = o.spots.filter(okLoc); x.spots = loadSpots().filter(y => !S.some(q => spotSame(q, y))); }
+    if(o.obst && typeof o.obst === "object"){ const all = jget(OBST_KEY, {}); Object.keys(all || {}).forEach(k => { if(!Array.isArray(all[k])) return; const S = new Set((Array.isArray(o.obst[k]) ? o.obst[k] : []).filter(Boolean).map(obSig)); all[k].forEach(z => { if(z && !S.has(obSig(z))) x.obst.push({ k, z }); }); }); }
+    return x;
+  };
+  const dropExtras = x => {
+    if(x.plans.length){ const d = new Set(x.plans.map(y => y.id)); savePlans(loadPlans().filter(y => !d.has(y.id))); }
+    if(x.spots.length) writeSpots(loadSpots().filter(y => !x.spots.some(q => q.lat === y.lat && q.lon === y.lon && q.name === y.name)));
+    if(x.obst.length){ const all = jget(OBST_KEY, {}); x.obst.forEach(({ k, z }) => { if(!Array.isArray(all[k])) return; all[k] = all[k].filter(q => obSig(q) !== obSig(z)); if(!all[k].length) delete all[k]; }); try{ localStorage.setItem(OBST_KEY, JSON.stringify(all)); }catch(e){} }
+  };
+  const askExtras = (o, x, go) => {
+    const E = (t, c, v) => { const e = document.createElement(t); if(c) e.className = c; if(v != null) e.textContent = v; return e; }, back = document.activeElement;
+    const n = x.plans.length + x.spots.length + x.obst.length, one = n === 1, when = o.saved && !isNaN(new Date(o.saved)) ? new Date(o.saved).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "";
+    const ov = E("div", "ra"), bx = E("div", "ra-box"); ov.id = "raAsk"; bx.setAttribute("role", "dialog"); bx.setAttribute("aria-modal", "true"); bx.setAttribute("aria-labelledby", "raT");
+    const h = E("h2", null, "Restore this backup?"); h.id = "raT"; bx.append(h, E("p", null, (when ? "It is from " + when + ". " : "") + "It brings back your home place and settings."));
+    bx.append(E("p", "ra-b", "This device has " + list([x.plans.length ? cnt(x.plans.length, "saved plan") : "", x.spots.length ? cnt(x.spots.length, "saved spot") : "", x.obst.length ? cnt(x.obst.length, ...OBW) : ""].filter(Boolean)) + " not in the backup:"));
+    const ul = E("ul"); ul.tabIndex = 0; ul.setAttribute("aria-label", "Not in the backup");
+    x.plans.forEach(y => ul.append(E("li", null, "Plan: " + y.name))); x.spots.forEach(y => ul.append(E("li", null, "Spot: " + y.name))); x.obst.forEach(y => ul.append(E("li", null, "In the way: " + (y.z.name || "Obstacle")))); bx.append(ul);
+    const shut = () => { ov.remove(); document.removeEventListener("keydown", key, true); try{ if(back && back.focus) back.focus({ preventScroll: true }); }catch(e){} };
+    const B = (t, sub, c, f) => { const b = E("button", "ra-x " + c); b.type = "button"; b.append(E("b", null, t)); if(sub) b.append(E("small", null, sub)); b.onclick = f; bx.append(b); return b; };
+    const first = B(one ? "Keep it too" : "Keep them too", "Adds what is in the backup. Removes nothing.", "", () => { shut(); go(false); });
+    B("Match the backup", "Removes " + (one ? "it" : "those " + n) + " from this device.", "bad", () => { shut(); go(true); });
+    const last = B("Cancel", "", "no", shut);
+    function key(e){
+      if(e.key === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); shut(); return; }
+      if(e.key !== "Tab") return; const a = document.activeElement; e.stopImmediatePropagation();
+      if(e.shiftKey && (a === ul || !ov.contains(a))){ e.preventDefault(); last.focus(); } else if(!e.shiftKey && (a === last || !ov.contains(a))){ e.preventDefault(); ul.focus(); }
+    }
+    ov.append(bx); ov.addEventListener("click", e => { e.stopPropagation(); if(e.target === ov) shut(); }); document.addEventListener("keydown", key, true); document.body.append(ov); first.focus({ preventScroll: true });
+  };
   const run = text => {
     let o; try{ o = fromText(text); }catch(e){ say(e && e.agMsg ? e.agMsg : "That doesn't look like an AfterGlow backup.", true); return; }
+    const x = extras(o);
+    if(x.plans.length || x.spots.length || x.obst.length){ say(""); askExtras(o, x, match => finish(o, match ? x : null)); } else finish(o, null);
+  };
+  const finish = (o, x) => {
+    if(x) dropExtras(x);
     const r = restore(o);
     // 2.8.3: says what came back, saved spots too, and what was already here
     const added = [r.ns ? cnt(r.ns, "saved spot") : "", r.np ? cnt(r.np, "saved plan") : "", r.no ? cnt(r.no, ...OBW) : ""].filter(Boolean), old = [r.hs ? cnt(r.hs, "saved spot") : "", r.hp ? cnt(r.hp, "saved plan") : "", r.ho ? cnt(r.ho, ...OBW) : ""].filter(Boolean);
-    const done = "Restored " + list(added.concat(r.loc ? ["your home place", "settings"] : ["your settings"])) + "." + (old.length ? " Already here: " + list(old) + "." : "") + (r.full ? " " + cnt(r.full, "saved spot") + " did not fit. You can keep " + SPOTS_MAX + "." : "");
+    const done = "Restored " + list(added.concat(r.loc ? ["your home place", "settings"] : ["your settings"])) + "." + (old.length ? " Already here: " + list(old) + "." : "") + (r.full ? " " + cnt(r.full, "saved spot") + " did not fit. You can keep " + SPOTS_MAX + "." : "") + (x ? " Removed: " + list([x.plans.length ? cnt(x.plans.length, "saved plan") : "", x.spots.length ? cnt(x.spots.length, "saved spot") : "", x.obst.length ? cnt(x.obst.length, ...OBW) : ""].filter(Boolean)) + "." : "");
     say(done + " Reloading…");
     // 2.5.25: the page reloads to apply the restore and lands on Today, which used to wipe the message in about a second. Keep it and show it again after the reload.
     try{ sessionStorage.setItem("ag_restored_msg", done); }catch(e){}
