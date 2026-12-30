@@ -24,6 +24,11 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.8.10**
+- **Meteor showers.** The Dark sky card gets a **Meteors** row around the strong showers: peak night, best hours, which way to look, and how the Moon and cloud will affect it. Scoring unchanged.
+- **Cloud timelapse interval.** The pace and interval advice sits under its own time (By day or By moonlight), and is shared in one line only when both move at the same pace.
+- **Help** explains Line up in the camera view.
+
 **2.8.9**
 - **Dark sky.** A card on Today shows when it is fully dark with no Moon, cloud by the hour for that night, and when the Milky Way core is up and which way to look. Separate from the score; scoring unchanged.
 - **Cloud timelapse & Moon.** Times are listed **By day** and **By moonlight**; a time that has passed drops off; **Moon up too** shows when the Moon is in the sky by day.
