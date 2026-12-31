@@ -24,6 +24,11 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.8.12**
+- **Share a forecast.** Share under the score on Today makes a picture of it, with your own photo behind it if you like, and a link that opens on the same day and place. The place is only the nearest town, and the link location is rounded to several miles.
+- **Updates** now always fetch fresh files.
+- Scoring unchanged.
+
 **2.8.10**
 - **Meteor showers.** The Dark sky card gets a **Meteors** row around the strong showers: peak night, best hours, which way to look, and how the Moon and cloud will affect it. Scoring unchanged.
 - **Cloud timelapse interval.** The pace and interval advice sits under its own time (By day or By moonlight), and is shared in one line only when both move at the same pace.
