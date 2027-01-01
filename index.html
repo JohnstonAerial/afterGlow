@@ -1,4 +1,4 @@
-<!-- Afterglow v2.8.13 -->
+<!-- Afterglow v2.8.14 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -774,6 +774,7 @@ timesApply();
   .cx .bk-ta{ margin:0; padding-right:44px; } .cx.cx-bk{ margin:6px 0 8px; } .cx.cx-pl{ margin-bottom:10px; } .cx.cx-pl input{ margin-bottom:0; }
   /* 2.8.5: the place list, the same on Today, Outlook and Plan */
   #placePanel{ margin:0 0 14px; } #placePanel[hidden]{ display:none; } #useGps{ margin:0 0 6px; }
+  header #tabsHost{ margin:14px 0 10px; min-height:41px; } header #tabsHost .view-tabs{ margin:0; }   /* 2.8.14b: tabs first, then the place, like the checklist */
   #locResults{ margin:4px 0 8px; } #locResults .modal-result{ padding-left:4px; } #locResults .pl-note{ padding:8px 4px; font-size:14px; line-height:1.4; color:var(--slate); } #locResults .pl-note.bad{ color:var(--rose); }
   .plan-res small{ display:block; font-size:12px; color:var(--slate); }
   @media print{ #placePanel, #tabsHost{ display:none !important; } }
@@ -1128,18 +1129,18 @@ timesApply();
       </div>
     </div>
     </div>
+    <div id="tabsHost"></div>
     <button id="locBtn" aria-label="Change location"><span aria-hidden="true">📍</span><span class="loc-name" id="locName">Choose location</span><span class="loc-change">Change or save ▾</span></button>
   </header>
 
-  <div class="bk-banner" id="bkBanner" role="status"><span>⚠ <b>Your saved plans and things in the way are on this device only.</b> Back them up so you do not lose them.</span><button type="button" class="bk-go" id="bkBannerGo">Back up now</button><button type="button" class="bk-x" id="bkBannerX" aria-label="Dismiss">✕</button></div>
-
-  <div id="tabsHost"></div>
   <div id="placePanel" role="group" aria-label="Choose a place" hidden>
     <div class="plan-search"><span class="cx"><input type="text" id="locInput" placeholder="Town, ZIP, or place" autocomplete="off" enterkeyhint="go"><button type="button" class="cx-b" id="locClear" aria-label="Clear the search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span><button type="button" class="plan-btn" id="locGo">Search</button></div>
     <button type="button" class="plan-btn plan-res" id="useGps"><svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>My location</span></button>
     <div id="locResults"></div>
     <button type="button" class="plan-btn plan-res" id="placeHome" hidden></button>
   </div>
+  <div class="bk-banner" id="bkBanner" role="status"><span>⚠ <b>Your saved plans and things in the way are on this device only.</b> Back them up so you do not lose them.</span><button type="button" class="bk-go" id="bkBannerGo">Back up now</button><button type="button" class="bk-x" id="bkBannerX" aria-label="Dismiss">✕</button></div>
+
   <div id="setPage" hidden>
     <button type="button" class="sp-back"><span aria-hidden="true">‹</span> Back</button>
     <div id="spSet"><h2 tabindex="-1">Settings</h2>
@@ -1150,7 +1151,7 @@ timesApply();
         <div class="set-row"><span class="set-k">Golden and blue hour</span><div class="set-seg" role="group" aria-label="Golden and blue hour"><button type="button" data-times="gb" data-v="1">On</button><button type="button" data-times="gb" data-v="0">Off</button></div></div><div class="set-row"><span class="set-k">Best light</span><div class="set-seg" role="group" aria-label="Best light"><button type="button" data-times="best" data-v="1">On</button><button type="button" data-times="best" data-v="0">Off</button></div></div><div class="set-row nb"><span class="set-k">Nautical and astronomical</span><div class="set-seg" role="group" aria-label="Nautical and astronomical"><button type="button" data-times="na" data-v="1">On</button><button type="button" data-times="na" data-v="0">Off</button></div></div><div class="set-cap">For the All times list. Sunrise, sunset and the scored time always show; first and last light are the ends of blue hour.</div></div>
     </div>
     <div id="spNew" hidden><h2 tabindex="-1">What’s new in 2.8</h2>
-      <div class="sp-c sp-new"><div><b>Open a spot from the list</b><p>In Compare my spots, tap a spot to see its Today page for the same day and sunrise or sunset.</p></div><div><b>Share a forecast</b><p>Tap Share under the score on Today to send a picture of it, with your own photo behind it if you like, and a link that opens on the same day and place. Help has the steps for email, text, Facebook and Instagram.</p></div><div><b>Meteor showers</b><p>The Dark sky card has a Meteors row around the strong showers. It gives the peak night, the best hours, which way to look, and how the Moon and cloud will affect it. The Quadrantids peak on 3–4 Jan.</p></div><div><b>Cloud timelapse interval</b><p>The pace and interval advice now sits under the time it belongs to. By day and By moonlight share one line only when they move at the same pace.</p></div><div><b>Notes stay with your plan</b><p>Notes now have their own box under Calendar &amp; shoot card, and a saved plan keeps them. You can also leave them off the printed shoot card.</p></div><div><b>Dark sky</b><p>A card on Today shows when it is fully dark with no Moon, the cloud forecast for those hours, and when the Milky Way is up and where to look. It shows the night that starts on the day you pick, so Sunrise and Sunset don’t change it.</p></div><div><b>Your place stays in view</b><p>The bar with the date now names the place under it. Tap the name to change places.</p></div><div><b>Cloud timelapse, clearer</b><p>The card is now Cloud timelapse &amp; Moon, with times By day and By moonlight. A time that has passed drops off. When the Moon is up during the By day time, it says so.</p></div><div><b>New plan</b><p>On Plan, New plan above the map clears the last one and walks you through two taps: where you will stand, then what you want to shoot. It asks first if the plan on screen is not saved.</p></div><div><b>Restore can match your backup</b><p>If this device has plans or spots that are not in the backup, restoring now asks whether to keep them or remove them.</p></div><div><b>A menu at the top right</b><p>The three dots have Help, Back up &amp; restore, Settings and more. Settings has a page of its own, and your choices carried over.</p></div><div><b>How the score works, and privacy</b><p>Both are on About this app, in plain words, with a list of where the information comes from.</p></div><div><b>Collapse all from anywhere</b><p>When you scroll down with a card open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.</p></div><div><b>A clearer Reality check</b><p>If airports see cloud toward the sunset and high cloud hides it from the satellite, the headline now says the airports agree with the forecast.</p></div><div><b>Help inside the app</b><p>Short answers about the score, places, planning, alerts and backups. Most have a link that opens the right page.</p></div><div><b>Point your phone is easier to follow</b><p>A bigger arrow, and a glow that grows as you turn toward the Sun or Moon. Pick the sunrise or sunset, the Sun now or the Moon now.</p></div><div><b>Now, Rise and Set in the camera view</b><p>Tap Sun or Moon to jump to now, the next rise or the next set.</p></div><div><b>Saved spots on Today and Plan</b><p>Both share one list, with room for ten. Tap the star beside a recent place to save it, then compare your spots on Today.</p></div><div><b>Street addresses in search</b><p>Results show the house number, street and town.</p></div><div><b>The light bar on Today</b><p>See golden hour, best light and last light at a glance. A dot shows where you are while it is happening.</p></div><div><b>Simpler Sky breakdown</b><p>Bars show how much cloud is overhead and how much is toward the sunrise or sunset.</p></div><div><b>Best day on Outlook</b><p>A Best tag marks the top one of the next 7 days, and a Flat or Fair day says why.</p></div><div><b>Fixed</b><p>In the camera view, the arrow pointed the wrong way when the Sun or Moon was behind you. Today stays on the sunrise until morning golden hour is over.</p></div></div>
+      <div class="sp-c sp-new"><div><b>Tabs moved up</b><p>Today, Outlook and Plan now sit above the location.</p></div><div><b>Best sunrise and sunset</b><p>Outlook marks the top one of each in the next 7 days, if it reaches Fair.</p></div><div><b>Your place holds</b><p>Changing days, or switching Sunrise and Sunset, no longer makes an open card jump.</p></div><div><b>Open a spot from the list</b><p>In Compare my spots, tap a spot to see its Today page for the same day and sunrise or sunset.</p></div><div><b>Share a forecast</b><p>Tap Share under the score on Today to send a picture of it, with your own photo behind it if you like, and a link that opens on the same day and place. Help has the steps for email, text, Facebook and Instagram.</p></div><div><b>Meteor showers</b><p>The Dark sky card has a Meteors row around the strong showers. It gives the peak night, the best hours, which way to look, and how the Moon and cloud will affect it. The Quadrantids peak on 3–4 Jan.</p></div><div><b>Cloud timelapse interval</b><p>The pace and interval advice now sits under the time it belongs to. By day and By moonlight share one line only when they move at the same pace.</p></div><div><b>Notes stay with your plan</b><p>Notes now have their own box under Calendar &amp; shoot card, and a saved plan keeps them. You can also leave them off the printed shoot card.</p></div><div><b>Dark sky</b><p>A card on Today shows when it is fully dark with no Moon, the cloud forecast for those hours, and when the Milky Way is up and where to look. It shows the night that starts on the day you pick, so Sunrise and Sunset don’t change it.</p></div><div><b>Your place stays in view</b><p>The bar with the date now names the place under it. Tap the name to change places.</p></div><div><b>Cloud timelapse, clearer</b><p>The card is now Cloud timelapse &amp; Moon, with times By day and By moonlight. A time that has passed drops off. When the Moon is up during the By day time, it says so.</p></div><div><b>New plan</b><p>On Plan, New plan above the map clears the last one and walks you through two taps: where you will stand, then what you want to shoot. It asks first if the plan on screen is not saved.</p></div><div><b>Restore can match your backup</b><p>If this device has plans or spots that are not in the backup, restoring now asks whether to keep them or remove them.</p></div><div><b>A menu at the top right</b><p>The three dots have Help, Back up &amp; restore, Settings and more. Settings has a page of its own, and your choices carried over.</p></div><div><b>How the score works, and privacy</b><p>Both are on About this app, in plain words, with a list of where the information comes from.</p></div><div><b>Collapse all from anywhere</b><p>When you scroll down with a card open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.</p></div><div><b>A clearer Reality check</b><p>If airports see cloud toward the sunset and high cloud hides it from the satellite, the headline now says the airports agree with the forecast.</p></div><div><b>Help inside the app</b><p>Short answers about the score, places, planning, alerts and backups. Most have a link that opens the right page.</p></div><div><b>Point your phone is easier to follow</b><p>A bigger arrow, and a glow that grows as you turn toward the Sun or Moon. Pick the sunrise or sunset, the Sun now or the Moon now.</p></div><div><b>Now, Rise and Set in the camera view</b><p>Tap Sun or Moon to jump to now, the next rise or the next set.</p></div><div><b>Saved spots on Today and Plan</b><p>Both share one list, with room for ten. Tap the star beside a recent place to save it, then compare your spots on Today.</p></div><div><b>Street addresses in search</b><p>Results show the house number, street and town.</p></div><div><b>The light bar on Today</b><p>See golden hour, best light and last light at a glance. A dot shows where you are while it is happening.</p></div><div><b>Simpler Sky breakdown</b><p>Bars show how much cloud is overhead and how much is toward the sunrise or sunset.</p></div><div><b>Best day on Outlook</b><p>A Best tag marks the top one of the next 7 days, and a Flat or Fair day says why.</p></div><div><b>Fixed</b><p>In the camera view, the arrow pointed the wrong way when the Sun or Moon was behind you. Today stays on the sunrise until morning golden hour is over.</p></div></div>
       <div class="sp-c hp-l"><a href="https://github.com/JohnstonAerial/afterGlow#whats-new" target="_blank" rel="noopener">Earlier versions on GitHub</a></div>
     </div>
     <div id="spAbout" hidden><h2 tabindex="-1">About this app</h2>
@@ -1186,7 +1187,7 @@ timesApply();
     <span class="foot-also">Also from Johnston Aerial:</span><a href="https://checklist.johnstonaerial.com/" id="footChk" target="_blank" rel="noopener" data-reuse="checklist_tab">Free Drone Preflight Checklist</a>
     </div>
     <p><a href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" style="white-space:nowrap">Buy me a <span style="white-space:nowrap">coffee<svg class="cup" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f3e3c8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#f3e3c8" stroke-width="1.8"/><path d="M3 9h14v2.2H3z" fill="#7a4a2b"/><path d="M7 2.5c-1 1.2 1 2.2 0 3.4M11 2.5c-1 1.2 1 2.2 0 3.4M15 2.5c-1 1.2 1 2.2 0 3.4" fill="none" stroke="#a2abc1" stroke-width="1.2" stroke-linecap="round"/></svg></span></a> if you enjoy using Afterglow.</p>
-    <span class="version">v2.8.13</span>
+    <span class="version">v2.8.14</span>
   </footer>
 </div>
 
@@ -1210,18 +1211,20 @@ timesApply();
     </div>
     <h4>Places and days</h4><div class="hp-c">
       <details><summary>How do I check another place?</summary><p>Tap the place name at the top. Type a town, a ZIP code, a park or coordinates, or paste a full map link. On <b>Plan</b> it moves only the plan, so your forecast stays where it was.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
-      <details><summary>How do I save a spot?</summary><p>Tap the place name, then <b>Save this spot</b>, or tap the star beside a recent place. You can keep ten. Tap the pencil to rename one. Once you have saved a spot, <b>Compare my spots</b> on <b>Today</b> ranks them for you. Tap a spot there to open it.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
-      <details><summary>Which day looks best?</summary><p><b>Outlook</b> lists the next 10 days of sunrises and sunsets with their scores. Tap one to open it. The last three days have a dashed outline because they are less certain.</p><button type="button" class="hp-go" data-to="outlook">Open Outlook ›</button></details>
+      <details><summary>How do I save a spot?</summary><p>Tap the place name, then <b>Save this spot</b>, or tap the star beside a recent place. You can keep ten. Tap the pencil to rename one. Once you have saved a spot, <b>Compare my spots</b> on <b>Today</b> ranks them for you. It uses the day and <b>Sunrise</b> or <b>Sunset</b> you have chosen, so change those to compare another time. Tap a spot to open it.</p><button type="button" class="hp-go" data-to="places">Choose a place ›</button></details>
+      <details><summary>Which day looks best?</summary><p><b>Outlook</b> lists the next 10 days of sunrises and sunsets with their scores. Tap one to open it. <b>Best</b> marks the top sunrise and the top sunset of the next 7 days, if they reach Fair. The last three days have a dashed outline because they are less certain.</p><button type="button" class="hp-go" data-to="outlook">Open Outlook ›</button></details>
       <details><summary>Can I open or close all the cards at once?</summary><p>Yes, on <b>Today</b> and <b>Plan</b>. <b>Expand all</b> opens every card. When you have scrolled down and a card is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
+    </div>
+    <h4>Sharing a forecast</h4><div class="hp-c">
+      <details><summary>How do I share a forecast?</summary><p>On <b>Today</b>, tap <b>Share</b> under the score. You see the picture before it goes: the score, the times and the web address. <b>Add my photo</b> puts your own picture behind them. <b>Send to a friend</b> sends the picture and a link that opens Afterglow in the same general area, on the same day, within several miles. <b>Post to social</b> sends only the picture, so for Facebook or Instagram you <b>Copy link</b> first and paste it in yourself. You can also <b>Save picture</b> or <b>Copy link</b>. On an iPhone or iPad, <b>Save picture</b> opens a menu: choose <b>Save Image</b> to put it in Photos. In the United States it names the nearest town, never your saved spot’s name. Your photo stays on your device except inside what you share, and is forgotten when you close the app.</p></details>
+      <details><summary>How do I email or text a forecast?</summary><ol><li>On <b>Today</b>, tap <b>Share</b> under the score.</li><li>If you want your own picture, tap <b>Add my photo</b>.</li><li>Tap <b>Send to a friend</b>, then choose <b>Mail</b> or <b>Messages</b>.</li><li>Add who it goes to, then send it. The picture and link are already filled in.</li></ol></details>
+      <details><summary>How do I post to Facebook?</summary><ol><li>On <b>Today</b>, tap <b>Share</b> under the score.</li><li>If you want your own picture, tap <b>Add my photo</b>.</li><li>Tap <b>Copy link</b>.</li><li>Tap <b>Post to social</b>, then choose <b>Facebook</b>.</li><li>Paste the link into your post, then tap <b>Post</b>.</li></ol><p>If the screen goes white, check your profile before you try again. It may have posted.</p></details>
+      <details><summary>How do I post to an Instagram story?</summary><p>These steps are for an iPhone.</p><ol><li>On <b>Today</b>, tap <b>Share</b> under the score.</li><li>If you want your own picture, tap <b>Add my photo</b>, then <b>Photo Library</b>, pick it and tap the checkmark.</li><li>Tap <b>Copy link</b>.</li><li>Tap <b>Post to social</b>, choose <b>Instagram</b>, then <b>Story</b>.</li><li>Tap the sticker button, then <b>Link</b>, paste and tap <b>Done</b>.</li><li>If you want music, tap the music button.</li><li>Tap the arrow at the bottom right.</li><li>Pick <b>Your story</b> or <b>Close Friends</b>, then tap <b>Share</b>.</li></ol></details>
     </div>
     <h4>Planning a shoot</h4><div class="hp-c">
       <details><summary>What is Plan for?</summary><p>It shows where the Sun and Moon will be from any spot, on any date, even years ahead. Drag the time slider and the lines on the map move. Tap the map to set where you will stand and what you want to shoot.</p><button type="button" class="hp-go" data-to="plan">Open Plan ›</button></details>
       <details><summary>Can it show trees or buildings in my way?</summary><p>Yes. Set how high you will be, on the ground or on a drone, then add trees, buildings or hills. They are drawn in the picture at their real size.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="view">Open Height &amp; things in the way ›</button></details>
       <details><summary>How do I start a new plan?</summary><p>On <b>Plan</b>, tap <b>New plan</b> above the map. It shows once you have a subject. If the plan on screen is not saved, it asks first. Then tap the map where you will stand, and tap what you want to shoot. Your saved plans stay as they are.</p></details>
-      <details><summary>How do I share a forecast?</summary><p>On <b>Today</b>, tap <b>Share</b> under the score. You see the picture before it goes: the score, the times and the web address. <b>Add my photo</b> puts your own picture behind them. <b>Send to a friend</b> sends the picture and a link that opens Afterglow in the same general area, on the same day, within several miles. <b>Post to social</b> sends only the picture, so for Facebook or Instagram you <b>Copy link</b> first and paste it in yourself. You can also <b>Save picture</b> or <b>Copy link</b>. On an iPhone or iPad, <b>Save picture</b> opens a menu: choose <b>Save Image</b> to put it in Photos. In the United States it names the nearest town, never your saved spot’s name. Your photo stays on your device except inside what you share, and is forgotten when you close the app.</p></details>
-      <details><summary>How do I email or text a forecast?</summary><ol><li>On <b>Today</b>, tap <b>Share</b> under the score.</li><li>If you want your own picture, tap <b>Add my photo</b>.</li><li>Tap <b>Send to a friend</b>, then choose <b>Mail</b> or <b>Messages</b>.</li><li>Add who it goes to, then send it. The picture and link are already filled in.</li></ol></details>
-      <details><summary>How do I post to Facebook?</summary><ol><li>On <b>Today</b>, tap <b>Share</b> under the score.</li><li>If you want your own picture, tap <b>Add my photo</b>.</li><li>Tap <b>Copy link</b>.</li><li>Tap <b>Post to social</b>, then choose <b>Facebook</b>.</li><li>Paste the link into your post, then tap <b>Post</b>.</li></ol><p>If the screen goes white, check your profile before you try again. It may have posted.</p></details>
-      <details><summary>How do I post to an Instagram story?</summary><p>These steps are for an iPhone.</p><ol><li>On <b>Today</b>, tap <b>Share</b> under the score.</li><li>If you want your own picture, tap <b>Add my photo</b>, then <b>Photo Library</b>, pick it and tap the checkmark.</li><li>Tap <b>Copy link</b>.</li><li>Tap <b>Post to social</b>, choose <b>Instagram</b>, then <b>Story</b>.</li><li>Tap the sticker button, then <b>Link</b>, paste and tap <b>Done</b>.</li><li>If you want music, tap the music button.</li><li>Tap the arrow at the bottom right.</li><li>Pick <b>Your story</b> or <b>Close Friends</b>, then tap <b>Share</b>.</li></ol></details>
       <details><summary>How do I save, move or share a plan?</summary><p>Under <b>My plans</b>, type a name and tap <b>Save this plan</b>. It keeps your notes too: type them in <b>Notes</b> under <b>Calendar &amp; shoot card</b>.</p><p>To send a plan, use <b>Copy link</b> or <b>Share</b>, or send the <b>shoot card</b>. Its QR code opens the same plan. Your notes are not in the link or the QR code, but the printed card shows them unless you untick <b>Include my notes on the card</b>.</p><p><b>To move a plan</b> to another browser, app or device: open it and tap <b>Copy link</b>. On the other one, paste it under <b>My plans</b>, tap <b>Open this link</b>, then <b>Save this plan</b>. Notes don’t come with it.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="plans">Open My plans ›</button></details>
       <details><summary>How do I print a shoot card?</summary><p>Open <b>Calendar &amp; shoot card</b> and tap <b>Print or save as PDF</b>. You get one page with the times, two diagrams (a compass with the sunrise, sunset and Moon directions, and the view at sunrise or sunset) and a <b>QR code that opens this plan</b>. Untick <b>Include my notes on the card</b> to leave your notes off. You can add the shoot to your calendar there too.</p><button type="button" class="hp-go" data-to="plan" data-fold-to="tools">Open Calendar &amp; shoot card ›</button></details>
       <details><summary>How do I find the Sun or Moon with my phone?</summary><p>Tap <b>Point your phone</b> on <b>Today</b> or <b>Plan</b>. Hold the phone like a compass and follow the arrow. It glows brighter as you get closer. The buttons at the top pick the sunrise or sunset, the Sun now or the Moon now. If the Sun or Moon isn’t up, its button shows the next <b>rise</b> and its time, and the arrow points to where it rises. <b>Open camera view</b> shows the path over your camera picture. Tap <b>Sun</b> or <b>Moon</b> there to jump to now, the next rise or the next set. If the marker is off, tap <b>Line up</b>, put the real Sun or Moon in the crosshair and tap <b>Set on crosshair</b>. Watch the screen, not the Sun. It aims for the place picked in the app, not where you are standing. Nearby is fine, but if you have been looking at somewhere far away, go back to <b>My location</b> first.</p><button type="button" class="hp-go" data-to="today">Open Today ›</button></details>
@@ -3441,13 +3444,36 @@ function keepPlace(redraw){
       if(r.top <= line && r.bottom >= line){ if(r.height < insideH){ inside = el; insideH = r.height; } }
       else { const d = Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line)); if(d < nearD){ near = el; nearD = d; } }
     }
-    const pick = inside || near;
+    // 2.8.14f: an open card that is on screen holds still, even when it sits below the reading line (Dark sky jumped while stepping days)
+    let card = null, cardH = 99;
+    for(const el of document.querySelectorAll("#app details[open][data-fold]")){
+      const r = el.getBoundingClientRect(), seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, dockB);
+      if(seen > cardH){ card = el; cardH = seen; }
+    }
+    const pick = card || inside || near;
     if(pick){ key = keyOf(pick); off = pick.getBoundingClientRect().top; }
   }
+  const listH = $("spotsList") ? $("spotsList").offsetHeight : 0;
   redraw();
+  if(listH && $("spotsList")) $("spotsList").style.minHeight = listH + "px";   // 2.8.14g: hold the spots list open while it reloads, so the page below doesn't move
   let el2 = null;
   if(key){ for(const el of document.querySelectorAll("#app [data-anchor], #app details[open][data-fold]")){ if(keyOf(el) === key){ el2 = el; break; } } }
-  if(el2) window.scrollTo(0, Math.max(0, window.scrollY + el2.getBoundingClientRect().top - off));
+  if(el2){
+    const to = Math.max(0, window.scrollY + el2.getBoundingClientRect().top - off);
+    const short = Math.ceil(to + window.innerHeight - document.documentElement.scrollHeight);   // a shorter day: keep enough page to hold the spot
+    if(short > 0) $("app").style.minHeight = ($("app").offsetHeight + short) + "px";
+    window.scrollTo(0, to);
+    // a line or two can arrive just after the redraw: line the section up again, unless you have scrolled since
+    let touched = false;   // stop as soon as you touch, scroll or type
+    for(const t of ["touchstart","wheel","mousedown","keydown"]) window.addEventListener(t, () => { touched = true; }, { once: true, passive: true });
+    const again = () => {
+      if(!el2.isConnected) el2 = [...document.querySelectorAll("#app [data-anchor], #app details[open][data-fold]")].find(e => keyOf(e) === key) || el2;   // 2.8.14g: the page may have been redrawn
+      if(!el2.isConnected || touched) return; const d = el2.getBoundingClientRect().top - off; if(Math.abs(d) >= 1){ const need = Math.ceil(window.scrollY + d + window.innerHeight - document.documentElement.scrollHeight); if(need > 0) $("app").style.minHeight = ($("app").offsetHeight + need) + "px"; window.scrollBy(0, d); } };
+    requestAnimationFrame(again); setTimeout(again, 120); setTimeout(again, 400);
+    // 2.8.14g: anything else that loads late gets the same treatment for a few seconds
+    if(state.keepWatch) state.keepWatch.disconnect();
+    if(window.ResizeObserver){ const w = new ResizeObserver(() => again()); w.observe($("app")); state.keepWatch = w; setTimeout(() => w.disconnect(), 6000); }
+  }
   else window.scrollTo(0, y);
 }
 // 2.5.26: Compare my spots. Same forecast-only score as the Sky forecast on Plan (scoreWindow), for the sunrise or sunset and day that are open on Today.
@@ -3503,6 +3529,7 @@ async function spotsFill(noPick){
     }catch(e){ return { x, dist, none: "Didn't load" }; }
   }));
   if(tok !== state.spotsTok || !$("spotsList")) return;
+  $("spotsList").style.minHeight = "";
   const ok = rows.filter(r => r.sc).sort((a, b) => b.sc.score - a.sc.score), bad = rows.filter(r => !r.sc);
   const best = ok.length > 1 && ok[0].sc.score > ok[1].sc.score ? ok[0] : null;   // Best only when one spot is ahead; a tie has no best
   box.innerHTML = ok.concat(bad).map(r => r.sc
@@ -3874,7 +3901,7 @@ function placeLocalToMs(iso, tz){
 // ---------- 2.5.24: "How was the sky?" ----------
 // After the glow time, Today asks how the sky turned out and sends the rating, with what the app showed, to the Worker (/rating).
 // While the Reality check is in play, the latest score and readings are kept on this phone (one entry) so the rating can carry them.
-const RATE_VER = "2.8.13";
+const RATE_VER = "2.8.14";
 const RATE_BANDS = ["Flat", "Fair", "Good", "Great", "Epic"];
 // 2.5.25: the card can be folded to one slim line for the event on screen ("Hide"), and switched off for good in Settings (Sky rating card: Hide). Both are kept on this device; the Settings choice also goes into a backup.
 const RATE_OFF_KEY = "ag_rate_off", RATE_MIN_KEY = "ag_rate_min";
@@ -4754,19 +4781,19 @@ function renderOutlook(app, tabsHtml){
   const { daily, hourly } = state;
   let html = tabsHtml;
   const cells = [];
-  let best = null;
+  const best = {};   // 2.8.14e: one Best for sunrise and one for sunset
   daily.time.slice(0, 10).forEach((t, i) => {
     ["morning", "evening"].forEach(mode => {
       const evt = mode === "evening" ? daily.sunset[i] : daily.sunrise[i];
       let sc = null;
       if(evt){ sc = scoreWindow(hourly, evt, mode === "evening" ? "evening" : "morning", sampleAt(state.sample[mode], evt)); }
       cells.push({ i, mode, evt, sc });
-      if(i < 7 && sc && evt && new Date(evt).getTime() >= Date.now() && (!best || sc.score > best.sc.score)) best = { i, mode, sc };
+      if(i < 7 && sc && evt && new Date(evt).getTime() >= Date.now() && (!best[mode] || sc.score > best[mode].sc.score)) best[mode] = { i, sc };
     });
   });
   const cellHtml = c => {
     if(!c.sc) return `<div class="ag-cell" style="cursor:default"><div class="lb">No data</div></div>`;
-    const isBest = best && best.sc.score >= 26 && best.i === c.i && best.mode === c.mode;
+    const isBest = best[c.mode] && best[c.mode].sc.score >= 26 && best[c.mode].i === c.i;
     const past = c.evt && new Date(c.evt).getTime() < Date.now();
     return `<div class="ag-cell${isBest ? " best" : ""}${past ? " past" : ""}${c.i >= 7 ? " far" : ""}" data-day="${c.i}" data-mode="${c.mode}">${isBest ? '<span class="ag-best">Best</span>' : ""}
       <div class="t1"><span class="sc">${c.sc.score}</span><span class="lb">${label(c.sc.score)}</span></div>
