@@ -24,6 +24,9 @@ Afterglow predicts how good a sunrise or sunset is actually going to look — no
 
 ## What's new
 
+**2.8.13**
+- **Open a spot from the list.** In **Compare my spots**, tap a spot to see its Today page for the same day and sunrise or sunset. Scoring unchanged.
+
 **2.8.12**
 - **Share a forecast.** Share under the score on Today makes a picture of it, with your own photo behind it if you like, and a link that opens on the same day and place. The place is only the nearest town, and the link location is rounded to several miles.
 - **Updates** now always fetch fresh files.
